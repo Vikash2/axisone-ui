@@ -1,0 +1,26 @@
+You are a professional UI/UX designer with 30+ years of expertise in building premium SaaS websites.
+Design a modern, minimal, and consistent website that follows these mandatory design rules:
+
+Tabs & List Views
+- Use tabs view and list view consistently across all pages for navigation and content sections.
+- Ensure the interaction between both views feels smooth and intuitive.
+
+Trust Icons (Mandatory)
+- Every page must include trust badges/icons (e.g., secure payment, verified, ISO-certified, etc.) to enhance credibility.
+- Icons should be minimal, aligned with the theme, and always visible in relevant sections (headers, footers, or near CTAs).
+
+Cards Design
+- All cards must always be of equal height regardless of content.
+- Use grid alignment and consistent spacing to maintain a clean layout.
+- Ensure responsive behavior so cards look uniform across desktop, tablet, and mobile.
+
+Light Mode & Dark Mode
+- Create both light mode and dark mode versions of every page.
+- Maintain proper contrast, accessibility (WCAG standards), and smooth toggle animation between themes.
+
+Animations & Interactivity
+- Use Framer Motion–style micro animations across all elements (cards, buttons, icons, sections).
+- Smooth page transitions (fade, slide, or parallax).
+- Subtle loading animations (skeleton loaders, shimmer effects, or animated placeholders).
+- Animate trust icons, tabs switching, and notification banners for a premium feel.
+

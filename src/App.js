@@ -1,24 +1,17 @@
-import logo from './logo.svg';
-import './App.css';
+import React from 'react';
+import { useSelector } from 'react-redux';
+import RoutingComponent from './Routing';
+import FloatingChatbot from './components/FloatingChatbot';
 
 function App() {
+  // Example of using Redux state
+  const counter = useSelector(state => state.counter.value);
+  
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <RoutingComponent />
+      <FloatingChatbot />
+    </>
   );
 }
 

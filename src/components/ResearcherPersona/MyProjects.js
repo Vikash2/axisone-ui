@@ -1,0 +1,462 @@
+import React, { useState } from 'react';
+import {
+  BarChart3,
+  Calendar,
+  ChevronRight,
+  Clock,
+  CreditCard,
+  FileText,
+  Filter,
+  Grid,
+  List,
+  MapPin,
+  Search,
+  Users,
+  Activity,
+  TrendingUp,
+  CheckCircle
+} from 'lucide-react';
+
+function MyProjects() {
+  const [filterStatus, setFilterStatus] = useState('All Projects');
+  const [sortBy, setSort] = useState('Most Recent');
+  const [viewMode, setViewMode] = useState('grid');
+
+  // Mock data for projects overview
+  const projectsOverview = {
+    totalProjects: 12,
+    activeProjects: 6,
+    completedProjects: 3,
+    totalBudget: '$1774K',
+    teamMembers: 136,
+    avgProgress: '64%'
+  };
+
+  // Mock data for projects
+  const projects = [
+    {
+      id: 1,
+      name: 'Neural Network Analysis',
+      status: 'active',
+      progress: 78,
+      description: 'Deep learning models for protein structure prediction and drug discovery applications',
+      budget: '$125,000',
+      dueDate: 'Mar 2025',
+      team: 12,
+      area: 'Machine Learning'
+    },
+    {
+      id: 2,
+      name: 'Microbiome Research',
+      status: 'active',
+      progress: 62,
+      description: 'Investigating how gut microbiome composition affects drug metabolism and efficacy',
+      budget: '$89,000',
+      dueDate: 'Aug 2025',
+      team: 9,
+      area: 'Microbiology'
+    },
+    {
+      id: 3,
+      name: 'AI-Driven Drug Discovery Platform',
+      status: 'pending',
+      progress: 15,
+      description: 'Machine learning models for predicting molecular properties and drug-target interactions',
+      budget: '$200,000',
+      dueDate: 'Dec 2025',
+      team: 15,
+      area: 'AI & Drug Discovery'
+    },
+    {
+      id: 4,
+      name: 'Quantum Computing for Molecular Simulation',
+      status: 'active',
+      progress: 45,
+      description: 'Leveraging quantum algorithms for complex molecular dynamics simulations',
+      budget: '$160,000',
+      dueDate: 'Jun 2025',
+      team: 8,
+      area: 'Quantum Computing'
+    },
+    {
+      id: 5,
+      name: 'CRISPR Gene Editing Optimization',
+      status: 'completed',
+      progress: 100,
+      description: 'Developing more precise and efficient CRISPR-Cas9 systems for therapeutic applications',
+      budget: '$95,000',
+      dueDate: 'Jan 2025',
+      team: 14,
+      area: 'Gene Editing'
+    },
+    {
+      id: 6,
+      name: 'Biomarker Discovery Platform',
+      status: 'active',
+      progress: 67,
+      description: 'Multi-omics approach to identify novel biomarkers for early disease detection',
+      budget: '$145,000',
+      dueDate: 'Sep 2025',
+      team: 11,
+      area: 'Biomarker Research'
+    }
+  ];
+
+  // Status badges
+  const statusBadge = (status) => {
+    switch (status) {
+      case 'active':
+        return <span className="px-2.5 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full text-xs font-medium">Active</span>;
+      case 'pending':
+        return <span className="px-2.5 py-1 bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400 rounded-full text-xs font-medium">Pending</span>;
+      case 'completed':
+        return <span className="px-2.5 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-full text-xs font-medium">Completed</span>;
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <div className="p-6 max-w-7xl mx-auto">
+      {/* Page Header */}
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold text-slate-900 dark:text-white font-sans tracking-tight">My Projects</h1>
+        <p className="text-slate-600 dark:text-slate-300 font-medium mt-2">Manage and track your research initiatives across the global network</p>
+      </div>
+
+      {/* Project Overview Section */}
+      <div className="mb-8">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">Project Overview</h2>
+          <p className="text-slate-500 dark:text-slate-400 text-sm">Comprehensive analytics across your research portfolio</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Total Projects */}
+          <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
+            <div className="flex items-start justify-between">
+              <div className="w-14 h-14 bg-gradient-to-br from-blue-500/20 to-indigo-500/20 dark:from-blue-500/30 dark:to-indigo-500/30 rounded-xl flex items-center justify-center shadow-inner">
+                <BarChart3 className="w-7 h-7 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform duration-300" />
+              </div>
+              <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+12%</span>
+            </div>
+            <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{projectsOverview.totalProjects}</h3>
+            <div className="flex items-center justify-between mt-auto">
+              <p className="text-slate-600 dark:text-slate-300 font-medium">Total Projects</p>
+              <div className="flex items-center">
+                <span className="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
+                <p className="text-slate-500 dark:text-slate-400 text-xs">All time</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Active Projects */}
+          <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
+            <div className="flex items-start justify-between">
+              <div className="w-14 h-14 bg-gradient-to-br from-amber-500/20 to-orange-500/20 dark:from-amber-500/30 dark:to-orange-500/30 rounded-xl flex items-center justify-center shadow-inner">
+                <Clock className="w-7 h-7 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform duration-300" />
+              </div>
+              <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+8%</span>
+            </div>
+            <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{projectsOverview.activeProjects}</h3>
+            <div className="flex items-center justify-between mt-auto">
+              <p className="text-slate-600 dark:text-slate-300 font-medium">Active Projects</p>
+              <div className="flex items-center">
+                <span className="w-2 h-2 bg-amber-500 rounded-full mr-2"></span>
+                <p className="text-slate-500 dark:text-slate-400 text-xs">In progress</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Completed Projects */}
+          <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
+            <div className="flex items-start justify-between">
+              <div className="w-14 h-14 bg-gradient-to-br from-green-500/20 to-teal-500/20 dark:from-green-500/30 dark:to-teal-500/30 rounded-xl flex items-center justify-center shadow-inner">
+                <CheckCircle className="w-7 h-7 text-green-600 dark:text-green-400 group-hover:scale-110 transition-transform duration-300" />
+              </div>
+              <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+15%</span>
+            </div>
+            <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{projectsOverview.completedProjects}</h3>
+            <div className="flex items-center justify-between mt-auto">
+              <p className="text-slate-600 dark:text-slate-300 font-medium">Completed</p>
+              <div className="flex items-center">
+                <span className="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                <p className="text-slate-500 dark:text-slate-400 text-xs">This quarter</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Team Members */}
+          <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
+            <div className="flex items-start justify-between">
+              <div className="w-14 h-14 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 dark:from-indigo-500/30 dark:to-purple-500/30 rounded-xl flex items-center justify-center shadow-inner">
+                <Users className="w-7 h-7 text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform duration-300" />
+              </div>
+              <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+5%</span>
+            </div>
+            <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{projectsOverview.teamMembers}</h3>
+            <div className="flex items-center justify-between mt-auto">
+              <p className="text-slate-600 dark:text-slate-300 font-medium">Team Members</p>
+              <div className="flex items-center">
+                <span className="w-2 h-2 bg-indigo-500 rounded-full mr-2"></span>
+                <p className="text-slate-500 dark:text-slate-400 text-xs">Across projects</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      {/* Projects List Section */}
+      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 p-6">
+        {/* Search and Filter */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 space-y-4 md:space-y-0">
+          <div className="relative w-full md:w-96">
+            <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+              <Search className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+            </div>
+            <input
+              type="search"
+              placeholder="Search projects by name, description, or collaborator..."
+              className="w-full py-2 pl-10 pr-4 bg-slate-100/70 dark:bg-slate-700/50 border border-slate-200/70 dark:border-slate-600/50 rounded-lg text-sm text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-transparent"
+            />
+          </div>
+          
+          <div className="flex items-center space-x-4 w-full md:w-auto">
+            {/* Filter Dropdown */}
+            <div className="relative w-full md:w-40">
+              <select 
+                className="appearance-none w-full bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 py-2 px-4 pr-8 rounded-lg text-sm leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                value={filterStatus}
+                onChange={(e) => setFilterStatus(e.target.value)}
+              >
+                <option>All Projects</option>
+                <option>Active</option>
+                <option>Pending</option>
+                <option>Completed</option>
+              </select>
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-700 dark:text-slate-200">
+                <Filter className="w-4 h-4" />
+              </div>
+            </div>
+
+            {/* Sort Dropdown */}
+            <div className="relative w-full md:w-40">
+              <select 
+                className="appearance-none w-full bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 py-2 px-4 pr-8 rounded-lg text-sm leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+                value={sortBy}
+                onChange={(e) => setSort(e.target.value)}
+              >
+                <option>Most Recent</option>
+                <option>Alphabetical</option>
+                <option>Progress</option>
+                <option>Due Date</option>
+              </select>
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-700 dark:text-slate-200">
+                <ChevronRight className="w-4 h-4 rotate-90" />
+              </div>
+            </div>
+
+            {/* View Switcher */}
+            <div className="flex bg-slate-100 dark:bg-slate-700 rounded-lg p-1">
+              <button 
+                className={`w-9 h-9 flex items-center justify-center rounded-md ${viewMode === 'grid' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600'} transition-colors`}
+                onClick={() => setViewMode('grid')}
+              >
+                <Grid className="w-4 h-4" />
+              </button>
+              <button 
+                className={`w-9 h-9 flex items-center justify-center rounded-md ${viewMode === 'list' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600'} transition-colors`}
+                onClick={() => setViewMode('list')}
+              >
+                <List className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Projects Count */}
+        <div className="mb-6 flex items-center justify-between">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">{projectsOverview.totalProjects} Projects</h2>
+          <span className="text-sm text-slate-500 dark:text-slate-400">Showing {projects.length} of {projectsOverview.totalProjects} projects</span>
+        </div>
+
+        {/* Projects Grid */}
+        {viewMode === 'grid' && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map(project => (
+              <div 
+                key={project.id}
+                className="bg-white dark:bg-slate-800 rounded-xl shadow-md border border-slate-100 dark:border-slate-700 overflow-hidden hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] h-[320px] flex flex-col"
+              >
+                {/* Card Header with Gradient */}
+                <div className={`h-3 w-full ${
+                  project.status === 'active' 
+                    ? 'bg-gradient-to-r from-green-400 to-blue-500' 
+                    : project.status === 'completed'
+                      ? 'bg-gradient-to-r from-blue-400 to-indigo-500'
+                      : 'bg-gradient-to-r from-amber-400 to-orange-500'
+                }`}></div>
+                
+                <div className="p-6 flex-1 flex flex-col">
+                  <div className="flex justify-between items-start mb-3">
+                    <h3 className="font-semibold text-lg text-slate-900 dark:text-white line-clamp-1">{project.name}</h3>
+                    {statusBadge(project.status)}
+                  </div>
+                  
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mb-4 line-clamp-2">{project.description}</p>
+                  
+                  <div className="mb-4">
+                    <div className="flex justify-between text-xs mb-1">
+                      <span className="text-slate-600 dark:text-slate-400 font-medium">Progress</span>
+                      <span className="text-slate-900 dark:text-white font-medium">{project.progress}%</span>
+                    </div>
+                    <div className="w-full h-2 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                      <div 
+                        className={`h-full rounded-full ${
+                          project.status === 'active'
+                            ? 'bg-gradient-to-r from-blue-500 to-indigo-500'
+                            : project.status === 'completed'
+                              ? 'bg-gradient-to-r from-green-500 to-teal-500'
+                              : 'bg-gradient-to-r from-amber-500 to-orange-500'
+                        }`}
+                        style={{ width: `${project.progress}%` }}
+                      ></div>
+                    </div>
+                  </div>
+                  
+                  <div className="grid grid-cols-3 gap-2 text-xs mt-auto">
+                    <div className="bg-slate-50 dark:bg-slate-700/50 p-2 rounded-lg flex flex-col items-center">
+                      <div className="text-slate-500 dark:text-slate-400 mb-1">Team</div>
+                      <div className="flex items-center font-medium text-slate-700 dark:text-slate-200">
+                        <Users className="w-3.5 h-3.5 mr-1" />
+                        <span>{project.team}</span>
+                      </div>
+                    </div>
+                    <div className="bg-slate-50 dark:bg-slate-700/50 p-2 rounded-lg flex flex-col items-center">
+                      <div className="text-slate-500 dark:text-slate-400 mb-1">Budget</div>
+                      <div className="font-medium text-slate-700 dark:text-slate-200">{project.budget}</div>
+                    </div>
+                    <div className="bg-slate-50 dark:bg-slate-700/50 p-2 rounded-lg flex flex-col items-center">
+                      <div className="text-slate-500 dark:text-slate-400 mb-1">Due</div>
+                      <div className="font-medium text-slate-700 dark:text-slate-200">{project.dueDate}</div>
+                    </div>
+                  </div>
+                  
+                  <div className="mt-5 flex justify-between items-center">
+                    <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium flex items-center space-x-2 transition-colors shadow-sm">
+                      <span>Collaborate</span>
+                    </button>
+                    <button className="w-8 h-8 border border-slate-200 dark:border-slate-600 rounded-lg flex items-center justify-center text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Projects List */}
+        {viewMode === 'list' && (
+          <div className="space-y-4">
+            {projects.map(project => (
+              <div 
+                key={project.id}
+                className="bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col md:flex-row"
+              >
+                {/* Left color indicator */}
+                <div className={`w-full md:w-1.5 md:h-auto ${
+                  project.status === 'active' 
+                    ? 'bg-green-500' 
+                    : project.status === 'completed'
+                      ? 'bg-blue-500'
+                      : 'bg-amber-500'
+                }`}></div>
+                
+                <div className="p-6 flex-1">
+                  <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 space-y-2 md:space-y-0">
+                    <div>
+                      <div className="flex items-center space-x-3">
+                        <h3 className="font-semibold text-lg text-slate-900 dark:text-white">{project.name}</h3>
+                        {statusBadge(project.status)}
+                      </div>
+                      <div className="flex items-center text-xs text-slate-500 dark:text-slate-400 mt-1">
+                        <MapPin className="w-3.5 h-3.5 mr-1" />
+                        <span>{project.area}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex space-x-4 items-center">
+                      <div className="flex items-center space-x-1">
+                        <Users className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                        <span className="text-sm text-slate-700 dark:text-slate-300">{project.team}</span>
+                      </div>
+
+                      <div className="flex items-center space-x-1">
+                        <Calendar className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                        <span className="text-sm text-slate-700 dark:text-slate-300">{project.dueDate}</span>
+                      </div>
+
+                      <div className="text-sm font-medium text-slate-900 dark:text-white">{project.budget}</div>
+                    </div>
+                  </div>
+
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">{project.description}</p>
+                  
+                  <div className="flex flex-col md:flex-row justify-between items-start md:items-center space-y-3 md:space-y-0">
+                    <div className="flex items-center w-full md:w-1/3">
+                      <div className="text-xs font-medium text-slate-700 dark:text-slate-300 mr-3 w-16">Progress</div>
+                      <div className="flex-1 flex items-center space-x-3">
+                        <div className="h-2 flex-1 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
+                          <div 
+                            className={`h-full ${
+                              project.status === 'active'
+                                ? 'bg-gradient-to-r from-blue-500 to-indigo-500'
+                                : project.status === 'completed'
+                                  ? 'bg-gradient-to-r from-green-500 to-teal-500'
+                                  : 'bg-gradient-to-r from-amber-500 to-orange-500'
+                            }`}
+                            style={{ width: `${project.progress}%` }}
+                          ></div>
+                        </div>
+                        <span className="text-xs font-medium text-slate-700 dark:text-slate-300">{project.progress}%</span>
+                      </div>
+                    </div>
+
+                    <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors flex items-center justify-center space-x-2">
+                      <span>View Details</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Pagination */}
+        <div className="mt-8 flex justify-between items-center">
+          <div className="text-sm text-slate-500 dark:text-slate-400">
+            Page 1 of 2
+          </div>
+          <div className="flex space-x-2">
+            <button className="w-8 h-8 flex items-center justify-center rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+              <ChevronRight className="w-4 h-4 rotate-180" />
+            </button>
+            <button className="w-8 h-8 flex items-center justify-center rounded-md bg-blue-600 text-white">
+              1
+            </button>
+            <button className="w-8 h-8 flex items-center justify-center rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+              2
+            </button>
+            <button className="w-8 h-8 flex items-center justify-center rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default MyProjects;

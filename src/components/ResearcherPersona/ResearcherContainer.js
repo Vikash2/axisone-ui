@@ -1,0 +1,133 @@
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
+import ResearcherDashboard from './ResearcherDashboard';
+import MyProjects from './MyProjects';
+import NearbyLabs from './NearbyLabs';
+import ResearcherSidebar from './ResearcherSidebar';
+import ResearcherHeader from './ResearcherHeader';
+import Footer from "../Footer";
+import MyTeam from './MyTeam';
+import Profile from './Profile';
+import NewRequest from './NewRequest';
+
+function ResearcherContainer() {
+  const location = useLocation();
+  const [currentView, setCurrentView] = useState(getViewFromPath(location.pathname));
+  const [darkMode, setDarkMode] = useState(false);
+
+  // Initialize dark mode based on user preference or system preference
+  useEffect(() => {
+    // First check if user has a preference in localStorage
+    const savedDarkMode = localStorage.getItem('darkMode');
+    
+    if (savedDarkMode !== null) {
+      // Use saved preference if available
+      setDarkMode(savedDarkMode === 'true');
+    } else {
+      // Otherwise check system preference
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setDarkMode(prefersDark);
+      localStorage.setItem('darkMode', prefersDark);
+    }
+    
+    // Listen for system preference changes
+    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    const handleChange = (e) => {
+      // Only update if user hasn't set a manual preference
+      if (localStorage.getItem('darkMode') === null) {
+        setDarkMode(e.matches);
+      }
+    };
+    
+    // Add listener with modern API
+    if (mediaQuery.addEventListener) {
+      mediaQuery.addEventListener('change', handleChange);
+    }
+    
+    // Cleanup
+    return () => {
+      if (mediaQuery.removeEventListener) {
+        mediaQuery.removeEventListener('change', handleChange);
+      }
+    };
+  }, []);
+
+  // Apply dark mode class to document
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    localStorage.setItem('darkMode', darkMode);
+  }, [darkMode]);
+
+  // Toggle dark mode with smooth transition
+  const toggleDarkMode = () => {
+    // Add transition class for smooth theme change
+    document.documentElement.classList.add('theme-transition');
+    
+    // Toggle dark mode
+    setDarkMode(!darkMode);
+    
+    // Remove transition class after transition completes
+    setTimeout(() => {
+      document.documentElement.classList.remove('theme-transition');
+    }, 300);
+  };
+
+  function getViewFromPath(path) {
+    if (path.includes('researcher-dashboard')) return 'dashboard';
+    if (path.includes('researcher-projects')) return 'projects';
+    if (path.includes('researcher-new-request')) return 'newRequest';
+    if (path.includes('researcher-nearby-labs')) return 'nearbyLabs';
+    if (path.includes('researcher-my-team')) return 'myTeam';
+    if (path.includes('researcher-profile')) return 'profile';
+    if (path.includes('researcher-support')) return 'support';
+    if (path.includes('researcher-help')) return 'help';
+    if (path.includes('researcher-project-detail')) return 'projectDetail';
+    return 'dashboard'; // Default view
+  }
+
+  // Render the appropriate content based on the current view
+  const renderContent = () => {
+    switch (currentView) {
+      case 'dashboard':
+        return <ResearcherDashboard darkMode={darkMode} />;
+      case 'projects':
+        return <MyProjects />;
+      case 'nearbyLabs':
+        return <NearbyLabs />;
+      case 'myTeam':
+        return <MyTeam />;
+      case 'profile':
+        return <Profile />;
+      case 'newRequest':
+        return <NewRequest />;
+      // Add other cases as components are developed
+      default:
+        return <ResearcherDashboard darkMode={darkMode} />;
+    }
+  };
+
+    return (
+    <div className="flex min-h-screen bg-white dark:bg-slate-900">
+      {/* Sidebar */}
+      <ResearcherSidebar currentView={currentView} setCurrentView={setCurrentView} />
+      
+      {/* Main Content */}
+      <div className="flex-1 flex flex-col overflow-hidden relative">
+        {/* Header - Only on the right side */}
+        <ResearcherHeader darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+        
+        {/* Content Area - Added padding-top for fixed header */}
+        <div className="flex-1 overflow-auto bg-slate-50 dark:bg-slate-900 pt-16">
+          {renderContent()}
+          <Footer />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default ResearcherContainer;
