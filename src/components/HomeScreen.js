@@ -279,7 +279,7 @@ function HomeScreen() {
       </div>
       
       {/* Navigation Header */}
-      <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+      <Header darkMode={darkMode} setDarkMode={setDarkMode} />
 
       {/* Hero Section with Apple-inspired Glassmorphism */}
       <section className="relative py-16 lg:py-24 overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900/50 dark:via-gray-900 dark:to-gray-800/30">
@@ -292,7 +292,7 @@ function HomeScreen() {
             playsInline
             className="absolute inset-0 w-full h-full object-cover opacity-60 dark:opacity-40"
           >
-            <source src={'/network.mp4'} type="video/mp4" />
+            <source src={'/network.webm'} type="video/webm" />
             Your browser does not support the video tag.
           </video>
           {/* Video overlay gradient - lighter for better video visibility */}

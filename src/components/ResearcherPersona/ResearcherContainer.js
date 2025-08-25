@@ -118,7 +118,7 @@ function ResearcherContainer() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden relative">
         {/* Header - Only on the right side */}
-        <ResearcherHeader darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+        <ResearcherHeader darkMode={darkMode} setDarkMode={setDarkMode} />
         
         {/* Content Area - Added padding-top for fixed header */}
         <div className="flex-1 overflow-auto bg-gradient-to-br from-gray-50/30 to-blue-50/20 dark:from-gray-900/30 dark:to-gray-800/20 pt-16">
