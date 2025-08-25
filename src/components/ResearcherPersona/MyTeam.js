@@ -846,24 +846,7 @@ function MyTeam() {
                 </div>
               </div>
 
-              {/* Trust Badges */}
-              <div className="mb-6">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-4">Verification & Trust</h3>
-                <div className="flex gap-3">
-                  <div className="bg-white dark:bg-slate-800 px-3 py-2 rounded-full shadow-md border border-slate-100 dark:border-slate-700 flex items-center justify-center transition-transform hover:scale-105">
-                    <div className="text-green-500 flex items-center text-xs font-medium">
-                      <CheckCircle className="w-4 h-4 mr-1.5" />
-                      <span>Verified</span>
-                    </div>
-                  </div>
-                  <div className="bg-white dark:bg-slate-800 px-3 py-2 rounded-full shadow-md border border-slate-100 dark:border-slate-700 flex items-center justify-center transition-transform hover:scale-105">
-                    <div className="text-blue-500 flex items-center text-xs font-medium">
-                      <Shield className="w-4 h-4 mr-1.5" />
-                      <span>Secure</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
+
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-3 mt-8">

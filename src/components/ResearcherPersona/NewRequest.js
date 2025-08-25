@@ -312,21 +312,7 @@ function NewRequest() {
           </div>
         </div>
 
-        {/* Trust Icons */}
-        <div className="flex justify-center items-center gap-6 mt-12 pt-8 border-t border-slate-200 dark:border-slate-700">
-          <div className="bg-white dark:bg-slate-800 px-4 py-2 rounded-full shadow-md border border-slate-100 dark:border-slate-700 flex items-center justify-center transition-transform hover:scale-105">
-            <div className="text-green-500 flex items-center text-sm font-medium">
-              <CheckCircle className="w-4 h-4 mr-2" />
-              <span>Verified</span>
-            </div>
-          </div>
-          <div className="bg-white dark:bg-slate-800 px-4 py-2 rounded-full shadow-md border border-slate-100 dark:border-slate-700 flex items-center justify-center transition-transform hover:scale-105">
-            <div className="text-blue-500 flex items-center text-sm font-medium">
-              <Shield className="w-4 h-4 mr-2" />
-              <span>Secure</span>
-            </div>
-          </div>
-        </div>
+
       </div>
     </div>
   );
@@ -997,23 +983,7 @@ function NewRequest() {
       {/* Navigation Buttons */}
       {renderNavigationButtons()}
 
-      {/* Trust Icons - Always visible */}
-      {submissionMethod !== '' && (
-        <div className="flex justify-center items-center gap-6 mt-16 pt-8 border-t border-slate-200 dark:border-slate-700">
-          <div className="bg-white dark:bg-slate-800 px-4 py-2 rounded-full shadow-md border border-slate-100 dark:border-slate-700 flex items-center justify-center transition-transform hover:scale-105">
-            <div className="text-green-500 flex items-center text-sm font-medium">
-              <CheckCircle className="w-4 h-4 mr-2" />
-              <span>Verified</span>
-            </div>
-          </div>
-          <div className="bg-white dark:bg-slate-800 px-4 py-2 rounded-full shadow-md border border-slate-100 dark:border-slate-700 flex items-center justify-center transition-transform hover:scale-105">
-            <div className="text-blue-500 flex items-center text-sm font-medium">
-              <Shield className="w-4 h-4 mr-2" />
-              <span>Secure</span>
-            </div>
-          </div>
-        </div>
-      )}
+
     </div>
   );
 }

@@ -283,23 +283,39 @@ function HomeScreen() {
 
       {/* Hero Section with Apple-inspired Glassmorphism */}
       <section className="relative py-16 lg:py-24 overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900/50 dark:via-gray-900 dark:to-gray-800/30">
-        {/* Animated background elements */}
+        {/* Video Background */}
         <div className="absolute inset-0 z-0">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="absolute inset-0 w-full h-full object-cover opacity-60 dark:opacity-40"
+          >
+            <source src={'/network.mp4'} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          {/* Video overlay gradient - lighter for better video visibility */}
+          <div className="absolute inset-0 bg-gradient-to-br from-white/70 via-blue-50/60 to-indigo-50/70 dark:from-gray-900/70 dark:via-gray-800/60 dark:to-gray-700/70"></div>
+        </div>
+        
+        {/* Animated background elements */}
+        <div className="absolute inset-0 z-10">
           <div className="absolute top-0 left-0 w-full h-full">
-            {/* Animated gradient circles */}
-            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-blue-400/10 via-indigo-400/10 to-purple-400/10 dark:from-blue-500/20 dark:via-indigo-500/20 dark:to-purple-500/20 rounded-full filter blur-3xl animate-pulse-slow"></div>
-            <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-br from-cyan-400/10 via-blue-400/10 to-indigo-400/10 dark:from-cyan-500/20 dark:via-blue-500/20 dark:to-indigo-500/20 rounded-full filter blur-3xl animate-pulse-slow" style={{ animationDelay: '2s' }}></div>
-            <div className="absolute top-1/3 right-1/3 w-72 h-72 bg-gradient-to-br from-fuchsia-400/10 via-purple-400/10 to-pink-400/10 dark:from-fuchsia-500/20 dark:via-purple-500/20 dark:to-pink-500/20 rounded-full filter blur-3xl animate-pulse-slow" style={{ animationDelay: '4s' }}></div>
+            {/* Animated gradient circles - reduced intensity for video background */}
+            <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-blue-400/5 via-indigo-400/5 to-purple-400/5 dark:from-blue-500/10 dark:via-indigo-500/10 dark:to-purple-500/10 rounded-full filter blur-3xl animate-pulse-slow"></div>
+            <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-br from-cyan-400/5 via-blue-400/5 to-indigo-400/5 dark:from-cyan-500/10 dark:via-blue-500/10 dark:to-indigo-500/10 rounded-full filter blur-3xl animate-pulse-slow" style={{ animationDelay: '2s' }}></div>
+            <div className="absolute top-1/3 right-1/3 w-72 h-72 bg-gradient-to-br from-fuchsia-400/5 via-purple-400/5 to-pink-400/5 dark:from-fuchsia-500/10 dark:via-purple-500/10 dark:to-pink-500/10 rounded-full filter blur-3xl animate-pulse-slow" style={{ animationDelay: '4s' }}></div>
           </div>
           
-          {/* Subtle grid pattern */}
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0wIDBoNjB2NjBIMHoiLz48cGF0aCBkPSJNMzAgMzBoMzB2MzBIMzB6IiBzdHJva2U9InJnYmEoMTQ0LCAxNDQsIDI1NSwgMC4xKSIgc3Ryb2tlLXdpZHRoPSIuNSIvPjxwYXRoIGQ9Ik0wIDMwaDMwdjMwSDB6IiBzdHJva2U9InJnYmEoMTQ0LCAxNDQsIDI1NSwgMC4xKSIgc3Ryb2tlLXdpZHRoPSIuNSIvPjwvZz48L3N2Zz4=')] opacity-30 dark:opacity-10"></div>
+          {/* Subtle grid pattern - reduced for video background */}
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0wIDBoNjB2NjBIMHoiLz48cGF0aCBkPSJNMzAgMzBoMzB2MzBIMzB6IiBzdHJva2U9InJnYmEoMTQ0LCAxNDQsIDI1NSwgMC4xKSIgc3Ryb2tlLXdpZHRoPSIuNSIvPjxwYXRoIGQ9Ik0wIDMwaDMwdjMwSDB6IiBzdHJva2U9InJnYmEoMTQ0LCAxNDQsIDI1NSwgMC4xKSIgc3Ryb2tlLXdpZHRoPSIuNSIvPjwvZz48L3N2Zz4=')] opacity-10 dark:opacity-5"></div>
           
-          {/* Floating particles */}
+          {/* Floating particles - reduced for video background */}
           {[...Array(20)].map((_, i) => (
             <div 
               key={`hero-particle-${i}`} 
-              className="absolute rounded-full bg-white/30 dark:bg-white/10 animate-float"
+              className="absolute rounded-full bg-white/10 dark:bg-white/5 animate-float"
               style={{
                 width: `${2 + Math.random() * 4}px`,
                 height: `${2 + Math.random() * 4}px`,
@@ -312,7 +328,7 @@ function HomeScreen() {
           ))}
         </div>
 
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-20">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
             {/* Content - Left Side with enhanced typography */}
             <div className="space-y-8 relative">
@@ -320,12 +336,12 @@ function HomeScreen() {
               <div className="absolute -top-10 -left-10 w-64 h-64 bg-blue-400/10 dark:bg-blue-500/20 rounded-full filter blur-3xl"></div>
               
               <div className="relative">
-                <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-slate-900 dark:text-white leading-tight tracking-tight">
+                <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-slate-900 dark:text-white leading-tight tracking-tight drop-shadow-sm dark:drop-shadow-lg">
                 Connect Research with
-                  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400"> World-Class Labs</span>
+                  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 drop-shadow-none"> World-Class Labs</span>
               </h1>
               
-                <p className="text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mt-6">
+                <p className="text-lg text-slate-700 dark:text-slate-200 leading-relaxed max-w-2xl mt-6 drop-shadow-sm backdrop-blur-sm bg-white/20 dark:bg-gray-900/20 p-4 rounded-lg border border-white/30 dark:border-gray-700/30">
                 Discover laboratories, collaborate with experts, and accelerate breakthroughs.
               </p>
               </div>
