@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Sun, Moon, Microscope } from 'lucide-react';
 import DarkModeToggle from './DarkModeToggle';
 
-function Header({ darkMode, toggleDarkMode }) {
+function Header({ darkMode, setDarkMode }) {
   const [localDarkMode, setLocalDarkMode] = useState(darkMode);
   // Apply theme class to document when component mounts or darkMode changes
   useEffect(() => {
@@ -48,7 +48,7 @@ function Header({ darkMode, toggleDarkMode }) {
             {/* Enhanced Theme Toggle */}
             <DarkModeToggle onThemeChange={(isDark) => {
               setLocalDarkMode(isDark);
-              if (toggleDarkMode) toggleDarkMode();
+              if (setDarkMode) setDarkMode(isDark);
             }} />
             
             {/* Sign In Button with glassmorphism */}

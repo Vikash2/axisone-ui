@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import DarkModeToggle from '../DarkModeToggle';
 
-function ResearcherHeader({ darkMode, toggleDarkMode }) {
+function ResearcherHeader({ darkMode, setDarkMode }) {
   const [localDarkMode, setLocalDarkMode] = useState(darkMode);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
@@ -91,7 +91,7 @@ function ResearcherHeader({ darkMode, toggleDarkMode }) {
           {/* Enhanced Theme Toggle */}
           <DarkModeToggle onThemeChange={(isDark) => {
             setLocalDarkMode(isDark);
-            if (toggleDarkMode) toggleDarkMode();
+            if (setDarkMode) setDarkMode(isDark);
           }} />
           
           {/* Notifications */}

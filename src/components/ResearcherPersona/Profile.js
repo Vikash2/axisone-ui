@@ -68,14 +68,7 @@ function Profile() {
     citations: 2400
   };
 
-  // Research Stats
-  const researchStats = {
-    totalRequests: 5,
-    pendingProjects: 5,
-    completedProjects: 0,
-    partnerLabs: 0,
-    successRate: '0%'
-  };
+
 
   const tabs = [
     { id: 'profile', label: 'Profile', icon: User },
@@ -274,33 +267,6 @@ function Profile() {
 
   const renderActivityTab = () => (
     <div className="space-y-6">
-      {/* Research Stats */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 p-8">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">Research Stats</h2>
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-          <div className="bg-slate-50 dark:bg-slate-700/30 p-6 rounded-lg text-center">
-            <div className="text-3xl font-bold text-slate-900 dark:text-white mb-1">{researchStats.totalRequests}</div>
-            <div className="text-sm text-slate-500 dark:text-slate-400">Total Requests</div>
-          </div>
-          <div className="bg-slate-50 dark:bg-slate-700/30 p-6 rounded-lg text-center">
-            <div className="text-3xl font-bold text-amber-600 dark:text-amber-400 mb-1">{researchStats.pendingProjects}</div>
-            <div className="text-sm text-slate-500 dark:text-slate-400">Pending Projects</div>
-          </div>
-          <div className="bg-slate-50 dark:bg-slate-700/30 p-6 rounded-lg text-center">
-            <div className="text-3xl font-bold text-green-600 dark:text-green-400 mb-1">{researchStats.completedProjects}</div>
-            <div className="text-sm text-slate-500 dark:text-slate-400">Completed Projects</div>
-          </div>
-          <div className="bg-slate-50 dark:bg-slate-700/30 p-6 rounded-lg text-center">
-            <div className="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-1">{researchStats.partnerLabs}</div>
-            <div className="text-sm text-slate-500 dark:text-slate-400">Partner Labs</div>
-          </div>
-          <div className="bg-slate-50 dark:bg-slate-700/30 p-6 rounded-lg text-center">
-            <div className="text-3xl font-bold text-green-600 dark:text-green-400 mb-1">{researchStats.successRate}</div>
-            <div className="text-sm text-slate-500 dark:text-slate-400">Success Rate</div>
-          </div>
-        </div>
-      </div>
-
       {/* Recent Activity */}
       <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 p-8">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">Recent Activity</h2>

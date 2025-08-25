@@ -3,7 +3,7 @@ import { Microscope } from 'lucide-react';
 
 function Footer() {
   return (
-    <footer className="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-white py-12 border-t border-slate-200 dark:border-slate-700">
+    <footer className="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-white py-8 border-t border-slate-200 dark:border-slate-700 mt-auto flex-shrink-0">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex flex-col lg:flex-row justify-between items-center space-y-8 lg:space-y-0">
           {/* Brand */}

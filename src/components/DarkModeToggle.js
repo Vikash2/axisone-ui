@@ -6,9 +6,22 @@ const DarkModeToggle = ({ className = '', onThemeChange }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem('theme') || 'system';
-    setTheme(savedTheme);
-    applyTheme(savedTheme);
+    // Check if we have the old 'darkMode' boolean setting and convert it
+    const savedDarkMode = localStorage.getItem('darkMode');
+    const savedTheme = localStorage.getItem('theme');
+    
+    let initialTheme = 'system';
+    if (savedTheme) {
+      initialTheme = savedTheme;
+    } else if (savedDarkMode !== null) {
+      // Convert old boolean setting to new theme setting
+      initialTheme = savedDarkMode === 'true' ? 'dark' : 'light';
+      localStorage.setItem('theme', initialTheme);
+      localStorage.removeItem('darkMode'); // Clean up old setting
+    }
+    
+    setTheme(initialTheme);
+    applyTheme(initialTheme);
   }, []);
 
   const applyTheme = (newTheme) => {
@@ -36,6 +49,18 @@ const DarkModeToggle = ({ className = '', onThemeChange }) => {
   const handleThemeChange = (newTheme) => {
     setTheme(newTheme);
     localStorage.setItem('theme', newTheme);
+    
+    // Also update the 'darkMode' key for compatibility with other components
+    if (newTheme === 'dark') {
+      localStorage.setItem('darkMode', 'true');
+    } else if (newTheme === 'light') {
+      localStorage.setItem('darkMode', 'false');
+    } else {
+      // For system, determine based on system preference
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      localStorage.setItem('darkMode', prefersDark.toString());
+    }
+    
     applyTheme(newTheme);
     setIsOpen(false);
   };
