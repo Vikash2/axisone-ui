@@ -166,7 +166,7 @@ function HomeScreen() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-900 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50/50 via-white to-blue-50/30 dark:from-gray-900/50 dark:via-gray-900 dark:to-gray-800/30 transition-colors duration-300 relative overflow-hidden">
       {/* Animated Background Elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Floating Geometric Shapes */}
@@ -282,7 +282,7 @@ function HomeScreen() {
       <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
 
       {/* Hero Section with Apple-inspired Glassmorphism */}
-      <section className="relative py-16 lg:py-24 overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-slate-900 dark:via-indigo-950 dark:to-purple-950">
+      <section className="relative py-16 lg:py-24 overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900/50 dark:via-gray-900 dark:to-gray-800/30">
         {/* Animated background elements */}
         <div className="absolute inset-0 z-0">
           <div className="absolute top-0 left-0 w-full h-full">
@@ -347,8 +347,8 @@ function HomeScreen() {
               <div className="absolute -top-10 -right-10 w-64 h-64 bg-indigo-400/20 dark:bg-indigo-500/30 rounded-full filter blur-3xl"></div>
               
               {/* Apple-inspired glassmorphic card */}
-              <div className="relative backdrop-blur-xl bg-white/70 dark:bg-slate-800/70 rounded-2xl shadow-xl border border-white/20 dark:border-slate-700/50 overflow-hidden transition-all duration-300">
-                <div className="bg-gradient-to-br from-blue-50/90 to-indigo-50/90 dark:from-slate-800/95 dark:to-indigo-950/95 backdrop-blur-sm px-5 py-4 border-b border-white/20 dark:border-indigo-900/30">
+              <div className="relative backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl shadow-xl border border-white/20 dark:border-gray-700/50 overflow-hidden transition-all duration-300">
+                <div className="bg-gradient-to-br from-blue-50/90 to-indigo-50/90 dark:from-gray-800/95 dark:to-gray-900/95 backdrop-blur-sm px-5 py-4 border-b border-white/20 dark:border-gray-700/30">
                   <div className="flex items-center space-x-3">
                     <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 dark:from-blue-400 dark:to-indigo-500 rounded-lg flex items-center justify-center shadow-md">
                       <Sparkles className="w-5 h-5 text-white" />
@@ -360,7 +360,7 @@ function HomeScreen() {
                   </div>
                 </div>
                 
-                <div className="p-5 dark:bg-slate-900/50">
+                <div className="p-5 dark:bg-gray-900/50">
                   {/* Interactive AI Assistant interface */}
                   <div className="relative bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 dark:from-blue-500 dark:via-blue-400 dark:to-indigo-500 text-white px-6 py-5 rounded-xl shadow-lg overflow-hidden group hover:shadow-xl transition-all duration-300 cursor-pointer">
                     {/* Animated background elements */}
@@ -382,7 +382,7 @@ function HomeScreen() {
                   </div>
                   
                   {/* Chat interface with modern minimal design */}
-                  <div className="mt-5 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md p-5 rounded-xl border border-white/30 dark:border-indigo-900/30 shadow-glass dark:shadow-glass-dark">
+                  <div className="mt-5 bg-white/90 dark:bg-gray-800/90 backdrop-blur-md p-5 rounded-xl border border-white/30 dark:border-gray-700/30 shadow-glass dark:shadow-glass-dark">
                     {/* Progress dots */}
                     <div className="flex items-center justify-center mb-5">
                       <div className="flex space-x-2">
@@ -424,7 +424,7 @@ function HomeScreen() {
                         value={chatInput}
                         onChange={(e) => setChatInput(e.target.value)}
                         placeholder="Ask about your research needs..."
-                        className="w-full px-5 py-3.5 pr-14 bg-white/80 dark:bg-slate-700/80 backdrop-blur-sm border border-slate-200/70 dark:border-indigo-800/30 rounded-xl text-sm text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-blue-200/60 focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:focus:ring-blue-400/50 shadow-sm transition-all duration-300"
+                        className="w-full px-5 py-3.5 pr-14 bg-white/80 dark:bg-gray-700/80 backdrop-blur-sm border border-gray-200/70 dark:border-gray-600/30 rounded-xl text-sm text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-300/60 focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:focus:ring-blue-400/50 shadow-sm transition-all duration-300"
                       />
                       <button 
                         onClick={handleChatSubmit}
@@ -436,7 +436,7 @@ function HomeScreen() {
                     
                     {/* Show typing indicator or response - simplified without bubble transition */}
                     {(isAssistantTyping || assistantResponse) && (
-                      <div className="mt-5 p-4 bg-blue-50/90 dark:bg-indigo-900/30 backdrop-blur-md rounded-xl border border-blue-100/50 dark:border-indigo-800/30 shadow-sm">
+                      <div className="mt-5 p-4 bg-blue-50/90 dark:bg-blue-900/30 backdrop-blur-md rounded-xl border border-blue-100/50 dark:border-blue-800/30 shadow-sm">
                         <div className="flex items-start space-x-3">
                           <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 dark:from-blue-500 dark:to-indigo-500 rounded-full flex items-center justify-center mt-0.5 shadow-md">
                             <Sparkles className="w-4 h-4 text-white" />
@@ -464,7 +464,7 @@ function HomeScreen() {
       {/* Stats Section with consistent glassmorphic cards */}
       <section className="py-20 relative overflow-hidden">
         {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-blue-950 -z-10"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900/50 dark:to-gray-800/30 -z-10"></div>
         
         {/* Subtle grid pattern */}
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0wIDBoNjB2NjBIMHoiLz48cGF0aCBkPSJNMzAgMzBoMzB2MzBIMzB6IiBzdHJva2U9InJnYmEoMTQ0LCAxNDQsIDI1NSwgMC4xKSIgc3Ryb2tlLXdpZHRoPSIuNSIvPjxwYXRoIGQ9Ik0wIDMwaDMwdjMwSDB6IiBzdHJva2U9InJnYmEoMTQ0LCAxNDQsIDI1NSwgMC4xKSIgc3Ryb2tlLXdpZHRoPSIuNSIvPjwvZz48L3N2Zz4=')] opacity-30 dark:opacity-10 -z-10"></div>
@@ -497,7 +497,7 @@ function HomeScreen() {
             ].map((stat, index) => (
               <div 
                 key={index}
-                className="backdrop-blur-xl bg-white/70 dark:bg-slate-800/70 rounded-2xl p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-slate-700/50 flex flex-col items-center text-center transform hover:scale-105 transition-all duration-300"
+                className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 flex flex-col items-center text-center transform hover:scale-105 transition-all duration-300"
               >
                 <div className={`w-14 h-14 ${stat.bgColor} rounded-full flex items-center justify-center mb-5 shadow-md`}>
                   {stat.icon}
@@ -560,7 +560,7 @@ function HomeScreen() {
             ].map((role, index) => (
               <div 
                 key={index}
-                className="backdrop-blur-xl bg-white/70 dark:bg-slate-800/70 rounded-2xl p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-slate-700/50 transition-all duration-300 hover:shadow-glass-strong hover:scale-105 flex flex-col"
+                className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 transition-all duration-300 hover:shadow-glass-strong hover:scale-105 flex flex-col"
               >
                 <div className="flex justify-center mb-8">
                   <div className={`w-20 h-20 ${role.bgColor} rounded-full flex items-center justify-center shadow-lg`}>
@@ -589,7 +589,7 @@ function HomeScreen() {
       </section>
 
       {/* Why Choose Section with consistent glassmorphic design */}
-      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-slate-50 to-indigo-50 dark:from-slate-900 dark:to-indigo-950">
+      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-slate-50 to-indigo-50 dark:from-gray-900/50 dark:via-gray-900 dark:to-gray-800/30">
         {/* Subtle grid pattern */}
         <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0wIDBoNjB2NjBIMHoiLz48cGF0aCBkPSJNMzAgMzBoMzB2MzBIMzB6IiBzdHJva2U9InJnYmEoMTQ0LCAxNDQsIDI1NSwgMC4xKSIgc3Ryb2tlLXdpZHRoPSIuNSIvPjxwYXRoIGQ9Ik0wIDMwaDMwdjMwSDB6IiBzdHJva2U9InJnYmEoMTQ0LCAxNDQsIDI1NSwgMC4xKSIgc3Ryb2tlLXdpZHRoPSIuNSIvPjwvZz48L3N2Zz4=')] opacity-30 dark:opacity-10 -z-10"></div>
         
@@ -627,7 +627,7 @@ function HomeScreen() {
             ].map((feature, index) => (
               <div 
                 key={index}
-                className="backdrop-blur-xl bg-white/70 dark:bg-slate-800/70 rounded-2xl p-6 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-slate-700/50 transition-all duration-300 hover:shadow-glass-strong hover:-translate-y-1"
+                className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl p-6 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 transition-all duration-300 hover:shadow-glass-strong hover:-translate-y-1"
               >
                 <div className="flex items-center mb-5">
                   <div className={`w-12 h-12 ${feature.bgColor} rounded-full flex items-center justify-center mr-4 shadow-md`}>
@@ -667,7 +667,7 @@ function HomeScreen() {
             {testimonials.map((testimonial, index) => (
               <div 
                 key={testimonial.id} 
-                className="backdrop-blur-xl bg-white/70 dark:bg-slate-800/70 rounded-2xl p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-slate-700/50 transition-all duration-300 hover:shadow-glass-strong"
+                className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 transition-all duration-300 hover:shadow-glass-strong"
               >
                 <div className="flex items-start mb-5">
                   <div className={`w-12 h-12 ${testimonial.bgColor} rounded-full flex items-center justify-center text-white font-medium text-sm mr-4 shadow-md`}>
