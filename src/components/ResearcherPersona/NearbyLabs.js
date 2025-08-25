@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   MapPin,
   Search,
@@ -17,26 +17,17 @@ import {
 
 function NearbyLabs() {
   const [searchTerm, setSearchTerm] = useState('');
+  const [activeFilter, setActiveFilter] = useState('all');
   const [distanceFilter, setDistanceFilter] = useState('Within 200 miles');
-  const [sortBy, setSortBy] = useState('Distance');
   const [distanceUnit, setDistanceUnit] = useState('Miles');
+  const [sortBy, setSortBy] = useState('Most Recent');
   const [viewMode, setViewMode] = useState('card');
   const [currentPage, setCurrentPage] = useState(1);
-  const [resultsPerPage] = useState(3); // Show 3 labs per page
+  const [resultsPerPage, setResultsPerPage] = useState(2);
   const [selectedLab, setSelectedLab] = useState(null);
   const [showModal, setShowModal] = useState(false);
-  const [activeLocationFilter, setActiveLocationFilter] = useState('all');
-  const [activeSpecialtyFilter, setActiveSpecialtyFilter] = useState('all');
 
-  // Mock data for labs overview
-  const labsOverview = {
-    totalLabs: 4,
-    vettedLabs: 2,
-    nonVettedLabs: 2,
-    activeProjects: 315
-  };
-
-  // Mock data for laboratories
+  // Mock data for laboratories - MOVED BEFORE CALCULATIONS
   const laboratories = [
     {
       id: 1,
@@ -92,31 +83,78 @@ function NearbyLabs() {
     }
   ];
 
-  // Filter tabs
-  const filterTabs = [
-    { id: 'all', label: 'All Locations', count: 127 },
-    { id: 'within50', label: 'Within 50km', count: 12 },
-    { id: 'within500', label: 'Within 500km', count: 45 },
-    { id: 'national', label: 'National', count: 89 },
-    { id: 'international', label: 'International', count: 38 }
-  ];
+  // Mock data for labs overview
+  const labsOverview = {
+    totalLabs: 4,
+    vettedLabs: 2,
+    nonVettedLabs: 2,
+    activeProjects: 315
+  };
 
-  // Specialty tags
-  const specialtyTags = [
-    { id: 'all', label: 'All Specialties', count: 127 },
-    { id: 'genomics', label: 'Genomics', count: 34 },
-    { id: 'proteomics', label: 'Proteomics', count: 28 },
-    { id: 'cellCulture', label: 'Cell Culture', count: 22 },
-    { id: 'verified', label: 'Verified Only', count: null }
-  ];
+  // Calculate filter counts - MOVED AFTER laboratories DEFINITION
+  const vettedLabs = laboratories.filter(lab => lab.vetted);
+  const academicLabs = laboratories.filter(lab => lab.type === 'Academic');
+  const researchLabs = laboratories.filter(lab => lab.type === 'Research');
+  const highComplianceLabs = laboratories.filter(lab => parseInt(lab.complianceScore) >= 90);
+
+  // Filter labs based on active filter
+  const getFilteredLabs = () => {
+    switch(activeFilter) {
+      case 'vetted':
+        return vettedLabs;
+      case 'academic':
+        return academicLabs;
+      case 'research':
+        return researchLabs;
+      case 'high-compliance':
+        return highComplianceLabs;
+      default:
+        return laboratories;
+    }
+  };
+
+  const filteredLabs = getFilteredLabs();
+
+  // Reset current page when filter changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeFilter]);
+
+  // Convert distance display based on unit selection
+  const convertDistance = (distance) => {
+    if (distanceUnit === 'KM') {
+      // Convert miles to km (rough conversion for display)
+      if (distance.includes('miles')) {
+        const miles = parseFloat(distance);
+        const km = (miles * 1.609344).toFixed(1);
+        return `${km} km`;
+      }
+      // If already in km, return as is
+      if (distance.includes('km')) {
+        return distance;
+      }
+    } else {
+      // Convert km to miles if needed
+      if (distance.includes('km') && !distance.includes('miles')) {
+        const km = parseFloat(distance);
+        const miles = (km / 1.609344).toFixed(1);
+        return `${miles} miles`;
+      }
+      // If already in miles, return as is
+      if (distance.includes('miles')) {
+        return distance;
+      }
+    }
+    return distance; // fallback
+  };
   
   // Get labs for current page
   const indexOfLastLab = currentPage * resultsPerPage;
   const indexOfFirstLab = indexOfLastLab - resultsPerPage;
-  const currentLabs = laboratories.slice(indexOfFirstLab, indexOfLastLab);
+  const currentLabs = filteredLabs.slice(indexOfFirstLab, indexOfLastLab);
   
   // Pagination logic
-  const totalPages = Math.ceil(laboratories.length / resultsPerPage);
+  const totalPages = Math.ceil(filteredLabs.length / resultsPerPage);
   const pageNumbers = [];
   for (let i = 1; i <= totalPages; i++) {
     pageNumbers.push(i);
@@ -209,27 +247,97 @@ function NearbyLabs() {
         </div>
       </div>
 
-      {/* Search and Filters */}
+      {/* Search Bar */}
       <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 p-6 mb-8">
-        <div className="flex flex-col md:flex-row items-start md:items-center gap-4 mb-6">
-          {/* Search Bar */}
-          <div className="relative w-full md:max-w-xl">
-            <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-              <Search className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-            </div>
-            <input
-              type="search"
-              placeholder="Search labs by name, location, or services..."
-              className="w-full py-2 pl-10 pr-4 bg-slate-100/70 dark:bg-slate-700/50 border border-slate-200/70 dark:border-slate-600/50 rounded-lg text-sm text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-transparent"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-            />
+        <div className="relative w-full">
+          <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+            <Search className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+          </div>
+          <input
+            type="search"
+            placeholder="Search labs by name, location, or services..."
+            className="w-full py-3 pl-10 pr-4 bg-slate-50 dark:bg-slate-700/50 border border-slate-200/70 dark:border-slate-600/50 rounded-lg text-sm text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-transparent"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+        </div>
+      </div>
+
+      {/* Filter Bar - Matching Screenshot Structure */}
+      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 p-6 mb-8">
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+          {/* Filter Buttons */}
+          <div className="flex flex-wrap gap-3">
+            {/* All Labs */}
+            <button 
+              className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                activeFilter === 'all' 
+                  ? 'bg-blue-600 text-white shadow-md' 
+                  : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+              }`}
+              onClick={() => setActiveFilter('all')}
+            >
+              <Filter className="w-4 h-4 mr-2" />
+              All Labs
+              <span className="ml-2 bg-white/20 dark:bg-slate-800/50 px-2 py-0.5 text-xs rounded-full">
+                {laboratories.length}
+              </span>
+            </button>
+
+            {/* Vetted */}
+            <button 
+              className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                activeFilter === 'vetted' 
+                  ? 'bg-green-600 text-white shadow-md' 
+                  : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+              }`}
+              onClick={() => setActiveFilter('vetted')}
+            >
+              <CheckCircle className="w-4 h-4 mr-2" />
+              Vetted
+              <span className="ml-2 bg-white/20 dark:bg-slate-800/50 px-2 py-0.5 text-xs rounded-full">
+                {vettedLabs.length}
+              </span>
+            </button>
+
+            {/* Academic */}
+            <button 
+              className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                activeFilter === 'academic' 
+                  ? 'bg-purple-600 text-white shadow-md' 
+                  : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+              }`}
+              onClick={() => setActiveFilter('academic')}
+            >
+              <Users className="w-4 h-4 mr-2" />
+              Academic
+              <span className="ml-2 bg-white/20 dark:bg-slate-800/50 px-2 py-0.5 text-xs rounded-full">
+                {academicLabs.length}
+              </span>
+            </button>
+
+            {/* Research */}
+            <button 
+              className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                activeFilter === 'research' 
+                  ? 'bg-amber-600 text-white shadow-md' 
+                  : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+              }`}
+              onClick={() => setActiveFilter('research')}
+            >
+              <Activity className="w-4 h-4 mr-2" />
+              Research
+              <span className="ml-2 bg-white/20 dark:bg-slate-800/50 px-2 py-0.5 text-xs rounded-full">
+                {researchLabs.length}
+              </span>
+            </button>
           </div>
 
-          {/* Distance Filter */}
-          <div className="flex items-center space-x-2 w-full md:w-auto">
+          {/* Right Side Controls */}
+          <div className="flex items-center gap-4">
+            {/* Distance Filter */}
             <select
-              className="appearance-none bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 py-2 px-4 pr-8 rounded-lg text-sm leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500/50"
+              className="appearance-none bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 py-2 px-4 pr-8 rounded-lg text-sm leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500/50"
               value={distanceFilter}
               onChange={(e) => setDistanceFilter(e.target.value)}
             >
@@ -240,20 +348,10 @@ function NearbyLabs() {
               <option>All Locations</option>
             </select>
 
-            <select
-              className="appearance-none bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 py-2 px-4 pr-8 rounded-lg text-sm leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500/50"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-            >
-              <option>Distance</option>
-              <option>Alphabetical</option>
-              <option>Rating</option>
-              <option>Response Time</option>
-            </select>
-
+            {/* Distance Unit Toggle */}
             <div className="flex rounded-lg overflow-hidden shadow-sm border border-slate-200 dark:border-slate-600">
               <button 
-                className={`px-4 py-2 text-xs font-medium transition-colors duration-200 ${
+                className={`px-3 py-2 text-sm font-medium transition-colors duration-200 ${
                   distanceUnit === 'Miles' 
                     ? 'bg-blue-600 text-white shadow-inner font-semibold' 
                     : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600'
@@ -263,7 +361,7 @@ function NearbyLabs() {
                 Miles
               </button>
               <button 
-                className={`px-4 py-2 text-xs font-medium transition-colors duration-200 ${
+                className={`px-3 py-2 text-sm font-medium transition-colors duration-200 ${
                   distanceUnit === 'KM' 
                     ? 'bg-blue-600 text-white shadow-inner font-semibold' 
                     : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600'
@@ -273,91 +371,63 @@ function NearbyLabs() {
                 KM
               </button>
             </div>
-          </div>
-        </div>
 
-        {/* Filter chips/tabs */}
-        <div className="mb-6">
-          <div className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Found {laboratories.length} labs within 200 miles</div>
-          <div className="flex flex-wrap gap-2">
-            {filterTabs.map((tab) => (
-              <button 
-                key={tab.id}
-                className={`flex items-center py-1.5 px-3 rounded-full text-sm transition-all duration-200 ${
-                  tab.id === activeLocationFilter 
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-                }`}
-                onClick={() => setActiveLocationFilter(tab.id)}
+            {/* Sort Dropdown */}
+            <div className="relative">
+              <select
+                className="appearance-none bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 py-2 px-4 pr-10 rounded-lg text-sm leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500/50 min-w-[180px]"
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
               >
-                {tab.label}
-                <span className={`ml-1.5 ${tab.id === activeLocationFilter ? 'bg-white/30' : 'bg-blue-100 dark:bg-blue-900/30'} ${tab.id === activeLocationFilter ? 'text-white' : 'text-blue-600 dark:text-blue-400'} px-2 py-0.5 text-xs font-medium rounded-full shadow-sm`}>
-                  {tab.count}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
+                <option value="Most Recent">Sort by Most Recent</option>
+                <option value="Distance">Sort by Distance</option>
+                <option value="Rating">Sort by Rating</option>
+                <option value="Alphabetical">Sort Alphabetically</option>
+                <option value="Compliance">Sort by Compliance</option>
+              </select>
+              <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+                <ChevronDown className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+              </div>
+            </div>
 
-        {/* Specialty filters */}
-        <div className="flex flex-wrap gap-2">
-          {specialtyTags.map((tag) => (
-            <button 
-              key={tag.id}
-              className={`flex items-center py-1.5 px-3 rounded-full text-sm transition-all duration-200 ${
-                tag.id === activeSpecialtyFilter 
-                  ? 'bg-green-600 text-white shadow-md'
-                  : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-              }`}
-              onClick={() => setActiveSpecialtyFilter(tag.id)}
-            >
-              {tag.id === 'verified' && <CheckCircle className="w-3.5 h-3.5 mr-1" />}
-              {tag.label}
-              {tag.count && 
-                <span className={`ml-1.5 ${tag.id === activeSpecialtyFilter ? 'bg-white/30' : 'bg-green-100 dark:bg-green-900/30'} ${tag.id === activeSpecialtyFilter ? 'text-white' : 'text-green-600 dark:text-green-400'} px-2 py-0.5 text-xs font-medium rounded-full shadow-sm`}>
-                  {tag.count}
-                </span>
-              }
-            </button>
-          ))}
+            {/* View Mode Toggle */}
+            <div className="flex bg-slate-100 dark:bg-slate-700 rounded-lg p-1 shadow-md">
+              <button 
+                className={`w-9 h-9 flex items-center justify-center rounded-md transition-colors ${
+                  viewMode === 'card' 
+                    ? 'bg-blue-600 text-white shadow-md' 
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+                }`}
+                onClick={() => setViewMode('card')}
+              >
+                <Grid className="w-4 h-4" />
+              </button>
+              <button 
+                className={`w-9 h-9 flex items-center justify-center rounded-md transition-colors ${
+                  viewMode === 'list' 
+                    ? 'bg-blue-600 text-white shadow-md' 
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+                }`}
+                onClick={() => setViewMode('list')}
+              >
+                <List className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
 
       {/* Lab Cards */}
       <div className="mb-6">
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6">
-          <div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-              {laboratories.length} Laboratories
-              <span className="block text-sm font-normal text-slate-500 dark:text-slate-400 mt-1">
-                Showing laboratories matching your criteria
-              </span>
-            </h2>
-          </div>
-          
-          {/* View Mode Toggle */}
-          <div className="mt-3 sm:mt-0 flex bg-slate-100 dark:bg-slate-700 rounded-lg p-1 shadow-md">
-            <button 
-              className={`w-9 h-9 flex items-center justify-center rounded-md transition-colors ${
-                viewMode === 'card' 
-                  ? 'bg-blue-600 text-white shadow-md' 
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-              }`}
-              onClick={() => setViewMode('card')}
-            >
-              <Grid className="w-4 h-4" />
-            </button>
-            <button 
-              className={`w-9 h-9 flex items-center justify-center rounded-md transition-colors ${
-                viewMode === 'list' 
-                  ? 'bg-blue-600 text-white shadow-md' 
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-              }`}
-              onClick={() => setViewMode('list')}
-            >
-              <List className="w-4 h-4" />
-            </button>
-          </div>
+        <div className="mb-6">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+            {filteredLabs.length} Laboratories
+            <span className="block text-sm font-normal text-slate-500 dark:text-slate-400 mt-1">
+              {distanceFilter === 'All Locations' 
+                ? 'Showing laboratories from all locations' 
+                : `Found ${filteredLabs.length} labs ${distanceFilter.toLowerCase()}`}
+            </span>
+          </h2>
         </div>
 
         {/* Card View */}
@@ -373,7 +443,7 @@ function NearbyLabs() {
                   <div className="flex justify-between items-start mb-4">
                     <h3 className="text-xl font-bold text-slate-900 dark:text-white truncate max-w-[70%]">{lab.name}</h3>
                     <div className="bg-blue-600 text-white text-sm font-medium px-3 py-1 rounded-full whitespace-nowrap ml-2">
-                      {lab.distance}
+                      {convertDistance(lab.distance)}
                     </div>
                   </div>
 
@@ -517,7 +587,7 @@ function NearbyLabs() {
                       {/* Distance Badge */}
                       <div className="flex justify-end mb-2">
                         <div className="bg-blue-600 text-white text-sm font-medium px-3 py-1 rounded-full whitespace-nowrap">
-                          {lab.distance}
+                          {convertDistance(lab.distance)}
                         </div>
                       </div>
                       
@@ -552,7 +622,7 @@ function NearbyLabs() {
       {/* Pagination */}
       <div className="mt-8 flex justify-between items-center">
         <div className="text-sm text-slate-500 dark:text-slate-400">
-          Showing {indexOfFirstLab + 1} to {Math.min(indexOfLastLab, laboratories.length)} of {laboratories.length} results
+          Showing {indexOfFirstLab + 1} to {Math.min(indexOfLastLab, filteredLabs.length)} of {filteredLabs.length} results
         </div>
 
         <div className="flex space-x-2">
@@ -639,7 +709,7 @@ function NearbyLabs() {
                 
                 <div className="bg-slate-50 dark:bg-slate-700/30 p-4 rounded-lg">
                   <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">DISTANCE</div>
-                  <div className="text-lg font-semibold text-blue-600 dark:text-blue-400">{selectedLab.distance}</div>
+                  <div className="text-lg font-semibold text-blue-600 dark:text-blue-400">{convertDistance(selectedLab.distance)}</div>
                 </div>
               </div>
 
