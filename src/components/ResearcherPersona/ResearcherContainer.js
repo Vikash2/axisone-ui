@@ -111,7 +111,7 @@ function ResearcherContainer() {
   };
 
     return (
-    <div className="flex min-h-screen bg-white dark:bg-slate-900">
+    <div className="flex min-h-screen bg-gradient-to-br from-gray-50/50 via-white to-blue-50/30 dark:from-gray-900/50 dark:via-gray-900 dark:to-gray-800/30">
       {/* Sidebar */}
       <ResearcherSidebar currentView={currentView} setCurrentView={setCurrentView} />
       
@@ -121,7 +121,7 @@ function ResearcherContainer() {
         <ResearcherHeader darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
         
         {/* Content Area - Added padding-top for fixed header */}
-        <div className="flex-1 overflow-auto bg-slate-50 dark:bg-slate-900 pt-16">
+        <div className="flex-1 overflow-auto bg-gradient-to-br from-gray-50/30 to-blue-50/20 dark:from-gray-900/30 dark:to-gray-800/20 pt-16">
           {renderContent()}
           <Footer />
         </div>
