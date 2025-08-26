@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { 
   Users, 
@@ -19,6 +19,7 @@ import {
   Database,
   ArrowRight,
   CheckCircle,
+  Check,
   Star,
   Beaker,
   Dna,
@@ -45,6 +46,60 @@ function HomeScreen() {
   const [assistantResponse, setAssistantResponse] = useState('');
   const [selectedRole, setSelectedRole] = useState(null);
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false);
+  const videoRef = useRef(null);
+
+  // Define testimonials array early
+  const testimonials = [
+    {
+      id: 1,
+      text: "AxisOne transformed how we collaborate. What used to take weeks now happens in days.",
+      author: "Dr. Sarah Chen",
+      position: "Principal Researcher, Stanford",
+      initials: "SC",
+      bgColor: "bg-blue-500"
+    },
+    {
+      id: 2,
+      text: "The platform's AI matching saved us months of searching for the right expertise.",
+      author: "Dr. Michael Rodriguez",
+      position: "Lab Director, MIT",
+      initials: "MR",
+      bgColor: "bg-indigo-500"
+    },
+    {
+      id: 3,
+      text: "Seamless integration with our existing workflows. Highly recommended!",
+      author: "Dr. Emily Watson",
+      position: "Research Scientist, Harvard",
+      initials: "EW",
+      bgColor: "bg-purple-500"
+    },
+    {
+      id: 4,
+      text: "Outstanding platform that connects researchers worldwide. The AI recommendations are incredibly accurate.",
+      author: "Dr. James Anderson",
+      position: "Senior Scientist, Oxford",
+      initials: "JA",
+      bgColor: "bg-green-500"
+    },
+    {
+      id: 5,
+      text: "AxisOne has revolutionized our research workflow. We've increased our collaboration efficiency by 300%.",
+      author: "Dr. Lisa Zhang",
+      position: "Research Director, Caltech",
+      initials: "LZ",
+      bgColor: "bg-pink-500"
+    },
+    {
+      id: 6,
+      text: "The quality of lab matches is exceptional. We found our perfect research partners within days.",
+      author: "Dr. Robert Kim",
+      position: "Principal Investigator, Yale",
+      initials: "RK",
+      bgColor: "bg-teal-500"
+    }
+  ];
 
   // Initialize dark mode based on user preference or system preference
   useEffect(() => {
@@ -87,6 +142,25 @@ function HomeScreen() {
   useEffect(() => {
     localStorage.setItem('darkMode', darkMode);
   }, [darkMode]);
+
+  // Set video playback rate to 40% of original speed
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.playbackRate = 0.4;
+    }
+  }, []);
+
+  // Auto-advance testimonials carousel
+  useEffect(() => {
+    if (isCarouselPaused) return;
+    
+    const totalSlides = Math.ceil(testimonials.length / 3);
+    const interval = setInterval(() => {
+      setActiveTestimonial((prev) => (prev + 1) % totalSlides);
+    }, 5000); // Change every 5 seconds
+
+    return () => clearInterval(interval);
+  }, [testimonials.length, isCarouselPaused]);
 
   // Toggle dark mode with smooth transition
   const toggleDarkMode = () => {
@@ -137,147 +211,20 @@ function HomeScreen() {
     
     setChatInput('');
   };
-  
-  const testimonials = [
-    {
-      id: 1,
-      text: "AxisOne transformed how we collaborate. What used to take weeks now happens in days.",
-      author: "Dr. Sarah Chen",
-      position: "Principal Researcher, Stanford",
-      initials: "SC",
-      bgColor: "bg-blue-500"
-    },
-    {
-      id: 2,
-      text: "The platform's AI matching saved us months of searching for the right expertise.",
-      author: "Dr. Michael Rodriguez",
-      position: "Lab Director, MIT",
-      initials: "MR",
-      bgColor: "bg-indigo-500"
-    },
-    {
-      id: 3,
-      text: "Seamless integration with our existing workflows. Highly recommended!",
-      author: "Dr. Emily Watson",
-      position: "Research Scientist, Harvard",
-      initials: "EW",
-      bgColor: "bg-purple-500"
-    }
-  ];
+
+  // Calculate total slides (groups of 3)
+  const totalSlides = Math.ceil(testimonials.length / 3);
+
+  // Testimonial navigation functions
+  const goToTestimonial = (slideIndex) => {
+    setActiveTestimonial(slideIndex);
+    setIsCarouselPaused(true);
+    // Resume auto-advance after 10 seconds
+    setTimeout(() => setIsCarouselPaused(false), 10000);
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50/50 via-white to-blue-50/30 dark:from-gray-900/50 dark:via-gray-900 dark:to-gray-800/30 transition-colors duration-300 relative overflow-hidden">
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {/* Floating Geometric Shapes */}
-        <div className="absolute top-20 left-10 w-32 h-32 border-2 border-blue-300/30 dark:border-blue-500/30 rounded-full animate-spin-slow"></div>
-        <div className="absolute top-40 right-20 w-24 h-24 bg-gradient-to-br from-indigo-400/20 to-purple-400/20 dark:from-indigo-500/20 dark:to-purple-500/20 rounded-lg rotate-45 animate-bounce-slow"></div>
-        <div className="absolute bottom-32 left-1/4 w-20 h-20 border border-green-300/40 dark:border-green-500/40 rounded-full animate-pulse"></div>
-        <div className="absolute top-1/3 right-1/3 w-16 h-16 bg-gradient-to-br from-pink-400/20 to-red-400/20 dark:from-pink-500/20 dark:to-red-500/20 rounded-full animate-ping"></div>
-        
-        {/* Interactive Hexagon Grid */}
-        <div className="absolute top-0 left-0 w-full h-full opacity-10 dark:opacity-15">
-          {[...Array(8)].map((_, row) => 
-            [...Array(12)].map((_, col) => (
-              <div
-                key={`hex-${row}-${col}`}
-                className="absolute w-16 h-16 bg-gradient-to-br from-blue-400/20 to-indigo-400/20 dark:from-blue-500/20 dark:to-indigo-500/20 clip-path-hexagon animate-pulse-slow"
-                style={{
-                  left: `${col * 14}%`,
-                  top: `${row * 12}%`,
-                  animationDelay: `${(row + col) * 0.3}s`,
-                  animationDuration: '4s'
-                }}
-              />
-            ))
-          )}
-        </div>
-        
-        {/* DNA Helix Animation */}
-        <div className="absolute top-1/2 left-0 w-full h-64 opacity-20 dark:opacity-30">
-          {[...Array(20)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-2 h-2 bg-blue-400 dark:bg-blue-300 rounded-full animate-float"
-              style={{
-                left: `${(i * 5) % 100}%`,
-                top: `${20 + Math.sin(i * 0.3) * 30}%`,
-                animationDelay: `${i * 0.2}s`,
-                animationDuration: '4s'
-              }}
-            />
-          ))}
-        </div>
-        
-        {/* Molecular Connections */}
-        <div className="absolute inset-0">
-          {[...Array(15)].map((_, i) => (
-            <div
-              key={`molecule-${i}`}
-              className="absolute w-1 h-1 bg-indigo-400/60 dark:bg-indigo-300/60 rounded-full animate-pulse"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 3}s`,
-                animationDuration: `${2 + Math.random() * 2}s`
-              }}
-            />
-          ))}
-        </div>
-        
-        {/* Animated Grid Pattern */}
-        <div className="absolute inset-0 opacity-5 dark:opacity-10">
-          <svg className="w-full h-full" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="animatedGrid" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
-                <path d="M 10 0 L 0 0 0 10" fill="none" stroke="currentColor" strokeWidth="0.1" className="animate-pulse">
-                  <animate attributeName="stroke-opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/>
-                </path>
-              </pattern>
-            </defs>
-            <rect x="0" y="0" width="100%" height="100%" fill="url(#animatedGrid)" />
-          </svg>
-        </div>
-        
-        {/* Floating Tech Icons */}
-        <div className="absolute top-1/4 left-1/3 w-8 h-8 text-blue-400/30 dark:text-blue-300/30 animate-float-fast">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-          </svg>
-        </div>
-        <div className="absolute bottom-1/3 right-1/4 w-6 h-6 text-indigo-400/30 dark:text-indigo-300/30 animate-float-fast" style={{animationDelay: '1s'}}>
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-          </svg>
-        </div>
-      </div>
-      
-      {/* Gradient Orbs with Animation */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-blue-400/20 via-indigo-400/20 to-purple-400/20 dark:from-blue-500/20 dark:via-indigo-500/20 dark:to-purple-500/20 rounded-full filter blur-3xl animate-pulse-slow"></div>
-        <div className="absolute bottom-1/4 right-1/3 w-64 h-64 bg-gradient-to-br from-green-400/20 via-teal-400/20 to-cyan-400/20 dark:from-green-500/20 dark:via-teal-500/20 dark:to-cyan-500/20 rounded-full filter blur-3xl animate-pulse-slow" style={{ animationDelay: '2s' }}></div>
-        <div className="absolute top-1/2 right-1/4 w-80 h-80 bg-gradient-to-br from-pink-400/20 via-rose-400/20 to-red-400/20 dark:from-pink-500/20 dark:via-rose-500/20 dark:to-red-500/20 rounded-full filter blur-3xl animate-pulse-slow" style={{ animationDelay: '4s' }}></div>
-      </div>
-      
-      {/* Floating Particles with Physics-like Movement */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        {[...Array(25)].map((_, i) => (
-          <div 
-            key={`particle-${i}`} 
-            className="absolute rounded-full bg-gradient-to-br from-blue-400/30 to-indigo-400/30 dark:from-blue-300/40 dark:to-indigo-300/40 animate-float"
-            style={{
-              width: `${3 + Math.random() * 8}px`,
-              height: `${3 + Math.random() * 8}px`,
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDuration: `${8 + Math.random() * 12}s`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationTimingFunction: 'ease-in-out'
-            }}
-          />
-        ))}
-      </div>
-      
       {/* Navigation Header */}
       <Header darkMode={darkMode} setDarkMode={setDarkMode} />
 
@@ -286,6 +233,7 @@ function HomeScreen() {
         {/* Video Background */}
         <div className="absolute inset-0 z-0">
           <video
+            ref={videoRef}
             autoPlay
             loop
             muted
@@ -363,7 +311,7 @@ function HomeScreen() {
               <div className="absolute -top-10 -right-10 w-64 h-64 bg-indigo-400/20 dark:bg-indigo-500/30 rounded-full filter blur-3xl"></div>
               
               {/* Apple-inspired glassmorphic card */}
-              <div className="relative backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl shadow-xl border border-white/20 dark:border-gray-700/50 overflow-hidden transition-all duration-300">
+              <div className="relative backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 overflow-hidden transition-all duration-300 hover:shadow-glass-strong dark:hover:shadow-glass-strong-dark">
                 <div className="bg-gradient-to-br from-blue-50/90 to-indigo-50/90 dark:from-gray-800/95 dark:to-gray-900/95 backdrop-blur-sm px-5 py-4 border-b border-white/20 dark:border-gray-700/30">
                   <div className="flex items-center space-x-3">
                     <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 dark:from-blue-400 dark:to-indigo-500 rounded-lg flex items-center justify-center shadow-md">
@@ -474,23 +422,24 @@ function HomeScreen() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Stats Section with consistent glassmorphic cards */}
-      <section className="py-20 relative overflow-hidden">
-        {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-50 to-blue-50 dark:from-gray-900/50 dark:to-gray-800/30 -z-10"></div>
-        
-        {/* Subtle grid pattern */}
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0wIDBoNjB2NjBIMHoiLz48cGF0aCBkPSJNMzAgMzBoMzB2MzBIMzB6IiBzdHJva2U9InJnYmEoMTQ0LCAxNDQsIDI1NSwgMC4xKSIgc3Ryb2tlLXdpZHRoPSIuNSIvPjxwYXRoIGQ9Ik0wIDMwaDMwdjMwSDB6IiBzdHJva2U9InJnYmEoMTQ0LCAxNDQsIDI1NSwgMC4xKSIgc3Ryb2tlLXdpZHRoPSIuNSIvPjwvZz48L3N2Zz4=')] opacity-30 dark:opacity-10 -z-10"></div>
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          {/* Standalone Verified Badge */}
+          <div className="mt-12 mb-8 flex justify-center">
+            <div className="animate-shine-border text-white px-8 py-3.5 rounded-full text-base font-bold shadow-2xl flex items-center space-x-3 transform hover:scale-110 transition-all duration-300 shadow-emerald-500/25">
+              <div className="relative">
+                <Shield className="w-7 h-7 text-white drop-shadow-lg" />
+                <Check className="w-4 h-4 text-white absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 stroke-2" />
+              </div>
+              <span className="tracking-wide">VERIFIED</span>
+            </div>
+          </div>
+          
+          {/* Stats Cards moved into hero section */}
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
             {/* Stats Cards with consistent glassmorphic design */}
             {[
               {
-                icon: <Network className="w-6 h-6 text-blue-600 dark:text-blue-400" />,
+                icon: <Globe className="w-6 h-6 text-blue-600 dark:text-blue-400" />,
                 bgColor: "bg-blue-100 dark:bg-blue-900/30",
                 title: "500+",
                 subtitle: "Global Labs",
@@ -513,28 +462,24 @@ function HomeScreen() {
             ].map((stat, index) => (
               <div 
                 key={index}
-                className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 flex flex-col items-center text-center transform hover:scale-105 transition-all duration-300"
+                className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 flex flex-col items-center text-center transform hover:scale-105 hover:shadow-glass-strong dark:hover:shadow-glass-strong-dark transition-all duration-300"
               >
                 <div className={`w-14 h-14 ${stat.bgColor} rounded-full flex items-center justify-center mb-5 shadow-md`}>
                   {stat.icon}
-              </div>
+                </div>
                 <h3 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{stat.title}</h3>
                 <p className="text-base font-medium text-slate-700 dark:text-slate-300">{stat.subtitle}</p>
                 <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{stat.description}</p>
-            </div>
+              </div>
             ))}
           </div>
         </div>
       </section>
-      
+
       {/* Choose Your Path Section with glassmorphic cards */}
-      <section className="py-24 relative overflow-hidden">
-        {/* Animated background elements */}
-        <div className="absolute inset-0 z-0">
-          {/* Gradient orbs */}
-          <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-gradient-to-br from-blue-400/5 via-indigo-400/5 to-purple-400/5 dark:from-blue-500/10 dark:via-indigo-500/10 dark:to-purple-500/10 rounded-full filter blur-3xl animate-pulse-slow"></div>
-          <div className="absolute bottom-1/3 left-1/4 w-80 h-80 bg-gradient-to-br from-green-400/5 via-teal-400/5 to-cyan-400/5 dark:from-green-500/10 dark:via-teal-500/10 dark:to-cyan-500/10 rounded-full filter blur-3xl animate-pulse-slow" style={{ animationDelay: '2s' }}></div>
-        </div>
+      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-slate-50 to-blue-50/30 dark:from-gray-900 dark:to-gray-800/50">
+        {/* Static background overlay */}
+        <div className="absolute inset-0 bg-white/40 dark:bg-gray-900/60"></div>
         
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
@@ -576,7 +521,7 @@ function HomeScreen() {
             ].map((role, index) => (
               <div 
                 key={index}
-                className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 transition-all duration-300 hover:shadow-glass-strong hover:scale-105 flex flex-col"
+                className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 transition-all duration-300 hover:shadow-glass-strong dark:hover:shadow-glass-strong-dark hover:scale-105 flex flex-col"
               >
                 <div className="flex justify-center mb-8">
                   <div className={`w-20 h-20 ${role.bgColor} rounded-full flex items-center justify-center shadow-lg`}>
@@ -606,8 +551,8 @@ function HomeScreen() {
 
       {/* Why Choose Section with consistent glassmorphic design */}
       <section className="py-24 relative overflow-hidden bg-gradient-to-br from-slate-50 to-indigo-50 dark:from-gray-900/50 dark:via-gray-900 dark:to-gray-800/30">
-        {/* Subtle grid pattern */}
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0wIDBoNjB2NjBIMHoiLz48cGF0aCBkPSJNMzAgMzBoMzB2MzBIMzB6IiBzdHJva2U9InJnYmEoMTQ0LCAxNDQsIDI1NSwgMC4xKSIgc3Ryb2tlLXdpZHRoPSIuNSIvPjxwYXRoIGQ9Ik0wIDMwaDMwdjMwSDB6IiBzdHJva2U9InJnYmEoMTQ0LCAxNDQsIDI1NSwgMC4xKSIgc3Ryb2tlLXdpZHRoPSIuNSIvPjwvZz48L3N2Zz4=')] opacity-30 dark:opacity-10 -z-10"></div>
+        {/* Static background overlay */}
+        <div className="absolute inset-0 bg-white/40 dark:bg-gray-900/60"></div>
         
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
@@ -643,7 +588,7 @@ function HomeScreen() {
             ].map((feature, index) => (
               <div 
                 key={index}
-                className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl p-6 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 transition-all duration-300 hover:shadow-glass-strong hover:-translate-y-1"
+                className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl p-6 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 transition-all duration-300 hover:shadow-glass-strong dark:hover:shadow-glass-strong-dark hover:-translate-y-1"
               >
                 <div className="flex items-center mb-5">
                   <div className={`w-12 h-12 ${feature.bgColor} rounded-full flex items-center justify-center mr-4 shadow-md`}>
@@ -661,13 +606,11 @@ function HomeScreen() {
       </section>
 
       {/* Testimonials Section with consistent glassmorphic design */}
-      <section className="py-24 relative overflow-hidden">
-        {/* Animated background elements */}
-        <div className="absolute inset-0 z-0">
-          {/* Gradient orbs */}
-          <div className="absolute top-1/3 left-1/3 w-96 h-96 bg-gradient-to-br from-blue-400/5 via-indigo-400/5 to-purple-400/5 dark:from-blue-500/10 dark:via-indigo-500/10 dark:to-purple-500/10 rounded-full filter blur-3xl animate-pulse-slow"></div>
-          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-br from-pink-400/5 via-rose-400/5 to-red-400/5 dark:from-pink-500/10 dark:via-rose-500/10 dark:to-red-500/10 rounded-full filter blur-3xl animate-pulse-slow" style={{ animationDelay: '3s' }}></div>
-        </div>
+      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-gray-50/50 to-indigo-50/30 dark:from-gray-900 dark:to-gray-800/50"
+        style={{ paddingTop: '6rem', paddingBottom: '6rem' }}
+      >
+        {/* Static background overlay */}
+        <div className="absolute inset-0 bg-white/40 dark:bg-gray-900/60"></div>
         
         <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
@@ -679,43 +622,61 @@ function HomeScreen() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
+          {/* Carousel Container */}
+          <div className="relative px-4 md:px-8">
+            <div className="overflow-hidden">
               <div 
-                key={testimonial.id} 
-                className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 transition-all duration-300 hover:shadow-glass-strong"
+                className="flex transition-transform duration-500 ease-in-out"
+                style={{ transform: `translateX(-${activeTestimonial * 100}%)` }}
               >
-                <div className="flex items-start mb-5">
-                  <div className={`w-12 h-12 ${testimonial.bgColor} rounded-full flex items-center justify-center text-white font-medium text-sm mr-4 shadow-md`}>
-                    {testimonial.initials}
+                {Array.from({ length: totalSlides }, (_, slideIndex) => (
+                  <div key={slideIndex} className="w-full flex-shrink-0">
+                    <div className="grid md:grid-cols-3 gap-8 px-8 py-12">
+                      {testimonials
+                        .slice(slideIndex * 3, slideIndex * 3 + 3)
+                        .map((testimonial, index) => (
+                          <div 
+                            key={testimonial.id} 
+                            className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 transition-all duration-300 hover:shadow-glass-strong dark:hover:shadow-glass-strong-dark hover:-translate-y-1 flex flex-col h-full"
+                          >
+                            <div className="flex items-start mb-5">
+                              <div className={`w-12 h-12 ${testimonial.bgColor} rounded-full flex items-center justify-center text-white font-medium text-sm mr-4 shadow-md flex-shrink-0`}>
+                                {testimonial.initials}
+                              </div>
+                              <div>
+                                <h4 className="font-medium text-slate-900 dark:text-white text-lg">{testimonial.author}</h4>
+                                <p className="text-sm text-slate-500 dark:text-slate-400">{testimonial.position}</p>
+                              </div>
+                            </div>
+                            
+                            <div className="flex mb-4">
+                              {[...Array(5)].map((_, i) => (
+                                <Star key={i} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
+                              ))}
+                            </div>
+                            
+                            <p className="text-slate-600 dark:text-slate-300 italic leading-relaxed flex-grow">
+                              "{testimonial.text}"
+                            </p>
+                          </div>
+                        ))
+                      }
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-medium text-slate-900 dark:text-white text-lg">{testimonial.author}</h4>
-                    <p className="text-sm text-slate-500 dark:text-slate-400">{testimonial.position}</p>
-                  </div>
-                </div>
-                
-                <div className="flex mb-4">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
-                  ))}
-                </div>
-                
-                <p className="text-slate-600 dark:text-slate-300 italic leading-relaxed">
-                  "{testimonial.text}"
-                </p>
+                ))}
               </div>
-            ))}
+            </div>
           </div>
           
+          {/* Navigation Dots */}
           <div className="flex justify-center mt-10">
             <div className="flex space-x-3">
-              {[0, 1, 2].map((dot) => (
+              {Array.from({ length: totalSlides }, (_, slideIndex) => (
                 <button 
-                  key={dot}
-                  onClick={() => setActiveTestimonial(dot)}
-                  className={`w-3 h-3 rounded-full transition-all duration-300 ${activeTestimonial === dot ? 'bg-blue-600 scale-125' : 'bg-slate-300 dark:bg-slate-600'}`}
-                  aria-label={`Go to testimonial ${dot + 1}`}
+                  key={slideIndex}
+                  onClick={() => goToTestimonial(slideIndex)}
+                  className={`w-3 h-3 rounded-full transition-all duration-300 hover:scale-110 ${activeTestimonial === slideIndex ? 'bg-blue-600 scale-125' : 'bg-slate-300 dark:bg-slate-600 hover:bg-slate-400 dark:hover:bg-slate-500'}`}
+                  aria-label={`Go to testimonial group ${slideIndex + 1}`}
                 />
               ))}
             </div>

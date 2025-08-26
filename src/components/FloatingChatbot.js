@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageCircle, X, Send, Sparkles } from 'lucide-react';
+import { MessageCircle, X, Send, Sparkles, Bot } from 'lucide-react';
 
 function FloatingChatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -138,14 +138,19 @@ function FloatingChatbot() {
       
       {/* Chat Button - Always at bottom right */}
       <div className="fixed bottom-6 right-6">
+        {/* Pulse animation background - only when chat is closed */}
+        {!isOpen && (
+          <div className="absolute inset-0 w-14 h-14 bg-blue-500/30 rounded-full animate-ping"></div>
+        )}
+        
         <button
           onClick={toggleChat}
-          className="w-14 h-14 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full shadow-lg hover:shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-105 relative"
+          className="w-14 h-14 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full shadow-lg hover:shadow-xl flex items-center justify-center transition-all duration-300 hover:scale-105 relative z-10"
         >
           {!isOpen && (
             <div className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></div>
           )}
-          <MessageCircle className="w-6 h-6 text-white" />
+          <Bot className="w-6 h-6 text-white" />
         </button>
       </div>
     </div>
