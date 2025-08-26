@@ -31,9 +31,10 @@ module.exports = {
         xs: '2px',
       },
       boxShadow: {
-        'glass': '0 4px 30px rgba(0, 0, 0, 0.1)',
-        'glass-dark': '0 4px 30px rgba(0, 0, 0, 0.2)',
-        'glass-strong': '0 8px 32px rgba(0, 0, 0, 0.15)',
+        'glass': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 10px 15px -3px rgba(0, 0, 0, 0.1)',
+        'glass-dark': '0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.12), 0 10px 15px -3px rgba(0, 0, 0, 0.25)',
+        'glass-strong': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05), 0 20px 25px -5px rgba(0, 0, 0, 0.1)',
+        'glass-strong-dark': '0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.15), 0 20px 25px -5px rgba(0, 0, 0, 0.25)',
         'inner-glass': 'inset 0 2px 6px 0 rgba(255, 255, 255, 0.1)',
         'inner-glass-dark': 'inset 0 2px 6px 0 rgba(0, 0, 0, 0.2)',
       },
