@@ -333,14 +333,14 @@ function ResearcherDashboard({ darkMode }) {
               {trend.value}
             </span>
           )}
-        </div>
+          </div>
         <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{value}</h3>
         <div className="flex items-center justify-between mt-auto">
           <p className="text-slate-600 dark:text-slate-300 font-medium">{title}</p>
           <div className="flex items-center">
             <span className={`w-2 h-2 ${dotColors[color]} rounded-full mr-2`}></span>
             <p className="text-slate-500 dark:text-slate-400 text-xs">{subtitle}</p>
-          </div>
+        </div>
         </div>
       </div>
     );

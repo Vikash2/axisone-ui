@@ -3,6 +3,7 @@ import {
   BarChart3,
   Calendar,
   ChevronRight,
+  ChevronDown,
   Clock,
   CreditCard,
   FileText,
@@ -14,15 +15,19 @@ import {
   Users,
   Activity,
   TrendingUp,
-  CheckCircle
+  CheckCircle,
+  DollarSign,
+  Sliders
 } from 'lucide-react';
 
 function MyProjects() {
   const [filterStatus, setFilterStatus] = useState('All Projects');
   const [sortBy, setSort] = useState('Most Recent');
   const [viewMode, setViewMode] = useState('grid');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [searchTerm, setSearchTerm] = useState('');
 
-  // Mock data for projects overview
+  // Mock data for projects overview - matching axisone-main screenshot
   const projectsOverview = {
     totalProjects: 12,
     activeProjects: 6,
@@ -32,7 +37,7 @@ function MyProjects() {
     avgProgress: '64%'
   };
 
-  // Mock data for projects
+  // Mock data for projects - matching axisone-main
   const projects = [
     {
       id: 1,
@@ -116,6 +121,20 @@ function MyProjects() {
     }
   };
 
+  // Filter projects based on status
+  const filteredProjects = filterStatus === 'All Projects' 
+    ? projects 
+    : projects.filter(project => project.status.toLowerCase() === filterStatus.toLowerCase());
+
+  // Calculate total pages
+  const projectsPerPage = 6;
+  const totalPages = Math.ceil(filteredProjects.length / projectsPerPage);
+  
+  // Get current page projects
+  const indexOfLastProject = currentPage * projectsPerPage;
+  const indexOfFirstProject = indexOfLastProject - projectsPerPage;
+  const currentProjects = filteredProjects.slice(indexOfFirstProject, indexOfLastProject);
+
   return (
     <div className="p-6 max-w-7xl mx-auto">
       {/* Page Header */}
@@ -131,7 +150,7 @@ function MyProjects() {
           <p className="text-slate-500 dark:text-slate-400 text-sm">Comprehensive analytics across your research portfolio</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
           {/* Total Projects */}
           <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
             <div className="flex items-start justify-between">
@@ -185,11 +204,31 @@ function MyProjects() {
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Total Budget */}
+          <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
+            <div className="flex items-start justify-between">
+              <div className="w-14 h-14 bg-gradient-to-br from-purple-500/20 to-pink-500/20 dark:from-purple-500/30 dark:to-pink-500/30 rounded-xl flex items-center justify-center shadow-inner">
+                <DollarSign className="w-7 h-7 text-purple-600 dark:text-purple-400 group-hover:scale-110 transition-transform duration-300" />
+              </div>
+              <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+22%</span>
+            </div>
+            <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{projectsOverview.totalBudget}</h3>
+            <div className="flex items-center justify-between mt-auto">
+              <p className="text-slate-600 dark:text-slate-300 font-medium">Total Budget</p>
+              <div className="flex items-center">
+                <span className="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
+                <p className="text-slate-500 dark:text-slate-400 text-xs">Allocated</p>
+              </div>
+            </div>
+          </div>
 
           {/* Team Members */}
           <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
             <div className="flex items-start justify-between">
-              <div className="w-14 h-14 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 dark:from-indigo-500/30 dark:to-purple-500/30 rounded-xl flex items-center justify-center shadow-inner">
+              <div className="w-14 h-14 bg-gradient-to-br from-indigo-500/20 to-blue-500/20 dark:from-indigo-500/30 dark:to-blue-500/30 rounded-xl flex items-center justify-center shadow-inner">
                 <Users className="w-7 h-7 text-indigo-600 dark:text-indigo-400 group-hover:scale-110 transition-transform duration-300" />
               </div>
               <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+5%</span>
@@ -203,87 +242,100 @@ function MyProjects() {
               </div>
             </div>
           </div>
+
+          {/* Average Progress */}
+          <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
+            <div className="flex items-start justify-between">
+              <div className="w-14 h-14 bg-gradient-to-br from-green-500/20 to-emerald-500/20 dark:from-green-500/30 dark:to-emerald-500/30 rounded-xl flex items-center justify-center shadow-inner">
+                <Activity className="w-7 h-7 text-green-600 dark:text-green-400 group-hover:scale-110 transition-transform duration-300" />
+              </div>
+              <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+3%</span>
+            </div>
+            <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{projectsOverview.avgProgress}</h3>
+            <div className="flex items-center justify-between mt-auto">
+              <p className="text-slate-600 dark:text-slate-300 font-medium">Avg Progress</p>
+              <div className="flex items-center">
+                <span className="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
+                <p className="text-slate-500 dark:text-slate-400 text-xs">Completion rate</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-      
-      {/* Projects List Section */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 p-6">
-        {/* Search and Filter */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 space-y-4 md:space-y-0">
-          <div className="relative w-full md:w-96">
-            <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-              <Search className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-            </div>
-            <input
-              type="search"
-              placeholder="Search projects by name, description, or collaborator..."
-              className="w-full py-2 pl-10 pr-4 bg-slate-100/70 dark:bg-slate-700/50 border border-slate-200/70 dark:border-slate-600/50 rounded-lg text-sm text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-transparent"
-            />
+
+      {/* Projects Section */}
+      <div>
+              {/* Filter Tabs - Exactly matching screenshot */}
+      <div className="mb-6 bg-white dark:bg-slate-900 rounded-xl p-4 shadow-sm border border-slate-200/50 dark:border-slate-800/50">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            {/* All Projects Button */}
+            <button className="flex items-center px-4 py-2.5 bg-blue-600 text-white rounded-lg text-sm font-medium">
+              <Filter className="w-4 h-4 mr-2" />
+              <span>All Projects</span>
+              <span className="ml-2 bg-white/20 px-2 py-0.5 text-xs rounded-full">24</span>
+            </button>
+            
+            {/* Active Button */}
+            <button className="flex items-center px-4 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-sm font-medium transition-colors">
+              <span>Active</span>
+              <span className="ml-2 bg-slate-200 dark:bg-slate-700 px-2 py-0.5 text-xs rounded-full">12</span>
+            </button>
+            
+            {/* Pending Button */}
+            <button className="flex items-center px-4 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-sm font-medium transition-colors">
+              <Clock className="w-4 h-4 mr-2" />
+              <span>Pending</span>
+              <span className="ml-2 bg-slate-200 dark:bg-slate-700 px-2 py-0.5 text-xs rounded-full">8</span>
+            </button>
+            
+            {/* Completed Button */}
+            <button className="flex items-center px-4 py-2.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg text-sm font-medium transition-colors">
+              <CheckCircle className="w-4 h-4 mr-2" />
+              <span>Completed</span>
+              <span className="ml-2 bg-slate-200 dark:bg-slate-700 px-2 py-0.5 text-xs rounded-full">4</span>
+            </button>
           </div>
           
-          <div className="flex items-center space-x-4 w-full md:w-auto">
-            {/* Filter Dropdown */}
-            <div className="relative w-full md:w-40">
-              <select 
-                className="appearance-none w-full bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 py-2 px-4 pr-8 rounded-lg text-sm leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500/50"
-                value={filterStatus}
-                onChange={(e) => setFilterStatus(e.target.value)}
-              >
-                <option>All Projects</option>
-                <option>Active</option>
-                <option>Pending</option>
-                <option>Completed</option>
-              </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-700 dark:text-slate-200">
-                <Filter className="w-4 h-4" />
-              </div>
-            </div>
-
+          <div className="flex items-center space-x-3">
             {/* Sort Dropdown */}
-            <div className="relative w-full md:w-40">
-              <select 
-                className="appearance-none w-full bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 py-2 px-4 pr-8 rounded-lg text-sm leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500/50"
-                value={sortBy}
-                onChange={(e) => setSort(e.target.value)}
-              >
-                <option>Most Recent</option>
-                <option>Alphabetical</option>
-                <option>Progress</option>
-                <option>Due Date</option>
-              </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-slate-700 dark:text-slate-200">
-                <ChevronRight className="w-4 h-4 rotate-90" />
-              </div>
+            <div className="flex items-center">
+              <span className="text-sm text-slate-500 dark:text-slate-400 mr-2">Sort by</span>
+              <button className="flex items-center space-x-1 px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-700 dark:text-slate-300">
+                <span>Most Recent</span>
+                <ChevronDown className="w-4 h-4 ml-2" />
+              </button>
             </div>
-
-            {/* View Switcher */}
-            <div className="flex bg-slate-100 dark:bg-slate-700 rounded-lg p-1">
+            
+            {/* View Mode Toggle */}
+            <div className="flex">
               <button 
-                className={`w-9 h-9 flex items-center justify-center rounded-md ${viewMode === 'grid' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600'} transition-colors`}
+                className={`w-10 h-10 flex items-center justify-center rounded-lg ${viewMode === 'grid' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'} transition-colors`}
                 onClick={() => setViewMode('grid')}
               >
-                <Grid className="w-4 h-4" />
+                <Grid className="w-5 h-5" />
               </button>
               <button 
-                className={`w-9 h-9 flex items-center justify-center rounded-md ${viewMode === 'list' ? 'bg-blue-600 text-white shadow-md' : 'text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600'} transition-colors`}
+                className={`w-10 h-10 flex items-center justify-center rounded-lg ml-2 ${viewMode === 'list' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'} transition-colors`}
                 onClick={() => setViewMode('list')}
               >
-                <List className="w-4 h-4" />
+                <List className="w-5 h-5" />
               </button>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Projects Count */}
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">{projectsOverview.totalProjects} Projects</h2>
-          <span className="text-sm text-slate-500 dark:text-slate-400">Showing {projects.length} of {projectsOverview.totalProjects} projects</span>
-        </div>
+      {/* Projects Heading */}
+      <div className="mb-6">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white">12 Projects</h2>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Showing 6 of 12 projects</p>
+      </div>
 
-        {/* Projects Grid */}
+        {/* Projects Grid View */}
         {viewMode === 'grid' && (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map(project => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            {currentProjects.map(project => (
               <div 
                 key={project.id}
                 className="bg-white dark:bg-slate-800 rounded-xl shadow-md border border-slate-100 dark:border-slate-700 overflow-hidden hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] h-[320px] flex flex-col"
@@ -356,10 +408,10 @@ function MyProjects() {
           </div>
         )}
 
-        {/* Projects List */}
+        {/* Projects List View */}
         {viewMode === 'list' && (
-          <div className="space-y-4">
-            {projects.map(project => (
+          <div className="space-y-4 mb-8">
+            {currentProjects.map(project => (
               <div 
                 key={project.id}
                 className="bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden flex flex-col md:flex-row"
@@ -424,7 +476,7 @@ function MyProjects() {
                     </div>
 
                     <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors flex items-center justify-center space-x-2">
-                      <span>View Details</span>
+                      <span>Collaborate</span>
                       <ChevronRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -435,21 +487,35 @@ function MyProjects() {
         )}
 
         {/* Pagination */}
-        <div className="mt-8 flex justify-between items-center">
-          <div className="text-sm text-slate-500 dark:text-slate-400">
-            Page 1 of 2
-          </div>
-          <div className="flex space-x-2">
-            <button className="w-8 h-8 flex items-center justify-center rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+        <div className="flex justify-center mt-8">
+          <div className="flex items-center space-x-2">
+            <button 
+              onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+              disabled={currentPage === 1}
+              className="w-8 h-8 flex items-center justify-center rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
               <ChevronRight className="w-4 h-4 rotate-180" />
             </button>
-            <button className="w-8 h-8 flex items-center justify-center rounded-md bg-blue-600 text-white">
-              1
-            </button>
-            <button className="w-8 h-8 flex items-center justify-center rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
-              2
-            </button>
-            <button className="w-8 h-8 flex items-center justify-center rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+            
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map(page => (
+              <button
+                key={page}
+                onClick={() => setCurrentPage(page)}
+                className={`w-8 h-8 flex items-center justify-center rounded-md text-sm font-medium transition-colors ${
+                  currentPage === page
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+                }`}
+              >
+                {page}
+              </button>
+            ))}
+            
+            <button 
+              onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+              disabled={currentPage === totalPages}
+              className="w-8 h-8 flex items-center justify-center rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
