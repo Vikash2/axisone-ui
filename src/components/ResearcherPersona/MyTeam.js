@@ -17,19 +17,18 @@ import {
   Edit2,
   Search,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Building2
 } from 'lucide-react';
 
 function MyTeam() {
-  const [viewMode, setViewMode] = useState('card');
   const [showInviteModal, setShowInviteModal] = useState(false);
   const [showDetailModal, setShowDetailModal] = useState(false);
   const [selectedMember, setSelectedMember] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
-  const [accessFilter, setAccessFilter] = useState('all');
   const [statusFilter, setStatusFilter] = useState('all');
   const [currentPage, setCurrentPage] = useState(1);
-  const [itemsPerPage] = useState(6); // 6 items per page for consistent grid layout
+  const [itemsPerPage] = useState(6); // 6 items per page for 3-column grid (2 rows)
   const [inviteForm, setInviteForm] = useState({
     fullName: '',
     email: '',
@@ -37,12 +36,12 @@ function MyTeam() {
     project: ''
   });
 
-  // Mock data for team overview
+  // Mock data for team overview - matching axisone-main
   const teamOverview = {
     teamMembers: 10,
-    writeAccess: 6,
+    onlineNow: 3,
     activeProjects: 21,
-    readAccess: 4
+    completedTasks: 157
   };
 
   // Mock data for team members
@@ -227,17 +226,15 @@ function MyTeam() {
     // Search term filter
     const matchesSearch = searchTerm === '' || 
       member.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      member.projectName.toLowerCase().includes(searchTerm.toLowerCase());
-    
-    // Access type filter
-    const matchesAccess = accessFilter === 'all' || 
-      member.accessType === accessFilter;
+      member.role.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      member.specialty.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      member.skills.some(skill => skill.toLowerCase().includes(searchTerm.toLowerCase()));
     
     // Status filter
     const matchesStatus = statusFilter === 'all' || 
       member.status === statusFilter;
     
-    return matchesSearch && matchesAccess && matchesStatus;
+    return matchesSearch && matchesStatus;
   });
 
   // Pagination calculations
@@ -249,7 +246,7 @@ function MyTeam() {
   // Reset to first page when filters change
   React.useEffect(() => {
     setCurrentPage(1);
-  }, [searchTerm, accessFilter, statusFilter]);
+  }, [searchTerm, statusFilter]);
 
   const handleInviteSubmit = (e) => {
     e.preventDefault();
@@ -260,76 +257,63 @@ function MyTeam() {
   };
 
   const renderStatsCards = () => (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-      {/* Team Members Card */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-xl border border-slate-100 dark:border-slate-700 hover:shadow-2xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
-        <div className="flex items-start justify-between">
-          <div className="w-14 h-14 bg-gradient-to-br from-blue-500/20 to-indigo-500/20 dark:from-blue-500/30 dark:to-indigo-500/30 rounded-xl flex items-center justify-center shadow-inner">
-            <Users className="w-7 h-7 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform duration-300" />
-          </div>
-          <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+2</span>
-        </div>
-        <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{teamOverview.teamMembers}</h3>
-        <div className="flex items-center justify-between mt-auto">
-          <p className="text-slate-600 dark:text-slate-300 font-medium">Team Members</p>
-          <div className="flex items-center">
-            <span className="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
-            <p className="text-slate-500 dark:text-slate-400 text-xs">Total researchers</p>
-          </div>
-        </div>
+    <div className="mb-8">
+      <div className="mb-6">
+        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Team Overview</h2>
+        <p className="text-slate-500 dark:text-slate-400 text-sm">Key metrics and team performance</p>
       </div>
+      
+      <div className="grid grid-cols-4 gap-6">
+        {/* Team Members Card */}
+        <div className="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl transition-all duration-300">
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-12 h-12 bg-blue-50 dark:bg-blue-900/30 rounded-xl flex items-center justify-center">
+              <Users className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+            </div>
+            <span className="text-green-600 dark:text-green-400 text-sm font-medium">+2</span>
+          </div>
+          <div className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{teamOverview.teamMembers}</div>
+          <div className="text-slate-600 dark:text-slate-300 font-medium text-sm mb-1">Team Members</div>
+          <div className="text-slate-500 dark:text-slate-400 text-xs">Total researchers</div>
+        </div>
 
-      {/* Write Access Card */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-xl border border-slate-100 dark:border-slate-700 hover:shadow-2xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
-        <div className="flex items-start justify-between">
-          <div className="w-14 h-14 bg-gradient-to-br from-green-500/20 to-emerald-500/20 dark:from-green-500/30 dark:to-emerald-500/30 rounded-xl flex items-center justify-center shadow-inner">
-            <Edit2 className="w-7 h-7 text-green-600 dark:text-green-400 group-hover:scale-110 transition-transform duration-300" />
+        {/* Online Now Card */}
+        <div className="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl transition-all duration-300">
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-12 h-12 bg-green-50 dark:bg-green-900/30 rounded-xl flex items-center justify-center">
+              <TrendingUp className="w-6 h-6 text-green-600 dark:text-green-400" />
+            </div>
+            <span className="text-green-600 dark:text-green-400 text-sm font-medium">50%</span>
           </div>
-          <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+2</span>
+          <div className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{teamOverview.onlineNow}</div>
+          <div className="text-slate-600 dark:text-slate-300 font-medium text-sm mb-1">Online Now</div>
+          <div className="text-slate-500 dark:text-slate-400 text-xs">Currently active</div>
         </div>
-        <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{teamOverview.writeAccess}</h3>
-        <div className="flex items-center justify-between mt-auto">
-          <p className="text-slate-600 dark:text-slate-300 font-medium">Write Access</p>
-          <div className="flex items-center">
-            <span className="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
-            <p className="text-slate-500 dark:text-slate-400 text-xs">Total members</p>
-          </div>
-        </div>
-      </div>
 
-      {/* Active Projects Card */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-xl border border-slate-100 dark:border-slate-700 hover:shadow-2xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
-        <div className="flex items-start justify-between">
-          <div className="w-14 h-14 bg-gradient-to-br from-amber-500/20 to-orange-500/20 dark:from-amber-500/30 dark:to-orange-500/30 rounded-xl flex items-center justify-center shadow-inner">
-            <TrendingUp className="w-7 h-7 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform duration-300" />
+        {/* Active Projects Card */}
+        <div className="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl transition-all duration-300">
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-12 h-12 bg-orange-50 dark:bg-orange-900/30 rounded-xl flex items-center justify-center">
+              <Clock className="w-6 h-6 text-orange-600 dark:text-orange-400" />
+            </div>
+            <span className="text-green-600 dark:text-green-400 text-sm font-medium">+5</span>
           </div>
-          <span className="text-amber-600 dark:text-amber-400 text-sm font-medium bg-amber-100/50 dark:bg-amber-900/30 px-3 py-1 rounded-full">+5</span>
+          <div className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{teamOverview.activeProjects}</div>
+          <div className="text-slate-600 dark:text-slate-300 font-medium text-sm mb-1">Active Projects</div>
+          <div className="text-slate-500 dark:text-slate-400 text-xs">Across all members</div>
         </div>
-        <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{teamOverview.activeProjects}</h3>
-        <div className="flex items-center justify-between mt-auto">
-          <p className="text-slate-600 dark:text-slate-300 font-medium whitespace-nowrap">Active Projects</p>
-          <div className="flex items-center">
-            <span className="w-2 h-2 bg-amber-500 rounded-full mr-2"></span>
-            <p className="text-slate-500 dark:text-slate-400 text-xs">All members</p>
-          </div>
-        </div>
-      </div>
 
-      {/* Read Access Card */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-xl border border-slate-100 dark:border-slate-700 hover:shadow-2xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
-        <div className="flex items-start justify-between">
-          <div className="w-14 h-14 bg-gradient-to-br from-purple-500/20 to-pink-500/20 dark:from-purple-500/30 dark:to-pink-500/30 rounded-xl flex items-center justify-center shadow-inner">
-            <Eye className="w-7 h-7 text-purple-600 dark:text-purple-400 group-hover:scale-110 transition-transform duration-300" />
+        {/* Completed Tasks Card */}
+        <div className="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl transition-all duration-300">
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-12 h-12 bg-purple-50 dark:bg-purple-900/30 rounded-xl flex items-center justify-center">
+              <CheckCircle className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+            </div>
+            <span className="text-green-600 dark:text-green-400 text-sm font-medium">+12</span>
           </div>
-          <span className="text-amber-600 dark:text-amber-400 text-sm font-medium bg-amber-100/50 dark:bg-amber-900/30 px-3 py-1 rounded-full">+1</span>
-        </div>
-        <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{teamOverview.readAccess}</h3>
-        <div className="flex items-center justify-between mt-auto">
-          <p className="text-slate-600 dark:text-slate-300 font-medium">Read Access</p>
-          <div className="flex items-center">
-            <span className="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
-            <p className="text-slate-500 dark:text-slate-400 text-xs">Total members</p>
-          </div>
+          <div className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{teamOverview.completedTasks}</div>
+          <div className="text-slate-600 dark:text-slate-300 font-medium text-sm mb-1">Completed Tasks</div>
+          <div className="text-slate-500 dark:text-slate-400 text-xs">This month</div>
         </div>
       </div>
     </div>
@@ -349,317 +333,213 @@ function MyTeam() {
       {renderStatsCards()}
 
       {/* Team Members Section */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 overflow-hidden">
-        <div className="p-6 border-b border-slate-200 dark:border-slate-700">
-          <div className="flex flex-col gap-4">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center">
-              <div>
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-                  Team Members
-                  <span className="block text-sm font-normal text-slate-500 dark:text-slate-400 mt-1">
-                    Showing {startIndex + 1}-{Math.min(endIndex, filteredMembers.length)} of {filteredMembers.length} researchers
-                    {filteredMembers.length !== teamOverview.teamMembers && (
-                      <span className="text-slate-400"> (filtered from {teamOverview.teamMembers})</span>
-                    )}
-                  </span>
-                </h2>
-              </div>
-
-              <div className="flex items-center gap-4">
-                {/* View Toggle */}
-                <div className="flex bg-slate-100 dark:bg-slate-700 rounded-lg p-1 shadow-md">
-                  <button 
-                    className={`w-9 h-9 flex items-center justify-center rounded-md transition-colors ${
-                      viewMode === 'card' 
-                        ? 'bg-blue-600 text-white shadow-md' 
-                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-                    }`}
-                    onClick={() => setViewMode('card')}
-                  >
-                    <Grid className="w-4 h-4" />
-                  </button>
-                  <button 
-                    className={`w-9 h-9 flex items-center justify-center rounded-md transition-colors ${
-                      viewMode === 'list' 
-                        ? 'bg-blue-600 text-white shadow-md' 
-                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-                    }`}
-                    onClick={() => setViewMode('list')}
-                  >
-                    <List className="w-4 h-4" />
-                  </button>
-                </div>
-
-                {/* Invite Button */}
-                <button
-                  className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors flex items-center gap-2"
-                  onClick={() => setShowInviteModal(true)}
-                >
-                  <UserPlus className="w-4 h-4" />
-                  Invite Member
-                </button>
-              </div>
+      <div>
+        <div className="flex items-center justify-between mb-6">
+          <div>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Team Members</h2>
+            <p className="text-slate-500 dark:text-slate-400 text-sm">
+              Showing {startIndex + 1}-{Math.min(endIndex, filteredMembers.length)} of {filteredMembers.length} researchers
+              {filteredMembers.length !== teamOverview.teamMembers && (
+                <span className="text-slate-400"> (filtered from {teamOverview.teamMembers})</span>
+              )}
+            </p>
+          </div>
+          
+          {/* Search and Controls */}
+          <div className="flex items-center space-x-4">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Search team members..."
+                className="pl-10 pr-4 py-2 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
+              />
             </div>
-
-            {/* Search and Filters */}
-            <div className="flex flex-col sm:flex-row gap-4 items-center">
-              {/* Search */}
-              <div className="relative w-full sm:max-w-xs">
-                <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                  <Search className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                </div>
-                <input
-                  type="text"
-                  placeholder="Search by name or project..."
-                  value={searchTerm}
-                  onChange={e => setSearchTerm(e.target.value)}
-                  className="pl-10 pr-4 py-2 w-full bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg text-sm text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
-                />
-              </div>
-
-              {/* Access Type Filter */}
-              <div className="w-full sm:w-auto">
-                <select 
-                  value={accessFilter}
-                  onChange={e => setAccessFilter(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
-                >
-                  <option value="all">All Access Types</option>
-                  <option value="write">Write Access</option>
-                  <option value="read">Read Access</option>
-                </select>
-              </div>
-
-              {/* Status Filter */}
-              <div className="w-full sm:w-auto">
-                <select 
-                  value={statusFilter}
-                  onChange={e => setStatusFilter(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-100 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 rounded-lg text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500/50"
-                >
-                  <option value="all">All Statuses</option>
-                  <option value="accepted">Accepted</option>
-                  <option value="pending">Pending</option>
-                </select>
-              </div>
-            </div>
+            
+            <select
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+              className="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
+            >
+              <option value="all">All Members</option>
+              <option value="accepted">Accepted</option>
+              <option value="pending">Pending</option>
+            </select>
+            
+            <button
+              onClick={() => setShowInviteModal(true)}
+              className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors font-medium"
+            >
+              <UserPlus className="w-4 h-4" />
+              <span>Invite Member</span>
+            </button>
           </div>
         </div>
 
-        {/* Team Members Grid/List */}
-        <div className="p-6">
-          {viewMode === 'card' ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {currentMembers.length > 0 ? currentMembers.map((member) => (
-                <div 
-                  key={member.id}
-                  className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 p-6 hover:shadow-2xl hover:scale-[1.02] hover:border-blue-200 dark:hover:border-blue-700 transition-all duration-300 hover:translate-y-[-4px] group h-[320px] flex flex-col cursor-pointer"
-                >
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <div className={`w-12 h-12 rounded-full ${member.avatarColor} flex items-center justify-center text-white font-medium group-hover:scale-110 transition-transform duration-300`}>
+        {/* Team Members Grid */}
+        <div className="grid grid-cols-3 gap-6">
+          {currentMembers.length > 0 ? currentMembers.map((member, index) => (
+            <div
+              key={member.id}
+              className="bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group overflow-hidden h-[380px] flex flex-col"
+            >
+              {/* Colored Strip at Top */}
+              <div className={`h-3 w-full ${
+                member.status === 'accepted' 
+                  ? 'bg-gradient-to-r from-green-400 to-blue-500' 
+                  : index % 4 === 0
+                    ? 'bg-gradient-to-r from-blue-400 to-indigo-500'
+                    : index % 4 === 1
+                      ? 'bg-gradient-to-r from-purple-400 to-pink-500'
+                      : index % 4 === 2
+                        ? 'bg-gradient-to-r from-orange-400 to-red-500'
+                        : 'bg-gradient-to-r from-teal-400 to-cyan-500'
+              }`}></div>
+              
+              <div className="p-6 flex-1 flex flex-col">
+                {/* Member Header */}
+                <div className="flex items-start justify-between mb-4">
+                  <div className="flex items-center space-x-3">
+                    <div className="relative">
+                      <div className={`w-12 h-12 ${member.avatarColor} rounded-xl flex items-center justify-center text-white font-bold`}>
                         {member.avatar}
                       </div>
-                      <div>
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white">{member.name}</h3>
-                        <p className="text-sm text-slate-500 dark:text-slate-400">{member.role}</p>
-                      </div>
+                      <div className={`absolute -bottom-1 -right-1 w-4 h-4 ${
+                        member.status === 'accepted' ? 'bg-green-500' : 'bg-gray-400'
+                      } rounded-full border-2 border-white dark:border-slate-800`}></div>
                     </div>
-                    {member.status === 'accepted' && (
-                      <div className="flex items-center bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs px-2.5 py-1 rounded-full group-hover:scale-105 transition-transform duration-300">
-                        <CheckCircle className="w-3.5 h-3.5 mr-1" />
-                        Verified
-                      </div>
+                    <div>
+                      <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+                        {member.name}
+                      </h3>
+                      <p className="text-sm text-slate-500 dark:text-slate-400">{member.role}</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Member Details */}
+                <div className="space-y-3 mb-4">
+                  <div className="flex items-center text-sm text-slate-600 dark:text-slate-400">
+                    <Building2 className="w-4 h-4 mr-2" />
+                    <span>{member.specialty}</span>
+                  </div>
+                  
+                  <div className="flex items-center text-sm text-slate-600 dark:text-slate-400">
+                    <MapPin className="w-4 h-4 mr-2" />
+                    <span>{member.location}</span>
+                  </div>
+                  
+                  <div className="flex items-center text-sm text-slate-600 dark:text-slate-400">
+                    <Clock className="w-4 h-4 mr-2" />
+                    <span>Last active: {member.lastActive}</span>
+                  </div>
+                </div>
+
+                {/* Expertise Tags */}
+                <div className="mb-4">
+                  <div className="flex flex-wrap gap-1">
+                    {member.skills.slice(0, 2).map((skill, skillIndex) => (
+                      <span
+                        key={skillIndex}
+                        className="px-2 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg text-xs font-medium"
+                      >
+                        {skill}
+                      </span>
+                    ))}
+                    {member.skills.length > 2 && (
+                      <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-lg text-xs font-medium">
+                        +{member.skills.length - 2}
+                      </span>
                     )}
                   </div>
+                </div>
 
-                  <div className="space-y-4 mb-6">
-                    <div className="flex items-center text-sm text-slate-600 dark:text-slate-300">
-                      <MapPin className="w-4 h-4 mr-2 text-slate-400" />
-                      {member.location}
-                    </div>
-                    <div className="flex items-center text-sm text-slate-600 dark:text-slate-300">
-                      <Clock className="w-4 h-4 mr-2 text-slate-400" />
-                      Last active: {member.lastActive}
-                    </div>
+                {/* Member Stats */}
+                <div className="grid grid-cols-2 gap-3 mb-6 pt-4 border-t border-slate-100 dark:border-slate-700">
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-slate-900 dark:text-white">{member.projects}</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400">Projects</div>
                   </div>
-
-                  <div className="flex items-center justify-between mb-6">
-                    <div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">PROJECTS</div>
-                      <div className="font-medium text-slate-900 dark:text-white">{member.projects}</div>
-                    </div>
-                    <div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">TASKS</div>
-                      <div className="font-medium text-slate-900 dark:text-white">{member.tasks}</div>
-                    </div>
-                    <div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">ACCESS</div>
-                      <div className="font-medium text-slate-900 dark:text-white capitalize">{member.accessType}</div>
-                    </div>
-                  </div>
-
-                  <div className="flex justify-between space-x-4 mt-auto">
-                    <button
-                      className="flex-1 bg-blue-600 hover:bg-blue-700 hover:scale-105 text-white py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center justify-center gap-2 shadow-md hover:shadow-lg"
-                      onClick={() => {
-                        setSelectedMember(member);
-                        setShowDetailModal(true);
-                      }}
-                    >
-                      <Eye className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" />
-                      View Details
-                    </button>
+                  <div className="text-center">
+                    <div className="text-lg font-bold text-slate-900 dark:text-white">{member.tasks}</div>
+                    <div className="text-xs text-slate-500 dark:text-slate-400">Tasks</div>
                   </div>
                 </div>
-              )) : (
-                <div className="col-span-3 py-10 flex flex-col items-center justify-center text-center">
-                  <Users className="w-16 h-16 text-slate-300 dark:text-slate-600 mb-4" />
-                  <h3 className="text-xl font-medium text-slate-700 dark:text-slate-300 mb-1">No team members found</h3>
-                  <p className="text-slate-500 dark:text-slate-400">Try adjusting your filters or search term</p>
+
+                {/* Action Button */}
+                <div className="mt-auto">
+                  <button 
+                    className="w-full flex items-center justify-center space-x-2 px-3 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors text-sm font-medium"
+                    onClick={() => {
+                      setSelectedMember(member);
+                      setShowDetailModal(true);
+                    }}
+                  >
+                    <Eye className="w-4 h-4" />
+                    <span>View Details</span>
+                  </button>
                 </div>
-              )}
+              </div>
             </div>
-          ) : (
-            <div className="space-y-4">
-              {currentMembers.length > 0 ? currentMembers.map((member) => (
-                <div 
-                  key={member.id}
-                  className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 p-6 hover:shadow-2xl hover:scale-[1.01] hover:border-blue-200 dark:hover:border-blue-700 transition-all duration-300 hover:translate-y-[-2px] group cursor-pointer"
-                >
-                  <div className="flex flex-col md:flex-row gap-6">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-4 mb-4">
-                        <div className={`w-12 h-12 rounded-full ${member.avatarColor} flex items-center justify-center text-white font-medium group-hover:scale-110 transition-transform duration-300`}>
-                          {member.avatar}
-                        </div>
-                        <div>
-                          <div className="flex items-center gap-3">
-                            <h3 className="text-lg font-bold text-slate-900 dark:text-white">{member.name}</h3>
-                            {member.status === 'accepted' && (
-                              <div className="flex items-center bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 text-xs px-2.5 py-1 rounded-full group-hover:scale-105 transition-transform duration-300">
-                                <CheckCircle className="w-3.5 h-3.5 mr-1" />
-                                Verified
-                              </div>
-                            )}
-                          </div>
-                          <p className="text-sm text-slate-500 dark:text-slate-400">{member.role}</p>
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-                        <div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400">LOCATION</div>
-                          <div className="font-medium text-slate-900 dark:text-white">{member.location}</div>
-                        </div>
-                        <div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400">PROJECTS</div>
-                          <div className="font-medium text-slate-900 dark:text-white">{member.projects}</div>
-                        </div>
-                        <div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400">TASKS</div>
-                          <div className="font-medium text-slate-900 dark:text-white">{member.tasks}</div>
-                        </div>
-                        <div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400">ACCESS</div>
-                          <div className="font-medium text-slate-900 dark:text-white capitalize">{member.accessType}</div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col md:w-48 justify-center">
-                      <button
-                        className="w-full bg-blue-600 hover:bg-blue-700 hover:scale-105 text-white py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center justify-center gap-2 shadow-md hover:shadow-lg"
-                        onClick={() => {
-                          setSelectedMember(member);
-                          setShowDetailModal(true);
-                        }}
-                      >
-                        <Eye className="w-4 h-4 group-hover:scale-110 transition-transform duration-200" />
-                        View Details
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )) : (
-                <div className="py-10 flex flex-col items-center justify-center text-center">
-                  <Users className="w-16 h-16 text-slate-300 dark:text-slate-600 mb-4" />
-                  <h3 className="text-xl font-medium text-slate-700 dark:text-slate-300 mb-1">No team members found</h3>
-                  <p className="text-slate-500 dark:text-slate-400">Try adjusting your filters or search term</p>
-                </div>
-              )}
+          )) : (
+            <div className="col-span-3 text-center py-12">
+              <Users className="w-16 h-16 text-slate-400 mx-auto mb-4" />
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">No Team Members Found</h3>
+              <p className="text-slate-600 dark:text-slate-400">No team members match your current search criteria.</p>
             </div>
           )}
         </div>
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="flex items-center justify-between mt-6 px-6 py-4 bg-slate-50 dark:bg-slate-700/30 rounded-lg">
-            <div className="flex items-center text-sm text-slate-600 dark:text-slate-300">
-              <span>
-                Page {currentPage} of {totalPages}
-              </span>
-            </div>
-            
-            <div className="flex items-center space-x-2">
-              <button
-                onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
-                disabled={currentPage === 1}
-                className={`flex items-center justify-center w-8 h-8 rounded-lg transition-colors ${
-                  currentPage === 1
-                    ? 'text-slate-400 dark:text-slate-500 cursor-not-allowed'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-                }`}
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-
-              {/* Page Numbers */}
-              <div className="flex items-center space-x-1">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => {
-                  // Show first page, last page, current page, and pages around current
-                  const showPage = 
-                    pageNum === 1 || 
-                    pageNum === totalPages || 
-                    Math.abs(pageNum - currentPage) <= 1;
-                  
-                  if (!showPage && pageNum === 2 && currentPage > 4) {
-                    return <span key="start-ellipsis" className="px-2 text-slate-400">...</span>;
-                  }
-                  
-                  if (!showPage && pageNum === totalPages - 1 && currentPage < totalPages - 3) {
-                    return <span key="end-ellipsis" className="px-2 text-slate-400">...</span>;
-                  }
-                  
-                  if (!showPage) return null;
-
-                  return (
-                    <button
-                      key={pageNum}
-                      onClick={() => setCurrentPage(pageNum)}
-                      className={`w-8 h-8 rounded-lg text-sm font-medium transition-colors ${
-                        currentPage === pageNum
-                          ? 'bg-blue-600 text-white'
-                          : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-                      }`}
-                    >
-                      {pageNum}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <button
-                onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
-                disabled={currentPage === totalPages}
-                className={`flex items-center justify-center w-8 h-8 rounded-lg transition-colors ${
-                  currentPage === totalPages
-                    ? 'text-slate-400 dark:text-slate-500 cursor-not-allowed'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-                }`}
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
+          <div className="flex items-center justify-center mt-8">
+            <div className="flex items-center space-x-1">
+              {currentPage > 1 && (
+                <button 
+                  onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                  className="w-8 h-8 flex items-center justify-center rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+                >
+                  <ChevronLeft className="w-4 h-4" />
+                </button>
+              )}
+              
+              {Array.from({ length: Math.min(totalPages, 5) }, (_, i) => {
+                let pageNum;
+                if (totalPages <= 5) {
+                  pageNum = i + 1;
+                } else if (currentPage <= 3) {
+                  pageNum = i + 1;
+                } else if (currentPage >= totalPages - 2) {
+                  pageNum = totalPages - 4 + i;
+                } else {
+                  pageNum = currentPage - 2 + i;
+                }
+                
+                return (
+                  <button
+                    key={pageNum}
+                    onClick={() => setCurrentPage(pageNum)}
+                    className={`w-8 h-8 flex items-center justify-center rounded-md text-sm font-medium transition-colors ${
+                      currentPage === pageNum
+                        ? 'bg-blue-600 text-white'
+                        : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700'
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                );
+              })}
+              
+              {currentPage < totalPages && (
+                <button 
+                  onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                  className="w-8 h-8 flex items-center justify-center rounded-md text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
+                >
+                  <ChevronRight className="w-4 h-4" />
+                </button>
+              )}
             </div>
           </div>
         )}
