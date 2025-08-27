@@ -12,7 +12,9 @@ import {
   ChevronDown,
   Filter,
   Grid,
-  List
+  List,
+  Award,
+  Star
 } from 'lucide-react';
 
 function NearbyLabs() {
@@ -39,8 +41,12 @@ function NearbyLabs() {
       complianceScore: '90%',
       distance: '0.0 miles',
       institution: 'SILICON INSTITUTE OF TECHNOLOGY',
-      primaryServices: [],
-      accreditations: []
+      primaryServices: ['Genomics', 'Bioinformatics'],
+      accreditations: ['FDA', 'CAP'],
+      responseTime: '< 2 hours',
+      activeProjects: 156,
+      rating: 4.8,
+      location: 'San Francisco, CA'
     },
     {
       id: 2,
@@ -53,7 +59,11 @@ function NearbyLabs() {
       distance: '45.74 miles',
       institution: 'SILICON INSTITUTE OF TECHNOLOGY',
       primaryServices: ['Proteomics and Metabolomics'],
-      accreditations: ['FDA', 'CAP', 'ISO 15189']
+      accreditations: ['FDA', 'CAP', 'ISO 15189'],
+      responseTime: '< 1 hour',
+      activeProjects: 89,
+      rating: 4.5,
+      location: 'Rochester, MN'
     },
     {
       id: 3,
@@ -66,7 +76,11 @@ function NearbyLabs() {
       distance: '3,200 km',
       institution: 'STANFORD UNIVERSITY',
       primaryServices: ['Genomics', 'Bioinformatics'],
-      accreditations: ['CAP', 'CLIA']
+      accreditations: ['CAP', 'CLIA'],
+      responseTime: '< 3 hours',
+      activeProjects: 42,
+      rating: 4.9,
+      location: 'Palo Alto, CA'
     },
     {
       id: 4,
@@ -79,15 +93,19 @@ function NearbyLabs() {
       distance: '4,850 km',
       institution: 'MASSACHUSETTS INSTITUTE OF TECHNOLOGY',
       primaryServices: ['Mass Spectrometry', 'Proteomics'],
-      accreditations: ['CAP', 'ISO 15189']
+      accreditations: ['CAP', 'ISO 15189'],
+      responseTime: '< 4 hours',
+      activeProjects: 28,
+      rating: 4.7,
+      location: 'Cambridge, MA'
     }
   ];
 
   // Mock data for labs overview
   const labsOverview = {
     totalLabs: 4,
-    vettedLabs: 2,
-    nonVettedLabs: 2,
+    vettedLabs: 3,
+    nonVettedLabs: 1,
     activeProjects: 315
   };
 
@@ -164,268 +182,241 @@ function NearbyLabs() {
     <div className="p-6 max-w-7xl mx-auto">
       {/* Page Header */}
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white font-sans tracking-tight">Nearby Labs</h1>
-        <p className="text-slate-600 dark:text-slate-300 font-medium mt-2">
-          Discover certified laboratories near your location - Find qualified labs for your research needs and connect with trusted partners
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white font-sans tracking-tight">Nearby Laboratories</h1>
+        <p className="text-gray-600 dark:text-gray-300 font-medium mt-2">
+          Discover and connect with world-class research facilities in our global network
         </p>
       </div>
 
       {/* Labs Overview Section */}
       <div className="mb-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mb-6">
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white">Laboratory Network</h2>
+          <p className="text-gray-500 dark:text-gray-400 text-sm">Key metrics for our global laboratory network</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-6">
           {/* Total Labs */}
-          <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-xl border border-slate-100 dark:border-slate-700 hover:shadow-2xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
-            <div className="flex items-start justify-between">
-              <div className="w-14 h-14 bg-gradient-to-br from-blue-500/20 to-indigo-500/20 dark:from-blue-500/30 dark:to-indigo-500/30 rounded-xl flex items-center justify-center shadow-inner">
-                <MapPin className="w-7 h-7 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform duration-300" />
+          <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg border border-white/30 dark:border-gray-700/30 rounded-2xl p-6 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.06),0_4px_16px_-4px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.3),0_4px_16px_-4px_rgba(0,0,0,0.2)] hover:shadow-[0_20px_48px_-8px_rgba(0,0,0,0.12),0_8px_24px_-4px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_20px_48px_-8px_rgba(0,0,0,0.4),0_8px_24px_-4px_rgba(0,0,0,0.25)] hover:bg-white/90 dark:hover:bg-gray-800/90 transition-all duration-500 hover:-translate-y-2 group cursor-pointer">
+            <div className="flex items-center justify-between mb-4">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-50 to-blue-100 group-hover:scale-110 transition-all duration-300 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)] backdrop-blur-sm">
+                <MapPin className="w-6 h-6 text-blue-600" />
               </div>
-              <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+12%</span>
-            </div>
-            <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{labsOverview.totalLabs}</h3>
-            <div className="flex items-center justify-between mt-auto">
-              <p className="text-slate-600 dark:text-slate-300 font-medium">Total Labs</p>
-              <div className="flex items-center">
-                <span className="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
-                <p className="text-slate-500 dark:text-slate-400 text-xs">Global network</p>
+              <div className="text-sm font-bold px-3 py-1 rounded-full text-green-700 bg-green-50 border border-green-200/50">
+                +12%
               </div>
             </div>
+            <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2 tracking-tight">{labsOverview.totalLabs}</div>
+            <h3 className="text-[15px] font-semibold text-gray-600 dark:text-gray-300 leading-tight mb-1">Total Labs</h3>
+            <p className="text-sm text-gray-400 dark:text-gray-500 font-medium">Global network</p>
           </div>
 
-          {/* Vetted Labs */}
-          <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-xl border border-slate-100 dark:border-slate-700 hover:shadow-2xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
-            <div className="flex items-start justify-between">
-              <div className="w-14 h-14 bg-gradient-to-br from-yellow-500/20 to-amber-500/20 dark:from-yellow-500/30 dark:to-amber-500/30 rounded-xl flex items-center justify-center shadow-inner">
-                <CheckCircle className="w-7 h-7 text-yellow-600 dark:text-yellow-400 group-hover:scale-110 transition-transform duration-300" />
+          {/* Response Time */}
+          <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg border border-white/30 dark:border-gray-700/30 rounded-2xl p-6 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.06),0_4px_16px_-4px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.3),0_4px_16px_-4px_rgba(0,0,0,0.2)] hover:shadow-[0_20px_48px_-8px_rgba(0,0,0,0.12),0_8px_24px_-4px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_20px_48px_-8px_rgba(0,0,0,0.4),0_8px_24px_-4px_rgba(0,0,0,0.25)] hover:bg-white/90 dark:hover:bg-gray-800/90 transition-all duration-500 hover:-translate-y-2 group cursor-pointer">
+            <div className="flex items-center justify-between mb-4">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-50 to-purple-100 group-hover:scale-110 transition-all duration-300 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)] backdrop-blur-sm">
+                <Clock className="w-6 h-6 text-purple-600" />
               </div>
-              <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+8%</span>
-            </div>
-            <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{labsOverview.vettedLabs}</h3>
-            <div className="flex items-center justify-between mt-auto">
-              <p className="text-slate-600 dark:text-slate-300 font-medium">Vetted Labs</p>
-              <div className="flex items-center">
-                <span className="w-2 h-2 bg-yellow-500 rounded-full mr-2"></span>
-                <p className="text-slate-500 dark:text-slate-400 text-xs">Verified partners</p>
+              <div className="text-sm font-bold px-3 py-1 rounded-full text-green-700 bg-green-50 border border-green-200/50">
+                -15%
               </div>
             </div>
-          </div>
-
-          {/* Non-Vetted Labs */}
-          <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-xl border border-slate-100 dark:border-slate-700 hover:shadow-2xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
-            <div className="flex items-start justify-between">
-              <div className="w-14 h-14 bg-gradient-to-br from-slate-400/20 to-slate-500/20 dark:from-slate-400/30 dark:to-slate-500/30 rounded-xl flex items-center justify-center shadow-inner">
-                <Shield className="w-7 h-7 text-slate-600 dark:text-slate-400 group-hover:scale-110 transition-transform duration-300" />
-              </div>
-              <span className="text-amber-600 dark:text-amber-400 text-sm font-medium bg-amber-100/50 dark:bg-amber-900/30 px-3 py-1 rounded-full">+5%</span>
-            </div>
-            <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{labsOverview.nonVettedLabs}</h3>
-            <div className="flex items-center justify-between mt-auto">
-              <p className="text-slate-600 dark:text-slate-300 font-medium whitespace-nowrap">Non-Vetted</p>
-              <div className="flex items-center">
-                <span className="w-2 h-2 bg-slate-500 rounded-full mr-2"></span>
-                <p className="text-slate-500 dark:text-slate-400 text-xs">Pending verification</p>
-              </div>
-            </div>
+            <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2 tracking-tight">&#60; 3 hours</div>
+            <h3 className="text-[15px] font-semibold text-gray-600 dark:text-gray-300 leading-tight mb-1">Avg Response Time</h3>
+            <p className="text-sm text-gray-400 dark:text-gray-500 font-medium">Faster responses</p>
           </div>
 
           {/* Active Projects */}
-          <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-xl border border-slate-100 dark:border-slate-700 hover:shadow-2xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
-            <div className="flex items-start justify-between">
-              <div className="w-14 h-14 bg-gradient-to-br from-green-500/20 to-teal-500/20 dark:from-green-500/30 dark:to-teal-500/30 rounded-xl flex items-center justify-center shadow-inner">
-                <Activity className="w-7 h-7 text-green-600 dark:text-green-400 group-hover:scale-110 transition-transform duration-300" />
+          <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg border border-white/30 dark:border-gray-700/30 rounded-2xl p-6 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.06),0_4px_16px_-4px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.3),0_4px_16px_-4px_rgba(0,0,0,0.2)] hover:shadow-[0_20px_48px_-8px_rgba(0,0,0,0.12),0_8px_24px_-4px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_20px_48px_-8px_rgba(0,0,0,0.4),0_8px_24px_-4px_rgba(0,0,0,0.25)] hover:bg-white/90 dark:hover:bg-gray-800/90 transition-all duration-500 hover:-translate-y-2 group cursor-pointer">
+            <div className="flex items-center justify-between mb-4">
+              <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-br from-green-50 to-green-100 group-hover:scale-110 transition-all duration-300 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.1)] backdrop-blur-sm">
+                <Activity className="w-6 h-6 text-green-600" />
               </div>
-              <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+22%</span>
-            </div>
-            <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{labsOverview.activeProjects}</h3>
-            <div className="flex items-center justify-between mt-auto">
-              <p className="text-slate-600 dark:text-slate-300 font-medium">Active Projects</p>
-              <div className="flex items-center">
-                <span className="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
-                <p className="text-slate-500 dark:text-slate-400 text-xs">Currently running</p>
+              <div className="text-sm font-bold px-3 py-1 rounded-full text-green-700 bg-green-50 border border-green-200/50">
+                +22%
               </div>
             </div>
+            <div className="text-3xl font-bold text-gray-900 dark:text-white mb-2 tracking-tight">{labsOverview.activeProjects}</div>
+            <h3 className="text-[15px] font-semibold text-gray-600 dark:text-gray-300 leading-tight mb-1">Active Projects</h3>
+            <p className="text-sm text-gray-400 dark:text-gray-500 font-medium">Currently running</p>
           </div>
         </div>
       </div>
 
       {/* Search Bar */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 p-6 mb-8">
+      <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg rounded-xl shadow-[0_4px_24px_-4px_rgba(0,0,0,0.05)] dark:shadow-[0_4px_24px_-4px_rgba(0,0,0,0.2)] border border-white/25 dark:border-gray-700/25 p-6 mb-8">
         <div className="relative w-full">
-          <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-            <Search className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+          <div className="absolute inset-y-0 left-0 flex items-center pl-4 pointer-events-none">
+            <Search className="w-5 h-5 text-gray-500 dark:text-gray-400" />
           </div>
           <input
             type="search"
-            placeholder="Search labs by name, location, or services..."
-            className="w-full py-3 pl-10 pr-4 bg-slate-50 dark:bg-slate-700/50 border border-slate-200/70 dark:border-slate-600/50 rounded-lg text-sm text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-transparent"
+            placeholder="Search laboratories by name, location, or specialty..."
+            className="w-full py-3 pl-12 pr-4 bg-gray-50/80 dark:bg-gray-700/50 border border-gray-200/60 dark:border-gray-600/40 rounded-xl text-sm text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-transparent"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
           />
         </div>
       </div>
 
-      {/* Filter Bar - Matching Screenshot Structure */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 p-6 mb-8">
-        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
-          {/* Filter Buttons */}
-          <div className="flex flex-wrap gap-3">
-            {/* All Labs */}
-            <button 
-              className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                activeFilter === 'all' 
-                  ? 'bg-blue-600 text-white shadow-md' 
-                  : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-              }`}
-              onClick={() => setActiveFilter('all')}
-            >
-              <Filter className="w-4 h-4 mr-2" />
-              All Labs
-              <span className="ml-2 bg-white/20 dark:bg-slate-800/50 px-2 py-0.5 text-xs rounded-full">
-                {laboratories.length}
-              </span>
-            </button>
-
-            {/* Vetted */}
-            <button 
-              className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                activeFilter === 'vetted' 
-                  ? 'bg-green-600 text-white shadow-md' 
-                  : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-              }`}
-              onClick={() => setActiveFilter('vetted')}
-            >
-              <CheckCircle className="w-4 h-4 mr-2" />
-              Vetted
-              <span className="ml-2 bg-white/20 dark:bg-slate-800/50 px-2 py-0.5 text-xs rounded-full">
-                {vettedLabs.length}
-              </span>
-            </button>
-
-            {/* Academic */}
-            <button 
-              className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                activeFilter === 'academic' 
-                  ? 'bg-purple-600 text-white shadow-md' 
-                  : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-              }`}
-              onClick={() => setActiveFilter('academic')}
-            >
-              <Users className="w-4 h-4 mr-2" />
-              Academic
-              <span className="ml-2 bg-white/20 dark:bg-slate-800/50 px-2 py-0.5 text-xs rounded-full">
-                {academicLabs.length}
-              </span>
-            </button>
-
-            {/* Research */}
-            <button 
-              className={`flex items-center px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                activeFilter === 'research' 
-                  ? 'bg-amber-600 text-white shadow-md' 
-                  : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-              }`}
-              onClick={() => setActiveFilter('research')}
-            >
-              <Activity className="w-4 h-4 mr-2" />
-              Research
-              <span className="ml-2 bg-white/20 dark:bg-slate-800/50 px-2 py-0.5 text-xs rounded-full">
-                {researchLabs.length}
-              </span>
-            </button>
-          </div>
-
-          {/* Right Side Controls */}
-          <div className="flex items-center gap-4">
-            {/* Distance Filter */}
-            <select
-              className="appearance-none bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 py-2 px-4 pr-8 rounded-lg text-sm leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500/50"
-              value={distanceFilter}
-              onChange={(e) => setDistanceFilter(e.target.value)}
-            >
-              <option>Within 200 miles</option>
-              <option>Within 50 miles</option>
-              <option>Within 100 miles</option>
-              <option>Within 500 miles</option>
-              <option>All Locations</option>
-            </select>
-
-            {/* Distance Unit Toggle */}
-            <div className="flex rounded-lg overflow-hidden shadow-sm border border-slate-200 dark:border-slate-600">
-              <button 
-                className={`px-3 py-2 text-sm font-medium transition-colors duration-200 ${
-                  distanceUnit === 'Miles' 
-                    ? 'bg-blue-600 text-white shadow-inner font-semibold' 
-                    : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600'
-                }`}
-                onClick={() => setDistanceUnit('Miles')}
-              >
-                Miles
-              </button>
-              <button 
-                className={`px-3 py-2 text-sm font-medium transition-colors duration-200 ${
-                  distanceUnit === 'KM' 
-                    ? 'bg-blue-600 text-white shadow-inner font-semibold' 
-                    : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600'
-                }`}
-                onClick={() => setDistanceUnit('KM')}
-              >
-                KM
-              </button>
-            </div>
-
-            {/* Sort Dropdown */}
+      {/* Filter Bar */}
+      <div className="mb-8 space-y-4">
+        {/* Location Filters */}
+        <div className="flex flex-wrap gap-2">
+          <button 
+            className="flex items-center px-4 py-2 rounded-lg text-sm font-semibold bg-blue-600 text-white shadow-md"
+          >
+            <MapPin className="w-4 h-4 mr-2" />
+            All Locations
+            <span className="ml-2 bg-white/20 px-2 py-0.5 rounded-full text-xs">
+              127
+            </span>
+          </button>
+          
+          <button 
+            className="flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+          >
+            <MapPin className="w-4 h-4 mr-2" />
+            Within 50km
+            <span className="ml-2 bg-gray-200/70 dark:bg-gray-600/70 px-2 py-0.5 rounded-full text-xs text-gray-700 dark:text-gray-300">
+              12
+            </span>
+          </button>
+          
+          <button 
+            className="flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+          >
+            <MapPin className="w-4 h-4 mr-2" />
+            Within 500km
+            <span className="ml-2 bg-gray-200/70 dark:bg-gray-600/70 px-2 py-0.5 rounded-full text-xs text-gray-700 dark:text-gray-300">
+              45
+            </span>
+          </button>
+          
+          <button 
+            className="flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+          >
+            <MapPin className="w-4 h-4 mr-2" />
+            National
+            <span className="ml-2 bg-gray-200/70 dark:bg-gray-600/70 px-2 py-0.5 rounded-full text-xs text-gray-700 dark:text-gray-300">
+              89
+            </span>
+          </button>
+          
+          <button 
+            className="flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+          >
+            <MapPin className="w-4 h-4 mr-2" />
+            International
+            <span className="ml-2 bg-gray-200/70 dark:bg-gray-600/70 px-2 py-0.5 rounded-full text-xs text-gray-700 dark:text-gray-300">
+              38
+            </span>
+          </button>
+        </div>
+        
+        {/* Specialty Filters */}
+        <div className="flex flex-wrap gap-2">
+          <button 
+            className="flex items-center px-4 py-2 rounded-lg text-sm font-semibold bg-green-600 text-white shadow-md"
+          >
+            <Filter className="w-4 h-4 mr-2" />
+            All Specialties
+            <span className="ml-2 bg-white/20 px-2 py-0.5 rounded-full text-xs">
+              127
+            </span>
+          </button>
+          
+          <button 
+            className="flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+          >
+            <Activity className="w-4 h-4 mr-2" />
+            Genomics
+            <span className="ml-2 bg-gray-200/70 dark:bg-gray-600/70 px-2 py-0.5 rounded-full text-xs text-gray-700 dark:text-gray-300">
+              34
+            </span>
+          </button>
+          
+          <button 
+            className="flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+          >
+            <Activity className="w-4 h-4 mr-2" />
+            Proteomics
+            <span className="ml-2 bg-gray-200/70 dark:bg-gray-600/70 px-2 py-0.5 rounded-full text-xs text-gray-700 dark:text-gray-300">
+              28
+            </span>
+          </button>
+          
+          <button 
+            className="flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+          >
+            <Activity className="w-4 h-4 mr-2" />
+            Cell Culture
+            <span className="ml-2 bg-gray-200/70 dark:bg-gray-600/70 px-2 py-0.5 rounded-full text-xs text-gray-700 dark:text-gray-300">
+              22
+            </span>
+          </button>
+          
+          <button 
+            className="flex items-center px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors"
+          >
+            <CheckCircle className="w-4 h-4 mr-2" />
+            Verified Only
+          </button>
+        </div>
+        
+        {/* Control Bar */}
+        <div className="flex justify-between items-center pt-2">
+          <div className="flex items-center">
+            <span className="text-sm text-gray-600 dark:text-gray-400 mr-2">Sort by</span>
             <div className="relative">
               <select
-                className="appearance-none bg-slate-50 dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 py-2 px-4 pr-10 rounded-lg text-sm leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500/50 min-w-[180px]"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value)}
+                className="appearance-none bg-gray-50/80 dark:bg-gray-700/50 border border-gray-200/60 dark:border-gray-600/40 text-gray-700 dark:text-gray-300 py-2 px-4 pr-10 rounded-lg text-sm leading-tight focus:outline-none focus:ring-2 focus:ring-blue-500/40"
+                value={distanceFilter}
+                onChange={(e) => setDistanceFilter(e.target.value)}
               >
-                <option value="Most Recent">Sort by Most Recent</option>
-                <option value="Distance">Sort by Distance</option>
-                <option value="Rating">Sort by Rating</option>
-                <option value="Alphabetical">Sort Alphabetically</option>
-                <option value="Compliance">Sort by Compliance</option>
+                <option>Distance</option>
+                <option>Rating</option>
+                <option>Name</option>
+                <option>Response Time</option>
               </select>
               <div className="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
-                <ChevronDown className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                <ChevronDown className="w-4 h-4 text-gray-500 dark:text-gray-400" />
               </div>
             </div>
-
-            {/* View Mode Toggle */}
-            <div className="flex bg-slate-100 dark:bg-slate-700 rounded-lg p-1 shadow-md">
-              <button 
-                className={`w-9 h-9 flex items-center justify-center rounded-md transition-colors ${
-                  viewMode === 'card' 
-                    ? 'bg-blue-600 text-white shadow-md' 
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-                }`}
-                onClick={() => setViewMode('card')}
-              >
-                <Grid className="w-4 h-4" />
-              </button>
-              <button 
-                className={`w-9 h-9 flex items-center justify-center rounded-md transition-colors ${
-                  viewMode === 'list' 
-                    ? 'bg-blue-600 text-white shadow-md' 
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-                }`}
-                onClick={() => setViewMode('list')}
-              >
-                <List className="w-4 h-4" />
-              </button>
-            </div>
+          </div>
+          
+          {/* View Mode Toggle */}
+          <div className="flex items-center bg-gray-100 dark:bg-gray-700 rounded-lg p-1 shadow-sm">
+            <button 
+              className={`w-9 h-9 flex items-center justify-center rounded-md transition-colors ${
+                viewMode === 'card' 
+                  ? 'bg-blue-600 text-white shadow-md' 
+                  : 'text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+              }`}
+              onClick={() => setViewMode('card')}
+            >
+              <Grid className="w-4 h-4" />
+            </button>
+            <button 
+              className={`w-9 h-9 flex items-center justify-center rounded-md transition-colors ${
+                viewMode === 'list' 
+                  ? 'bg-blue-600 text-white shadow-md' 
+                  : 'text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
+              }`}
+              onClick={() => setViewMode('list')}
+            >
+              <List className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </div>
 
       {/* Lab Cards */}
-      <div className="mb-6">
+      <div className="mb-8">
         <div className="mb-6">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-            {filteredLabs.length} Laboratories
-            <span className="block text-sm font-normal text-slate-500 dark:text-slate-400 mt-1">
-              {distanceFilter === 'All Locations' 
-                ? 'Showing laboratories from all locations' 
-                : `Found ${filteredLabs.length} labs ${distanceFilter.toLowerCase()}`}
+          <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+            4 Laboratories
+            <span className="block text-sm font-normal text-gray-500 dark:text-gray-400 mt-1">
+              Showing laboratories matching your criteria
             </span>
           </h2>
         </div>
@@ -436,80 +427,100 @@ function NearbyLabs() {
             {currentLabs.map((lab) => (
               <div 
                 key={lab.id}
-                className="bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-100 dark:border-slate-700 overflow-hidden hover:shadow-2xl transition-all duration-300 h-[320px]"
+                className="bg-white/85 dark:bg-gray-800/85 backdrop-blur-lg border border-white/25 dark:border-gray-700/25 rounded-2xl overflow-hidden shadow-[0_8px_32px_-8px_rgba(0,0,0,0.06),0_4px_16px_-4px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.3),0_4px_16px_-4px_rgba(0,0,0,0.2)] hover:shadow-[0_20px_48px_-8px_rgba(0,0,0,0.12),0_8px_24px_-4px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_20px_48px_-8px_rgba(0,0,0,0.4),0_8px_24px_-4px_rgba(0,0,0,0.25)] hover:-translate-y-1 transition-all duration-500 group cursor-pointer"
               >
-                <div className="p-6 flex flex-col h-full">
+                {/* Color Strip */}
+                <div className="h-2 bg-gradient-to-r from-blue-500 to-indigo-600"></div>
+                
+                <div className="p-6">
                   {/* Top Section with Name and Distance */}
                   <div className="flex justify-between items-start mb-4">
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white truncate max-w-[70%]">{lab.name}</h3>
-                    <div className="bg-blue-600 text-white text-sm font-medium px-3 py-1 rounded-full whitespace-nowrap ml-2">
+                    <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300 truncate max-w-[70%]">{lab.name}</h3>
+                    <div className="bg-blue-600 text-white text-xs font-medium px-3 py-1 rounded-full whitespace-nowrap ml-2">
                       {convertDistance(lab.distance)}
+                    </div>
+                  </div>
+                  
+                  {/* Location and Rating */}
+                  <div className="flex items-center space-x-4 text-gray-500 dark:text-gray-400 text-sm mb-3">
+                    <div className="flex items-center space-x-1">
+                      <MapPin className="w-4 h-4" />
+                      <span>{lab.location}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <Star className="w-4 h-4 text-yellow-500" />
+                      <span className="font-semibold text-gray-900 dark:text-white">{lab.rating}</span>
                     </div>
                   </div>
 
                   {/* Badge */}
-                  <div className="mb-5">
+                  <div className="mb-4">
                     {lab.vetted ? (
-                      <span className="inline-flex items-center bg-gradient-to-r from-yellow-400 to-amber-500 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-md border border-yellow-300 dark:border-yellow-600">
-                        <CheckCircle className="w-3.5 h-3.5 mr-1.5" />
-                        VETTED
+                      <span className="inline-flex items-center bg-gradient-to-r from-green-500 to-green-600 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center space-x-1 shadow-[0_4px_16px_-2px_rgba(34,197,94,0.4)]">
+                        <Award className="w-3 h-3 mr-1" />
+                        <span>Verified</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center bg-gradient-to-r from-slate-300 to-slate-400 dark:from-slate-600 dark:to-slate-700 text-white dark:text-slate-200 text-xs font-bold px-4 py-1.5 rounded-full shadow-md border border-slate-200 dark:border-slate-500">
-                        <Shield className="w-3.5 h-3.5 mr-1.5" />
-                        UN-VETTED
+                      <span className="inline-flex items-center bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full text-xs font-medium">
+                        <Shield className="w-3 h-3 mr-1" />
+                        <span>Unverified</span>
                       </span>
                     )}
                   </div>
 
-                  {/* Lab Details Grid */}
-                  <div className="grid grid-cols-2 gap-y-4 mb-5">
-                    <div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">ESTABLISHED</div>
-                      <div className="font-medium text-slate-700 dark:text-slate-200">{lab.established}</div>
-                    </div>
-                    
-                    <div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">STAFF</div>
-                      <div className="font-medium text-slate-700 dark:text-slate-200">{lab.staff}</div>
-                    </div>
-                    
-                    <div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">TYPE</div>
-                      <div className="font-medium text-slate-700 dark:text-slate-200">{lab.type}</div>
-                    </div>
-                    
-                    <div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400">COMPLIANCE</div>
-                      <div className={`font-medium ${
-                        parseInt(lab.complianceScore) >= 90
-                          ? 'text-green-600 dark:text-green-400'
-                          : parseInt(lab.complianceScore) >= 75
-                            ? 'text-amber-600 dark:text-amber-400'
-                            : 'text-red-600 dark:text-red-400'
-                      }`}>
-                        {lab.complianceScore}
+                  {/* Services Tags */}
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {lab.primaryServices.slice(0, 2).map((service, idx) => (
+                      <span
+                        key={idx}
+                        className="px-3 py-1 bg-gradient-to-r from-blue-50/80 to-indigo-50/80 backdrop-blur-sm text-blue-700 dark:text-blue-300 rounded-xl text-xs font-bold shadow-[0_2px_8px_-2px_rgba(59,130,246,0.2)] border border-blue-200/40 dark:border-blue-800/40"
+                      >
+                        {service}
+                      </span>
+                    ))}
+                    {lab.primaryServices.length > 2 && (
+                      <span className="px-3 py-1 bg-gray-50/80 dark:bg-gray-700/80 backdrop-blur-sm text-gray-600 dark:text-gray-300 rounded-xl text-xs font-bold shadow-[0_2px_8px_-2px_rgba(0,0,0,0.1)] border border-gray-200/40 dark:border-gray-600/40">
+                        +{lab.primaryServices.length - 2} more
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Metrics */}
+                  <div className="grid grid-cols-2 gap-4 pt-4 border-t border-gray-100/80 dark:border-gray-700/80">
+                    <div className="bg-white/40 dark:bg-gray-700/40 backdrop-blur-sm rounded-xl p-3 border border-white/20 dark:border-gray-600/20">
+                      <div className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 mb-1">
+                        <Clock className="w-4 h-4" />
+                        <span className="text-xs font-medium tracking-wide">RESPONSE</span>
                       </div>
+                      <p className="font-bold text-gray-900 dark:text-white text-sm">{lab.responseTime}</p>
+                    </div>
+                    
+                    <div className="bg-white/40 dark:bg-gray-700/40 backdrop-blur-sm rounded-xl p-3 border border-white/20 dark:border-gray-600/20">
+                      <div className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 mb-1">
+                        <Users className="w-4 h-4" />
+                        <span className="text-xs font-medium tracking-wide">PROJECTS</span>
+                      </div>
+                      <p className="font-bold text-gray-900 dark:text-white text-sm">{lab.activeProjects} active</p>
                     </div>
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="flex justify-between space-x-4 mt-auto">
+                  <div className="flex justify-between space-x-4 mt-6">
                     <button 
-                      className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-center"
+                      className="flex-1 px-6 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-[0_4px_16px_-4px_rgba(59,130,246,0.4)] hover:shadow-[0_8px_24px_-4px_rgba(59,130,246,0.5)] hover:scale-105"
                       onClick={() => console.log(`Contact lab: ${lab.name}`)}
                     >
-                      <span>Contact Lab</span>
+                      Contact Lab
                     </button>
                     
                     <button 
-                      className="flex-1 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-600 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-center"
+                      className="flex-1 px-6 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 border border-gray-200 dark:border-gray-700 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300"
                       onClick={() => {
                         setSelectedLab(lab);
                         setShowModal(true);
                       }}
                     >
-                      View Details
+                      View Profile
                     </button>
                   </div>
                 </div>
@@ -520,95 +531,105 @@ function NearbyLabs() {
         
         {/* List View */}
         {viewMode === 'list' && (
-          <div className="space-y-4">
+          <div className="space-y-6">
             {currentLabs.map((lab) => (
               <div 
                 key={lab.id}
-                className="bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-100 dark:border-slate-700 overflow-hidden hover:shadow-2xl transition-all duration-300"
+                className="bg-white/85 dark:bg-gray-800/85 backdrop-blur-lg border border-white/25 dark:border-gray-700/25 rounded-2xl p-8 shadow-[0_8px_32px_-8px_rgba(0,0,0,0.06),0_4px_16px_-4px_rgba(0,0,0,0.04)] dark:shadow-[0_8px_32px_-8px_rgba(0,0,0,0.3),0_4px_16px_-4px_rgba(0,0,0,0.2)] hover:shadow-[0_20px_48px_-8px_rgba(0,0,0,0.12),0_8px_24px_-4px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_20px_48px_-8px_rgba(0,0,0,0.4),0_8px_24px_-4px_rgba(0,0,0,0.25)] hover:bg-white/95 dark:hover:bg-gray-800/95 hover:-translate-y-1 transition-all duration-500 group cursor-pointer"
               >
-                <div className="p-6">
-                  <div className="flex flex-col md:flex-row gap-4">
-                    {/* Left Column */}
-                    <div className="flex-1">
-                      {/* Name */}
-                      <div className="mb-3">
-                        <h3 className="text-xl font-bold text-slate-900 dark:text-white">{lab.name}</h3>
+                <div className="flex items-start space-x-6">
+                  {/* Lab Image */}
+                  <div className="flex-shrink-0">
+                    <div className="w-24 h-24 bg-gradient-to-br from-blue-50 via-blue-100 to-indigo-100 dark:from-blue-900/30 dark:via-blue-800/30 dark:to-indigo-900/30 rounded-2xl overflow-hidden shadow-lg">
+                      <div className="w-full h-full flex items-center justify-center">
+                        <Award className="w-10 h-10 text-blue-600 dark:text-blue-400" />
                       </div>
-                      
-                      {/* Badge */}
-                      <div className="mb-4">
-                        {lab.vetted ? (
-                          <span className="inline-flex items-center bg-gradient-to-r from-yellow-400 to-amber-500 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-md border border-yellow-300 dark:border-yellow-600">
-                            <CheckCircle className="w-3.5 h-3.5 mr-1.5" />
-                            VETTED
-                          </span>
-                        ) : (
-                          <span className="inline-flex items-center bg-gradient-to-r from-slate-300 to-slate-400 dark:from-slate-600 dark:to-slate-700 text-white dark:text-slate-200 text-xs font-bold px-4 py-1.5 rounded-full shadow-md border border-slate-200 dark:border-slate-500">
-                            <Shield className="w-3.5 h-3.5 mr-1.5" />
-                            UN-VETTED
-                          </span>
-                        )}
-                      </div>
+                    </div>
+                  </div>
 
-                      {/* Details */}
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
-                        <div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400">ESTABLISHED</div>
-                          <div className="font-medium text-slate-700 dark:text-slate-200">{lab.established}</div>
+                  {/* Main Content */}
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-start justify-between mb-4">
+                      <div className="flex-1">
+                        <div className="flex items-center space-x-3 mb-2">
+                          <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+                            {lab.name}
+                          </h3>
+                          {lab.vetted && (
+                            <div className="bg-gradient-to-r from-green-500 to-green-600 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center space-x-1 shadow-[0_4px_16px_-2px_rgba(34,197,94,0.4)]">
+                              <Award className="w-3 h-3" />
+                              <span>Verified</span>
+                            </div>
+                          )}
                         </div>
                         
-                        <div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400">STAFF</div>
-                          <div className="font-medium text-slate-700 dark:text-slate-200">{lab.staff}</div>
-                        </div>
-                        
-                        <div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400">TYPE</div>
-                          <div className="font-medium text-slate-700 dark:text-slate-200">{lab.type}</div>
-                        </div>
-                        
-                        <div>
-                          <div className="text-xs text-slate-500 dark:text-slate-400">COMPLIANCE</div>
-                          <div className={`font-medium ${
-                            parseInt(lab.complianceScore) >= 90
-                              ? 'text-green-600 dark:text-green-400'
-                              : parseInt(lab.complianceScore) >= 75
-                                ? 'text-amber-600 dark:text-amber-400'
-                                : 'text-red-600 dark:text-red-400'
-                          }`}>
-                            {lab.complianceScore}
+                        <div className="flex items-center space-x-4 text-gray-500 dark:text-gray-400 text-sm mb-3">
+                          <div className="flex items-center space-x-1">
+                            <MapPin className="w-4 h-4" />
+                            <span>{lab.location} • {lab.distance}</span>
+                          </div>
+                          <div className="flex items-center space-x-1">
+                            <Star className="w-4 h-4 text-yellow-500" />
+                            <span className="font-semibold text-gray-900 dark:text-white">{lab.rating}</span>
                           </div>
                         </div>
+
+                        {/* Services Tags */}
+                        <div className="flex flex-wrap gap-2 mb-4">
+                          {lab.primaryServices.map((service, idx) => (
+                            <span
+                              key={idx}
+                              className="px-3 py-1 bg-gradient-to-r from-blue-50/80 to-indigo-50/80 backdrop-blur-sm text-blue-700 dark:text-blue-300 rounded-xl text-xs font-bold shadow-[0_2px_8px_-2px_rgba(59,130,246,0.2)] border border-blue-200/40 dark:border-blue-800/40"
+                            >
+                              {service}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Quick Actions */}
+                      <div className="flex flex-col space-y-2 ml-6">
+                        <button className="px-6 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-[0_4px_16px_-4px_rgba(59,130,246,0.4)] hover:shadow-[0_8px_24px_-4px_rgba(59,130,246,0.5)] hover:scale-105">
+                          Contact Lab
+                        </button>
+                        <button className="px-6 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 border border-gray-200 dark:border-gray-700 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300">
+                          View Profile
+                        </button>
                       </div>
                     </div>
 
-                    {/* Right Column */}
-                    <div className="flex flex-col md:w-72 space-y-4">
-                      {/* Distance Badge */}
-                      <div className="flex justify-end mb-2">
-                        <div className="bg-blue-600 text-white text-sm font-medium px-3 py-1 rounded-full whitespace-nowrap">
-                          {convertDistance(lab.distance)}
+                    {/* Metrics Grid */}
+                    <div className="grid grid-cols-4 gap-4 pt-4 border-t border-gray-100/80 dark:border-gray-700/80">
+                      <div className="bg-white/40 dark:bg-gray-700/40 backdrop-blur-sm rounded-xl p-3 border border-white/20 dark:border-gray-600/20">
+                        <div className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 mb-1">
+                          <Clock className="w-4 h-4" />
+                          <span className="text-xs font-medium tracking-wide">RESPONSE</span>
                         </div>
+                        <p className="font-bold text-gray-900 dark:text-white text-sm">{lab.responseTime}</p>
                       </div>
                       
-                      {/* Action Buttons */}
-                      <div className="flex flex-col space-y-2 mt-auto">
-                        <button 
-                          className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-center"
-                          onClick={() => console.log(`Contact lab: ${lab.name}`)}
-                        >
-                          Contact Lab
-                        </button>
-                        
-                        <button 
-                          className="w-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-600 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-center"
-                          onClick={() => {
-                            setSelectedLab(lab);
-                            setShowModal(true);
-                          }}
-                        >
-                          View Details
-                        </button>
+                      <div className="bg-white/40 dark:bg-gray-700/40 backdrop-blur-sm rounded-xl p-3 border border-white/20 dark:border-gray-600/20">
+                        <div className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 mb-1">
+                          <Users className="w-4 h-4" />
+                          <span className="text-xs font-medium tracking-wide">PROJECTS</span>
+                        </div>
+                        <p className="font-bold text-gray-900 dark:text-white text-sm">{lab.activeProjects} active</p>
+                      </div>
+                      
+                      <div className="bg-white/40 dark:bg-gray-700/40 backdrop-blur-sm rounded-xl p-3 border border-white/20 dark:border-gray-600/20">
+                        <div className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 mb-1">
+                          <Award className="w-4 h-4" />
+                          <span className="text-xs font-medium tracking-wide">TYPE</span>
+                        </div>
+                        <p className="font-bold text-gray-900 dark:text-white text-sm">{lab.type}</p>
+                      </div>
+                      
+                      <div className="bg-white/40 dark:bg-gray-700/40 backdrop-blur-sm rounded-xl p-3 border border-white/20 dark:border-gray-600/20">
+                        <div className="flex items-center space-x-2 text-gray-600 dark:text-gray-400 mb-1">
+                          <Star className="w-4 h-4" />
+                          <span className="text-xs font-medium tracking-wide">RATING</span>
+                        </div>
+                        <p className="font-bold text-gray-900 dark:text-white text-sm">{lab.rating}/5.0</p>
                       </div>
                     </div>
                   </div>
@@ -621,13 +642,13 @@ function NearbyLabs() {
 
       {/* Pagination */}
       <div className="mt-8 flex justify-between items-center">
-        <div className="text-sm text-slate-500 dark:text-slate-400">
+        <div className="text-sm text-gray-500 dark:text-gray-400">
           Showing {indexOfFirstLab + 1} to {Math.min(indexOfLastLab, filteredLabs.length)} of {filteredLabs.length} results
         </div>
 
         <div className="flex space-x-2">
           <button 
-            className={`w-8 h-8 flex items-center justify-center rounded-md ${currentPage === 1 ? 'bg-slate-100 dark:bg-slate-700 text-slate-400 dark:text-slate-500 cursor-not-allowed' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'} transition-colors`}
+            className={`w-9 h-9 flex items-center justify-center rounded-lg shadow-sm ${currentPage === 1 ? 'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'} transition-colors`}
             onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
             disabled={currentPage === 1}
           >
@@ -638,10 +659,10 @@ function NearbyLabs() {
             <button
               key={number}
               onClick={() => setCurrentPage(number)}
-              className={`w-8 h-8 flex items-center justify-center rounded-md transition-colors ${
+              className={`w-9 h-9 flex items-center justify-center rounded-lg shadow-sm transition-colors ${
                 currentPage === number
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+                  ? 'bg-blue-600 text-white font-medium'
+                  : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'
               }`}
             >
               {number}
@@ -649,7 +670,7 @@ function NearbyLabs() {
           ))}
           
           <button 
-            className={`w-8 h-8 flex items-center justify-center rounded-md ${currentPage === totalPages ? 'bg-slate-100 dark:bg-slate-700 text-slate-400 dark:text-slate-500 cursor-not-allowed' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'} transition-colors`}
+            className={`w-9 h-9 flex items-center justify-center rounded-lg shadow-sm ${currentPage === totalPages ? 'bg-gray-100 dark:bg-gray-700 text-gray-400 dark:text-gray-500 cursor-not-allowed' : 'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600'} transition-colors`}
             onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
             disabled={currentPage === totalPages}
           >
@@ -660,27 +681,27 @@ function NearbyLabs() {
 
       {/* Lab Details Modal */}
       {showModal && selectedLab && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/70 backdrop-blur-sm">
-          <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white dark:bg-slate-800 rounded-xl shadow-2xl border border-slate-100 dark:border-slate-700 p-0">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/70 backdrop-blur-sm">
+          <div className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white/95 dark:bg-gray-800/95 backdrop-blur-lg rounded-2xl shadow-[0_20px_48px_-8px_rgba(0,0,0,0.12),0_8px_24px_-4px_rgba(0,0,0,0.08)] dark:shadow-[0_20px_48px_-8px_rgba(0,0,0,0.4),0_8px_24px_-4px_rgba(0,0,0,0.25)] border border-white/25 dark:border-gray-700/25 p-0">
             {/* Modal Header */}
-            <div className="sticky top-0 bg-white/95 dark:bg-slate-800/95 backdrop-blur-md z-10 border-b border-slate-200 dark:border-slate-700 px-6 py-4 flex justify-between items-center">
+            <div className="sticky top-0 bg-white/95 dark:bg-gray-800/95 backdrop-blur-md z-10 border-b border-gray-200/50 dark:border-gray-700/50 px-6 py-4 flex justify-between items-center">
               <div className="flex items-center space-x-3">
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white">{selectedLab.name}</h2>
+                <h2 className="text-xl font-bold text-gray-900 dark:text-white">{selectedLab.name}</h2>
                 {selectedLab.vetted ? (
-                  <span className="inline-flex items-center bg-gradient-to-r from-yellow-400 to-amber-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md border border-yellow-300 dark:border-yellow-600">
-                    <CheckCircle className="w-3 h-3 mr-1" />
-                    VETTED
-                  </span>
+                  <div className="bg-gradient-to-r from-green-500 to-green-600 text-white px-3 py-1 rounded-full text-xs font-bold flex items-center space-x-1 shadow-[0_4px_16px_-2px_rgba(34,197,94,0.4)]">
+                    <Award className="w-3 h-3 mr-1" />
+                    <span>Verified</span>
+                  </div>
                 ) : (
-                  <span className="inline-flex items-center bg-gradient-to-r from-slate-300 to-slate-400 dark:from-slate-600 dark:to-slate-700 text-white dark:text-slate-200 text-xs font-bold px-3 py-1 rounded-full shadow-md border border-slate-200 dark:border-slate-500">
+                  <div className="bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full text-xs font-medium flex items-center">
                     <Shield className="w-3 h-3 mr-1" />
-                    UN-VETTED
-                  </span>
+                    <span>Unverified</span>
+                  </div>
                 )}
               </div>
               <button 
                 onClick={() => setShowModal(false)}
-                className="text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 transition-colors"
+                className="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -692,72 +713,74 @@ function NearbyLabs() {
             <div className="p-6">
               {/* Info Cards */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-                <div className="bg-slate-50 dark:bg-slate-700/30 p-4 rounded-lg">
-                  <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">ESTABLISHED</div>
-                  <div className="text-lg font-semibold text-slate-900 dark:text-white">{selectedLab.established}</div>
+                <div className="bg-white/40 dark:bg-gray-700/40 backdrop-blur-sm rounded-xl p-4 border border-white/20 dark:border-gray-600/20">
+                  <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">ESTABLISHED</div>
+                  <div className="text-lg font-semibold text-gray-900 dark:text-white">{selectedLab.established}</div>
                 </div>
                 
-                <div className="bg-slate-50 dark:bg-slate-700/30 p-4 rounded-lg">
-                  <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">STAFF</div>
-                  <div className="text-lg font-semibold text-slate-900 dark:text-white">{selectedLab.staff}</div>
+                <div className="bg-white/40 dark:bg-gray-700/40 backdrop-blur-sm rounded-xl p-4 border border-white/20 dark:border-gray-600/20">
+                  <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">STAFF</div>
+                  <div className="text-lg font-semibold text-gray-900 dark:text-white">{selectedLab.staff}</div>
                 </div>
                 
-                <div className="bg-slate-50 dark:bg-slate-700/30 p-4 rounded-lg">
-                  <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">TYPE</div>
-                  <div className="text-lg font-semibold text-slate-900 dark:text-white">{selectedLab.type}</div>
+                <div className="bg-white/40 dark:bg-gray-700/40 backdrop-blur-sm rounded-xl p-4 border border-white/20 dark:border-gray-600/20">
+                  <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">TYPE</div>
+                  <div className="text-lg font-semibold text-gray-900 dark:text-white">{selectedLab.type}</div>
                 </div>
                 
-                <div className="bg-slate-50 dark:bg-slate-700/30 p-4 rounded-lg">
-                  <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">DISTANCE</div>
+                <div className="bg-white/40 dark:bg-gray-700/40 backdrop-blur-sm rounded-xl p-4 border border-white/20 dark:border-gray-600/20">
+                  <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">DISTANCE</div>
                   <div className="text-lg font-semibold text-blue-600 dark:text-blue-400">{convertDistance(selectedLab.distance)}</div>
                 </div>
               </div>
 
-              {/* Compliance Score */}
-              <div className="mb-6">
-                <div className="flex items-center justify-between mb-2">
-                  <div className="text-sm font-medium text-slate-700 dark:text-slate-300">Compliance Score</div>
-                  <div className={`text-lg font-bold ${
-                    parseInt(selectedLab.complianceScore) >= 90
-                      ? 'text-green-600 dark:text-green-400'
-                      : parseInt(selectedLab.complianceScore) >= 75
-                        ? 'text-amber-600 dark:text-amber-400'
-                        : 'text-red-600 dark:text-red-400'
-                  }`}>
-                    {selectedLab.complianceScore}
+              {/* Rating & Response Time */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                <div className="bg-white/40 dark:bg-gray-700/40 backdrop-blur-sm rounded-xl p-4 border border-white/20 dark:border-gray-600/20">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="text-sm font-medium text-gray-700 dark:text-gray-300">Rating</div>
+                    <div className="flex items-center text-yellow-500">
+                      <Star className="w-4 h-4 mr-1 fill-current" />
+                      <span className="text-lg font-bold text-gray-900 dark:text-white">{selectedLab.rating}/5.0</span>
+                    </div>
+                  </div>
+                  <div className="w-full h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
+                    <div 
+                      className="h-full bg-gradient-to-r from-yellow-400 to-yellow-500"
+                      style={{ width: `${(selectedLab.rating / 5) * 100}%` }}
+                    ></div>
                   </div>
                 </div>
-                <div className="w-full h-2 bg-slate-100 dark:bg-slate-700 rounded-full overflow-hidden">
-                  <div 
-                    className={`h-full ${
-                      parseInt(selectedLab.complianceScore) >= 90
-                        ? 'bg-gradient-to-r from-green-500 to-teal-500'
-                        : parseInt(selectedLab.complianceScore) >= 75
-                          ? 'bg-gradient-to-r from-amber-500 to-yellow-500'
-                          : 'bg-gradient-to-r from-red-500 to-pink-500'
-                    }`}
-                    style={{ width: selectedLab.complianceScore }}
-                  ></div>
+                
+                <div className="bg-white/40 dark:bg-gray-700/40 backdrop-blur-sm rounded-xl p-4 border border-white/20 dark:border-gray-600/20">
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="text-sm font-medium text-gray-700 dark:text-gray-300">Response Time</div>
+                    <div className="text-lg font-bold text-gray-900 dark:text-white">{selectedLab.responseTime}</div>
+                  </div>
+                  <div className="flex items-center text-gray-600 dark:text-gray-400 text-sm">
+                    <Clock className="w-4 h-4 mr-2" />
+                    <span>Average time to respond to new requests</span>
+                  </div>
                 </div>
               </div>
 
               {/* Institution */}
               <div className="mb-6">
-                <div className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Institution</div>
-                <div className="bg-slate-50 dark:bg-slate-700/30 p-4 rounded-lg">
-                  <div className="font-medium text-slate-900 dark:text-white">{selectedLab.institution}</div>
+                <div className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Institution</div>
+                <div className="bg-white/40 dark:bg-gray-700/40 backdrop-blur-sm rounded-xl p-4 border border-white/20 dark:border-gray-600/20">
+                  <div className="font-medium text-gray-900 dark:text-white">{selectedLab.institution}</div>
                 </div>
               </div>
 
               {/* Services */}
               {selectedLab.primaryServices && selectedLab.primaryServices.length > 0 && (
                 <div className="mb-6">
-                  <div className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Primary Services</div>
+                  <div className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Primary Services</div>
                   <div className="flex flex-wrap gap-2">
                     {selectedLab.primaryServices.map((service, index) => (
                       <span 
                         key={index}
-                        className="bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 px-3 py-1 rounded-full text-sm"
+                        className="px-3 py-1 bg-gradient-to-r from-blue-50/80 to-indigo-50/80 backdrop-blur-sm text-blue-700 dark:text-blue-300 rounded-xl text-xs font-bold shadow-[0_2px_8px_-2px_rgba(59,130,246,0.2)] border border-blue-200/40 dark:border-blue-800/40"
                       >
                         {service}
                       </span>
@@ -769,12 +792,12 @@ function NearbyLabs() {
               {/* Accreditations */}
               {selectedLab.accreditations && selectedLab.accreditations.length > 0 && (
                 <div className="mb-6">
-                  <div className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Accreditations</div>
+                  <div className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Accreditations</div>
                   <div className="flex flex-wrap gap-2">
                     {selectedLab.accreditations.map((accreditation, index) => (
                       <span 
                         key={index}
-                        className="bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 px-3 py-1 rounded-full text-sm"
+                        className="px-3 py-1 bg-gradient-to-r from-green-50/80 to-emerald-50/80 backdrop-blur-sm text-green-700 dark:text-green-300 rounded-xl text-xs font-bold shadow-[0_2px_8px_-2px_rgba(16,185,129,0.2)] border border-green-200/40 dark:border-green-800/40"
                       >
                         {accreditation}
                       </span>
@@ -785,8 +808,8 @@ function NearbyLabs() {
 
               {/* Description */}
               <div className="mb-6">
-                <div className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">About</div>
-                <p className="text-slate-600 dark:text-slate-300">
+                <div className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">About</div>
+                <p className="text-gray-600 dark:text-gray-300">
                   {selectedLab.description || `${selectedLab.name} is a ${selectedLab.type.toLowerCase()} facility established in ${selectedLab.established}. 
                   It is part of ${selectedLab.institution} and has a staff of ${selectedLab.staff} professionals.`}
                 </p>
@@ -794,16 +817,16 @@ function NearbyLabs() {
 
               {/* Contact Information */}
               <div className="mb-6">
-                <div className="text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Contact Information</div>
-                <div className="bg-slate-50 dark:bg-slate-700/30 p-4 rounded-lg">
+                <div className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Contact Information</div>
+                <div className="bg-white/40 dark:bg-gray-700/40 backdrop-blur-sm rounded-xl p-4 border border-white/20 dark:border-gray-600/20">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">EMAIL</div>
+                      <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">EMAIL</div>
                       <div className="font-medium text-blue-600 dark:text-blue-400">contact@{selectedLab.name.toLowerCase().replace(/\s+/g, '')}.edu</div>
                     </div>
                     <div>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">PHONE</div>
-                      <div className="font-medium text-slate-900 dark:text-white">+1 (555) 123-4567</div>
+                      <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">PHONE</div>
+                      <div className="font-medium text-gray-900 dark:text-white">+1 (555) 123-4567</div>
                     </div>
                   </div>
                 </div>
@@ -811,13 +834,13 @@ function NearbyLabs() {
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-3 mt-8">
-                <button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-lg font-medium transition-colors flex items-center justify-center">
+                <button className="flex-1 px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-[0_4px_16px_-4px_rgba(59,130,246,0.4)] hover:shadow-[0_8px_24px_-4px_rgba(59,130,246,0.5)] hover:scale-105">
                   Contact Lab
                 </button>
-                <button className="flex-1 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 py-3 px-4 rounded-lg font-medium transition-colors flex items-center justify-center">
+                <button className="flex-1 px-6 py-3 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 rounded-xl font-semibold transition-all duration-300">
                   Visit Website
                 </button>
-                <button className="flex-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 py-3 px-4 rounded-lg font-medium transition-colors flex items-center justify-center">
+                <button className="flex-1 px-6 py-3 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 border border-gray-200 dark:border-gray-700 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-800 transition-all duration-300">
                   Add to Favorites
                 </button>
               </div>
