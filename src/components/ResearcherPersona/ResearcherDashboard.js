@@ -15,55 +15,129 @@ import {
   Clock as ClockIcon,
   Shield,
   Settings,
-  ChevronDown
+  ChevronDown,
+  TrendingUp,
+  UserPlus,
+  MessageSquare,
+  CheckCircle2,
+  Star,
+  ArrowRight
 } from 'lucide-react';
 
 function ResearcherDashboard({ darkMode }) {
   const [activeTab, setActiveTab] = useState('overview');
   const [expandedRequest, setExpandedRequest] = useState(null);
+  const [activeProjectsViewMode, setActiveProjectsViewMode] = useState('grid');
+  const [activityViewMode, setActivityViewMode] = useState('feed');
   
-  // Mock data for the dashboard
-  const userData = {
-    name: 'Dr. Richardson',
-    role: 'Principal Researcher',
-    metrics: {
-      totalRequests: 247,
-      activeProjects: 18,
-      labPartners: 127,
-      successRate: 94
+  // Pagination states
+  const [activeProjectsPage, setActiveProjectsPage] = useState(1);
+  const [nearbyLabsPage, setNearbyLabsPage] = useState(1);
+  const [recentRequestsPage, setRecentRequestsPage] = useState(1);
+  const [activityPage, setActivityPage] = useState(1);
+  
+  // Modern metrics data matching axisone-main
+  const metrics = [
+    {
+      title: 'Total Requests',
+      value: 247,
+      icon: Globe,
+      color: 'blue',
+      trend: { value: '+12%', isPositive: true },
+      subtitle: 'This month'
+    },
+    {
+      title: 'Active Projects',
+      value: 18,
+      icon: TrendingUp,
+      color: 'orange',
+      trend: { value: '+8%', isPositive: true },
+      subtitle: 'In progress'
+    },
+    {
+      title: 'Lab Partners',
+      value: 127,
+      icon: Users,
+      color: 'green',
+      trend: { value: '+25%', isPositive: true },
+      subtitle: 'Global network'
+    },
+    {
+      title: 'Success Rate',
+      value: '94%',
+      icon: CheckCircle,
+      color: 'purple',
+      trend: { value: '+2%', isPositive: true },
+      subtitle: 'Proj. completion'
     }
-  };
+  ];
   
   const activeProjects = [
     {
-      id: 1,
-      name: 'Neural Network Analysis',
+      id: '1',
+      title: 'Neural Network Analysis',
+      description: 'Deep learning models for protein structure prediction and drug discovery applications',
       status: 'active',
       progress: 78,
-      description: 'Deep learning models for protein structure prediction',
+      collaborators: 12,
       budget: '$125,000',
-      dueDate: 'Mar 2025',
-      team: 12
+      deadline: 'Mar 2025',
+      lastUpdated: '2 days ago'
     },
     {
-      id: 2,
-      name: 'Microbiome Research',
+      id: '2',
+      title: 'Microbiome Research',
+      description: 'Investigating how gut microbiome composition affects drug metabolism and efficacy',
       status: 'active',
       progress: 62,
-      description: 'Investigating how gut microbiome composition affects health',
+      collaborators: 9,
       budget: '$89,000',
-      dueDate: 'Aug 2025',
-      team: 9
+      deadline: 'Aug 2025',
+      lastUpdated: '1 day ago'
     },
     {
-      id: 3,
-      name: 'AI-Driven Discovery',
+      id: '3',
+      title: 'AI-Driven Discovery',
+      description: 'Machine learning models for predicting molecular properties and drug-target interactions',
       status: 'pending',
       progress: 15,
-      description: 'Machine learning models for predicting molecular interactions',
+      collaborators: 15,
       budget: '$200,000',
-      dueDate: 'Dec 2025',
-      team: 15
+      deadline: 'Dec 2025',
+      lastUpdated: '3 days ago'
+    },
+    {
+      id: '4',
+      title: 'Quantum Computing Research',
+      description: 'Leveraging quantum algorithms for complex molecular dynamics simulations',
+      status: 'active',
+      progress: 45,
+      collaborators: 8,
+      budget: '$180,000',
+      deadline: 'Jun 2025',
+      lastUpdated: '5 hours ago'
+    },
+    {
+      id: '5',
+      title: 'CRISPR Gene Editing',
+      description: 'Developing more precise and efficient CRISPR-Cas9 systems for therapeutic applications',
+      status: 'completed',
+      progress: 100,
+      collaborators: 14,
+      budget: '$95,000',
+      deadline: 'Jan 2025',
+      lastUpdated: '1 week ago'
+    },
+    {
+      id: '6',
+      title: 'Biomarker Discovery',
+      description: 'Multi-omics approach to identify novel biomarkers for early disease detection',
+      status: 'active',
+      progress: 67,
+      collaborators: 11,
+      budget: '$145,000',
+      deadline: 'Sep 2025',
+      lastUpdated: '12 hours ago'
     }
   ];
   
@@ -71,377 +145,720 @@ function ResearcherDashboard({ darkMode }) {
     {
       id: 1,
       name: 'Mayo Clinic Pathology',
-      location: 'Rochester, MN',
-      distance: '2.3 km',
+      location: 'Rochester, MN • 2.3 km',
+      rating: 4.9,
       specialties: ['Genomics', 'Pathology'],
-      activity: '156 active',
-      responseTime: '< 2 hours'
+      distance: '2.3 km',
+      responseTime: '< 2 hours',
+      activeProjects: 156,
+      verified: true,
+      image: 'https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=400&h=200&fit=crop&crop=center'
     },
     {
       id: 2,
-      name: 'Stanford Genomics Center',
-      location: 'Stanford, CA',
-      distance: '3,200 km',
+      name: 'Stanford Genomics Institute',
+      location: 'Stanford, CA • 3,200 km',
+      rating: 4.8,
       specialties: ['Genomics', 'Bioinformatics'],
-      activity: '89 active',
-      responseTime: '< 1 hour'
+      distance: '3,200 km',
+      responseTime: '< 1 hour',
+      activeProjects: 89,
+      verified: true,
+      image: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=200&fit=crop&crop=center'
     },
     {
       id: 3,
       name: 'MIT Proteomics Core',
-      location: 'Cambridge, MA',
-      distance: '4,850 km',
+      location: 'Cambridge, MA • 4,850 km',
+      rating: 4.9,
       specialties: ['Mass Spectrometry', 'Proteomics'],
-      activity: '42 active',
-      responseTime: '< 3 hours'
+      distance: '4,850 km',
+      responseTime: '< 3 hours',
+      activeProjects: 42,
+      verified: true,
+      image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=400&h=200&fit=crop&crop=center'
+    },
+    {
+      id: 4,
+      name: 'Harvard Imaging Core',
+      location: 'Boston, MA • 4,860 km',
+      rating: 4.8,
+      specialties: ['Microscopy', 'Imaging'],
+      distance: '4,860 km',
+      responseTime: '< 4 hours',
+      activeProjects: 28,
+      verified: true,
+      image: 'https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?w=400&h=200&fit=crop&crop=center'
     }
   ];
   
   const recentActivity = [
     {
-      id: 1,
-      type: 'analysis',
+      id: '1',
+      type: 'completion',
       title: 'NGS Analysis Completed',
       description: 'Genomic sequencing results are now available for download',
-      time: '2 hours ago',
+      timestamp: '2 hours ago',
       user: {
         name: 'Dr. Sarah Chen',
-        initials: 'SC'
+        avatar: 'SC'
       }
     },
     {
-      id: 2,
+      id: '2',
       type: 'comment',
       title: 'New Comment on Protein Expression',
       description: 'Lab technician added notes about purification process',
-      time: '4 hours ago',
+      timestamp: '4 hours ago',
       user: {
         name: 'Lab Tech Mike',
-        initials: 'MT'
+        avatar: 'MT'
       }
     },
     {
-      id: 3,
-      type: 'request',
+      id: '3',
+      type: 'submission',
       title: 'New Request Submitted',
       description: 'Histopathology analysis request sent to Stanford Lab',
-      time: '6 hours ago'
+      timestamp: '6 hours ago'
     },
     {
-      id: 4,
-      type: 'team',
+      id: '4',
+      type: 'collaboration',
       title: 'Team Member Added',
-      description: 'Dr. Emily Watson joined Neural Network Analysis project',
-      time: '1 day ago'
+      description: 'Dr. James Wilson joined the Neurological Research project',
+      timestamp: '1 day ago',
+      user: {
+        name: 'Dr. James Wilson',
+        avatar: 'JW'
+      }
+    },
+    {
+      id: '5',
+      type: 'update',
+      title: 'Project Milestone Reached',
+      description: 'Molecular Biology project reached 75% completion',
+      timestamp: '2 days ago'
     }
   ];
   
   const recentRequests = [
     {
       id: 1,
-      type: 'Genome Sequencing',
+      title: 'Genomic Sequencing',
       status: 'completed',
-      description: 'Whole genome sequencing for rare disease diagnosis',
-      lab: 'Mayo Clinic Pathology',
-      date: 'January 15, 2025'
+      submittedDate: 'January 15, 2025',
+      description: 'Whole genome sequencing for rare disease identification',
+      labName: 'Mayo Clinic Pathology',
+      estimatedCompletion: 'Completed',
+      priority: 'high'
     },
     {
       id: 2,
-      type: 'Protein Crystallography',
+      title: 'Protein Crystallography',
       status: 'pending',
+      submittedDate: 'January 12, 2025',
       description: 'X-ray crystallography for enzyme structure determination',
-      lab: 'Stanford Genomics Institute',
-      date: 'January 12, 2025',
-      timeframe: '3-5 days'
+      labName: 'Stanford Genomics Institute',
+      estimatedCompletion: '3-5 days',
+      priority: 'high'
     },
     {
       id: 3,
-      type: 'Cell Culture Analysis',
+      title: 'Cell Culture Analysis',
       status: 'pending',
-      description: 'Comprehensive transcriptomic analysis of cell cultures',
-      lab: 'UCSF Precision Medicine',
-      date: 'January 10, 2025',
-      timeframe: '7-10 days'
+      submittedDate: 'January 10, 2025',
+      description: 'Comprehensive transcriptomic analysis of neural progenitor cells',
+      labName: 'UCSF Precision Medicine Lab',
+      estimatedCompletion: '7-10 days',
+      priority: 'medium'
+    },
+    {
+      id: 4,
+      title: 'Mass Spectrometry',
+      status: 'pending',
+      submittedDate: 'January 8, 2025',
+      description: 'Proteomics analysis using high-resolution mass spectrometry',
+      labName: 'MIT Proteomics Core',
+      estimatedCompletion: '4-6 days',
+      priority: 'high'
+    },
+    {
+      id: 5,
+      title: 'Confocal Microscopy',
+      status: 'completed',
+      submittedDate: 'January 5, 2025',
+      description: 'High-resolution confocal microscopy for protein localization studies',
+      labName: 'Harvard Imaging Core',
+      estimatedCompletion: 'Completed',
+      priority: 'medium'
     }
   ];
-  
+
+  // Helper Components
+  const MetricCard = ({ title, value, icon: Icon, color, subtitle, trend }) => {
+    const colorClasses = {
+      blue: 'text-blue-600 dark:text-blue-400',
+      orange: 'text-orange-600 dark:text-orange-400',
+      green: 'text-green-600 dark:text-green-400',
+      purple: 'text-purple-600 dark:text-purple-400',
+    };
+
+    const iconBgClasses = {
+      blue: 'bg-gradient-to-br from-blue-500/20 to-indigo-500/20 dark:from-blue-500/30 dark:to-indigo-500/30',
+      orange: 'bg-gradient-to-br from-orange-500/20 to-amber-500/20 dark:from-orange-500/30 dark:to-amber-500/30',
+      green: 'bg-gradient-to-br from-green-500/20 to-teal-500/20 dark:from-green-500/30 dark:to-teal-500/30',
+      purple: 'bg-gradient-to-br from-purple-500/20 to-indigo-500/20 dark:from-purple-500/30 dark:to-indigo-500/30',
+    };
+
+    const dotColors = {
+      blue: 'bg-blue-500',
+      orange: 'bg-orange-500',
+      green: 'bg-green-500',
+      purple: 'bg-purple-500',
+    };
+
+    return (
+      <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-xl border border-slate-100 dark:border-slate-700 hover:shadow-2xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
+        <div className="flex items-start justify-between">
+          <div className={`w-14 h-14 ${iconBgClasses[color]} rounded-xl flex items-center justify-center shadow-inner`}>
+            <Icon className={`w-7 h-7 ${colorClasses[color]} group-hover:scale-110 transition-transform duration-300`} />
+          </div>
+          {trend && (
+            <span className={`text-sm font-medium px-3 py-1 rounded-full ${
+              trend.isPositive 
+                ? 'text-green-600 dark:text-green-400 bg-green-100/50 dark:bg-green-900/30' 
+                : 'text-red-600 dark:text-red-400 bg-red-100/50 dark:bg-red-900/30'
+            }`}>
+              {trend.value}
+            </span>
+          )}
+          </div>
+        <h3 className="text-4xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{value}</h3>
+        <div className="flex items-center justify-between mt-auto">
+          <p className="text-slate-600 dark:text-slate-300 font-medium">{title}</p>
+          <div className="flex items-center">
+            <span className={`w-2 h-2 ${dotColors[color]} rounded-full mr-2`}></span>
+            <p className="text-slate-500 dark:text-slate-400 text-xs">{subtitle}</p>
+        </div>
+        </div>
+      </div>
+    );
+  };
+
+  const ProjectCard = ({ title, description, status, progress, collaborators, lastUpdated, budget, deadline, onInviteClick, onCollaborateClick }) => {
+    const statusConfig = {
+      active: {
+        label: 'Active',
+        color: 'text-green-600',
+        bg: 'bg-green-50/80',
+        icon: TrendingUp
+      },
+      completed: {
+        label: 'Completed',
+        color: 'text-blue-600',
+        bg: 'bg-blue-50/80',
+        icon: CheckCircle2
+      },
+      pending: {
+        label: 'Pending',
+        color: 'text-orange-600',
+        bg: 'bg-orange-50/80',
+        icon: Clock
+      }
+    };
+
+    const config = statusConfig[status];
+    const StatusIcon = config.icon;
+
+    return (
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200/50 dark:border-slate-700/50 shadow-xl shadow-slate-100/50 dark:shadow-slate-900/50 hover:shadow-2xl hover:shadow-slate-200/60 dark:hover:shadow-slate-900/60 hover:translate-y-[-2px] transition-all duration-300 ease-in-out group overflow-hidden cursor-pointer h-[320px] flex flex-col">
+        {/* Keep the top highlighted line as requested */}
+        <div className={`h-1 w-full transition-all duration-300 ease-in-out group-hover:h-1.5 ${status === 'active' ? 'bg-gradient-to-r from-green-400 to-blue-500' : status === 'completed' ? 'bg-gradient-to-r from-blue-400 to-indigo-500' : 'bg-gradient-to-r from-amber-400 to-orange-500'}`}></div>
+        
+        <div className="p-4 flex flex-col flex-1">
+          {/* Header with title and status */}
+          <div className="flex items-start justify-between mb-3">
+            <h3 className="font-semibold text-slate-900 dark:text-white text-sm leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-200 line-clamp-2 flex-1">
+              {title}
+            </h3>
+            <div className={`inline-flex items-center space-x-1 px-2 py-1 rounded text-xs font-medium ${config.bg} ${config.color} flex-shrink-0 ml-2`}>
+              <StatusIcon className="w-3 h-3" />
+              <span>{config.label}</span>
+                  </div>
+          </div>
+
+          {/* Description */}
+          <p className="text-slate-600 dark:text-slate-400 text-xs mb-3 leading-relaxed line-clamp-2">
+            {description}
+          </p>
+
+          {/* Progress Bar */}
+          <div className="mb-3">
+            <div className="flex items-center justify-between mb-1">
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Progress</span>
+              <span className="text-xs font-semibold text-slate-900 dark:text-white">{progress}%</span>
+            </div>
+            <div className="w-full bg-slate-200 dark:bg-slate-600 rounded-full h-1.5">
+              <div 
+                className={`h-1.5 rounded-full transition-all duration-500 ${
+                  status === 'active'
+                    ? 'bg-blue-500'
+                    : status === 'completed'
+                    ? 'bg-green-500'
+                    : 'bg-orange-500'
+                }`}
+                style={{ width: `${progress}%` }}
+              ></div>
+            </div>
+          </div>
+
+          {/* Footer with key metrics */}
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-3">
+            <div className="flex items-center space-x-1">
+              <Users className="w-3 h-3" />
+              <span>{collaborators}</span>
+            </div>
+            
+            <div className="text-right">
+              {budget && (
+                <div className="text-xs font-medium text-slate-900 dark:text-white">
+                  {budget}
+                  </div>
+                )}
+            </div>
+          </div>
+          
+          {/* Action Button */}
+          <div className="mt-auto pt-3">
+            <button
+              onClick={onCollaborateClick}
+              className="w-full flex items-center justify-center space-x-1 px-3 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 hover:shadow-md hover:shadow-blue-500/25 hover:scale-105 transition-all duration-300 ease-in-out text-sm font-medium group-hover:bg-gradient-to-r group-hover:from-blue-600 group-hover:to-indigo-600"
+            >
+              <Users className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" />
+              <span>Collaborate</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  const ActivityFeed = ({ viewMode }) => {
+    const getActivityIcon = (type) => {
+      switch (type) {
+        case 'completion':
+          return <CheckCircle2 className="w-5 h-5 text-green-600" />;
+        case 'comment':
+          return <MessageSquare className="w-5 h-5 text-blue-600" />;
+        case 'submission':
+          return <FileText className="w-5 h-5 text-purple-600" />;
+        case 'collaboration':
+          return <Users className="w-5 h-5 text-orange-600" />;
+        case 'update':
+          return <TrendingUp className="w-5 h-5 text-indigo-600" />;
+        default:
+          return <Clock className="w-5 h-5 text-gray-600" />;
+      }
+    };
+
+    return (
+      <div className="space-y-8">
+        {viewMode === 'feed' ? (
+          <div className="space-y-8">
+            {recentActivity.slice(0, 5).map((activity, index) => (
+              <div key={activity.id} className="flex items-start space-x-5 group cursor-pointer hover:bg-white/40 dark:hover:bg-gray-800/40 hover:backdrop-blur-sm p-4 rounded-2xl transition-all duration-300 hover:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.3)]">
+                <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-all duration-300 shadow-lg">
+                  {getActivityIcon(activity.type)}
+                </div>
+                
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between mb-2">
+                    <h4 className="text-[15px] font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300 truncate pr-4">
+                      {activity.title}
+                    </h4>
+                    <span className="text-xs text-gray-400 dark:text-gray-500 font-medium bg-gray-50 dark:bg-gray-700 px-3 py-1 rounded-lg whitespace-nowrap flex-shrink-0">{activity.timestamp}</span>
+                  </div>
+                  
+                  <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed font-medium mb-3 line-clamp-2">
+                    {activity.description}
+                  </p>
+                  
+                  {activity.user && (
+                    <div className="flex items-center space-x-3 bg-white/40 dark:bg-gray-700/40 backdrop-blur-sm rounded-xl p-3 border border-white/20 dark:border-gray-600/20 min-w-0">
+                      <div className="w-8 h-8 bg-gradient-to-br from-blue-500 via-blue-600 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                        <span className="text-white text-xs font-bold">
+                          {activity.user.avatar}
+                        </span>
+                      </div>
+                      <span className="text-sm text-gray-600 dark:text-gray-300 font-semibold truncate">{activity.user.name}</span>
+                  </div>
+                )}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {recentActivity.slice(0, 8).map((activity, index) => (
+              <div key={activity.id} className="flex items-center space-x-4 p-3 hover:bg-white/40 dark:hover:bg-gray-800/40 rounded-xl transition-all duration-300 group cursor-pointer">
+                <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-gray-50 to-gray-100 rounded-xl flex items-center justify-center group-hover:scale-110 transition-all duration-300">
+                  {getActivityIcon(activity.type)}
+                </div>
+                
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300 truncate">
+                    {activity.title}
+                  </p>
+                  <div className="flex items-center space-x-2 text-xs text-gray-500 dark:text-gray-400">
+                    {activity.user && <span>{activity.user.name}</span>}
+                    <span>•</span>
+                    <span>{activity.timestamp}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+                  </div>
+                )}
+              </div>
+    );
+  };
+
+  const LabCard = ({ name, location, rating, specialties, distance, responseTime, activeProjects, verified, image }) => {
+    return (
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200/50 dark:border-slate-700/50 shadow-xl shadow-slate-100/50 dark:shadow-slate-900/50 hover:shadow-2xl hover:shadow-slate-200/60 dark:hover:shadow-slate-900/60 hover:translate-y-[-2px] transition-all duration-300 ease-in-out group cursor-pointer overflow-hidden h-[280px] flex flex-col">
+        {/* Image Section */}
+        <div className="relative h-32 overflow-hidden">
+          <img 
+            src={image} 
+            alt={name}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+          />
+          {verified && (
+            <div className="absolute top-2 right-2 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center">
+              <CheckCircle className="w-4 h-4 text-white" />
+                </div>
+                )}
+              </div>
+        
+        {/* Content Section */}
+        <div className="p-4 flex flex-col flex-1">
+          <h3 className="font-semibold text-slate-900 dark:text-white text-sm mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+            {name}
+          </h3>
+          <div className="flex items-center text-xs text-slate-500 dark:text-slate-400 mb-3">
+            <MapPin className="w-3 h-3 mr-1" />
+            <span>{location}</span>
+            </div>
+          
+          {/* Specialties */}
+          <div className="flex flex-wrap gap-1 mb-3">
+            {specialties.map((specialty, index) => (
+              <span 
+                key={index} 
+                className="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded text-xs font-medium"
+              >
+                {specialty}
+              </span>
+            ))}
+            {specialties.length > 2 && (
+              <span className="px-2 py-1 bg-slate-200 dark:bg-slate-600 text-slate-700 dark:text-slate-300 rounded text-xs font-medium">
+                +{specialties.length - 2}
+              </span>
+            )}
+        </div>
+          
+          {/* Time and Activity Info */}
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-4 mt-auto">
+            <div className="flex items-center">
+              <Clock className="w-3 h-3 mr-1" />
+              <span>{responseTime}</span>
+            </div>
+            <div className="flex items-center">
+              <Activity className="w-3 h-3 mr-1 text-green-600 dark:text-green-400" />
+              <span>{activeProjects} active</span>
+            </div>
+          </div>
+          
+          {/* Connect Button */}
+          <button className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium hover:shadow-md hover:shadow-blue-500/25 hover:scale-105 transition-all duration-300 ease-in-out">
+            Connect
+          </button>
+        </div>
+      </div>
+    );
+  };
+
   // Tab content rendering functions
   const renderOverview = () => (
-    <div className="space-y-8">
+    <div className="space-y-12">
       {/* Recent Activity */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700/50 p-6 transition-all duration-300 hover:shadow-xl">
-        <div className="flex justify-between items-center mb-6">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-12 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] hover:shadow-[0_32px_80px_-12px_rgba(0,0,0,0.12),0_12px_35px_-8px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_32px_80px_-12px_rgba(0,0,0,0.4),0_12px_35px_-8px_rgba(0,0,0,0.25)] transition-all duration-700">
+        <div className="flex items-center justify-between mb-8">
           <div>
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">Recent Activity</h2>
-            <p className="text-gray-600 dark:text-gray-300">Latest updates and notifications</p>
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight mb-2">Recent Activity</h2>
+            <p className="text-[15px] text-gray-500 dark:text-gray-400 font-medium tracking-wide">Latest updates and notifications</p>
           </div>
-          <div className="flex space-x-2">
-            <button className="px-4 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors duration-200">Feed</button>
-            <button className="px-4 py-1.5 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 rounded-lg text-sm font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors duration-200">Compact</button>
+          <div className="flex items-center bg-gray-50/60 dark:bg-gray-800/60 backdrop-blur-sm rounded-2xl p-2 border border-gray-200/40 dark:border-gray-700/40">
+            <button
+              onClick={() => setActivityViewMode('feed')}
+              className={`p-2.5 rounded-xl transition-all duration-300 ${
+                activityViewMode === 'feed'
+                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-[0_4px_16px_-4px_rgba(59,130,246,0.4)]'
+                  : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-white/60 dark:hover:bg-gray-700/60'
+              }`}
+            >
+              <span className="text-sm font-medium">Feed</span>
+            </button>
+            <button
+              onClick={() => setActivityViewMode('compact')}
+              className={`p-2.5 rounded-xl transition-all duration-300 ${
+                activityViewMode === 'compact'
+                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-[0_4px_16px_-4px_rgba(59,130,246,0.4)]'
+                  : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-white/60 dark:hover:bg-gray-700/60'
+              }`}
+            >
+              <span className="text-sm font-medium">Compact</span>
+            </button>
           </div>
         </div>
         
-        <div className="space-y-6">
-          {recentActivity.map(activity => (
-            <div key={activity.id} className="flex items-start space-x-4 p-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/30 transition-colors duration-200">
-              <div className="mt-1">
-                {activity.type === 'analysis' && (
-                  <div className="w-10 h-10 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center">
-                    <CheckCircle className="w-5 h-5 text-green-600 dark:text-green-400" />
-                  </div>
-                )}
-                {activity.type === 'comment' && (
-                  <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center text-white font-medium text-sm">
-                    {activity.user?.initials}
-                  </div>
-                )}
-                {activity.type === 'request' && (
-                  <div className="w-10 h-10 bg-purple-100 dark:bg-purple-900/30 rounded-full flex items-center justify-center">
-                    <FileText className="w-5 h-5 text-purple-600 dark:text-purple-400" />
-                  </div>
-                )}
-                {activity.type === 'team' && (
-                  <div className="w-10 h-10 bg-amber-100 dark:bg-amber-900/30 rounded-full flex items-center justify-center">
-                    <Users className="w-5 h-5 text-amber-600 dark:text-amber-400" />
-                  </div>
-                )}
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center justify-between">
-                  <h3 className="font-medium text-gray-900 dark:text-white">{activity.title}</h3>
-                  <span className="text-xs text-gray-500 dark:text-gray-400">{activity.time}</span>
-                </div>
-                <p className="text-sm text-gray-600 dark:text-gray-300 mt-1">{activity.description}</p>
-                {activity.user && activity.type === 'comment' && (
-                  <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">{activity.user.name}</p>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
+        <ActivityFeed viewMode={activityViewMode} />
       </div>
     </div>
   );
   
   const renderActiveProjects = () => (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 p-6">
-      <div className="flex justify-between items-center mb-8">
+    <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-12 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] hover:shadow-[0_32px_80px_-12px_rgba(0,0,0,0.12),0_12px_35px_-8px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_32px_80px_-12px_rgba(0,0,0,0.4),0_12px_35px_-8px_rgba(0,0,0,0.25)] transition-all duration-700">
+      <div className="flex items-center justify-between mb-8">
         <div>
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white">Active Projects</h2>
-          <p className="text-gray-600 dark:text-gray-300">Currently running research initiatives</p>
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white tracking-tight mb-2">Active Projects</h2>
+          <p className="text-[15px] text-gray-500 dark:text-gray-400 font-medium tracking-wide">Currently running research initiatives</p>
         </div>
         <div className="flex items-center space-x-4">
-          <span className="text-sm font-medium bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 px-3 py-1 rounded-full">6 of 12 projects</span>
-          <div className="flex bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
-            <button className="w-9 h-9 bg-blue-600 text-white rounded-md flex items-center justify-center shadow-md">
-              <Grid className="w-4 h-4" />
+          <span className="text-sm font-medium bg-blue-50/70 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 px-3 py-1 rounded-full">6 of 12 projects</span>
+          <div className="flex items-center bg-gray-50/60 dark:bg-gray-800/60 backdrop-blur-sm rounded-2xl p-2 border border-gray-200/40 dark:border-gray-700/40">
+            <button
+              onClick={() => setActiveProjectsViewMode('grid')}
+              className={`p-2.5 rounded-xl transition-all duration-300 ${
+                activeProjectsViewMode === 'grid'
+                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-[0_4px_16px_-4px_rgba(59,130,246,0.4)]'
+                  : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-white/60 dark:hover:bg-gray-700/60'
+              }`}
+            >
+              <div className="w-4 h-4 grid grid-cols-2 gap-0.5">
+                <div className="bg-current rounded-sm"></div>
+                <div className="bg-current rounded-sm"></div>
+                <div className="bg-current rounded-sm"></div>
+                <div className="bg-current rounded-sm"></div>
+              </div>
             </button>
-            <button className="w-9 h-9 text-gray-700 dark:text-gray-200 rounded-md flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
-              <List className="w-4 h-4" />
+            <button
+              onClick={() => setActiveProjectsViewMode('list')}
+              className={`p-2.5 rounded-xl transition-all duration-300 ${
+                activeProjectsViewMode === 'list'
+                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-[0_4px_16px_-4px_rgba(59,130,246,0.4)]'
+                  : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-white/60 dark:hover:bg-gray-700/60'
+              }`}
+            >
+              <div className="w-4 h-4 flex flex-col space-y-0.5">
+                <div className="bg-current h-0.5 rounded-full"></div>
+                <div className="bg-current h-0.5 rounded-full"></div>
+                <div className="bg-current h-0.5 rounded-full"></div>
+              </div>
             </button>
           </div>
         </div>
       </div>
       
+      {activeProjectsViewMode === 'grid' ? (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {activeProjects.map(project => (
+          {activeProjects.slice(0, 6).map((project) => (
+            <ProjectCard 
+              key={project.id} 
+              {...project} 
+              onInviteClick={() => console.log('Invite clicked for project', project.id)}
+              onCollaborateClick={() => console.log('Collaborate clicked for project', project.id)}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {activeProjects.slice(0, 6).map((project) => (
           <div 
             key={project.id} 
-            className="bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] h-[320px] flex flex-col"
-          >
-            {/* Card Header with Gradient */}
-            <div className={`h-3 w-full ${project.status === 'active' ? 'bg-gradient-to-r from-green-400 to-blue-500' : 'bg-gradient-to-r from-amber-400 to-orange-500'}`}></div>
-            
-            <div className="p-6 flex-1 flex flex-col">
-              <div className="flex justify-between items-start mb-4">
-                <h3 className="font-semibold text-lg text-gray-900 dark:text-white">{project.name}</h3>
-                <div className={`px-2 py-1 rounded-full text-xs font-medium ${
+              className="bg-white/85 dark:bg-gray-800/85 backdrop-blur-lg border border-white/25 dark:border-gray-700/25 rounded-2xl p-6 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-500 group cursor-pointer"
+            >
+              <div className="flex items-start justify-between">
+                <div className="flex-1">
+                  <div className="flex items-center space-x-3 mb-3">
+                    <h3 className="font-bold text-gray-900 dark:text-white text-lg group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+                      {project.title}
+                    </h3>
+                    <div className={`inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-medium ${
                   project.status === 'active' 
-                    ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' 
-                    : 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400'
-                }`}>
-                  {project.status === 'active' ? 'Active' : 'Pending'}
+                        ? 'bg-green-50/80 text-green-600' 
+                        : project.status === 'completed'
+                        ? 'bg-blue-50/80 text-blue-600'
+                        : 'bg-orange-50/80 text-orange-600'
+                    }`}>
+                      <span>{project.status.charAt(0).toUpperCase() + project.status.slice(1)}</span>
                 </div>
               </div>
-              
-              <p className="text-sm text-gray-600 dark:text-gray-300 mb-5 line-clamp-2">{project.description}</p>
-              
-              <div className="mb-4">
-                <div className="flex justify-between text-xs mb-2">
-                  <span className="text-slate-600 dark:text-slate-400 font-medium">Progress</span>
-                  <span className="text-gray-900 dark:text-white font-medium">{project.progress}%</span>
+                  <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-2">
+                    {project.description}
+                  </p>
+                  <div className="flex items-center space-x-6 text-sm text-gray-500 dark:text-gray-400">
+                    <div className="flex items-center space-x-1">
+                      <Users className="w-4 h-4" />
+                      <span>{project.collaborators} collaborators</span>
                 </div>
-                <div className="w-full h-2 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden">
-                  <div 
-                    className={`h-full rounded-full ${
-                      project.status === 'active'
-                        ? 'bg-gradient-to-r from-blue-500 to-indigo-500'
-                        : 'bg-gradient-to-r from-amber-500 to-orange-500'
-                    }`}
-                    style={{ width: `${project.progress}%` }}
-                  ></div>
+                    <div className="flex items-center space-x-1">
+                      <span>{project.progress}% complete</span>
                 </div>
+                    <div className="flex items-center space-x-1">
+                      <span>Due {project.deadline}</span>
               </div>
-              
-              <div className="grid grid-cols-3 gap-2 text-xs mt-auto">
-                <div className="bg-gray-50 dark:bg-gray-700/50 p-2 rounded-lg flex flex-col items-center">
-                  <div className="text-gray-500 dark:text-gray-400 mb-1">Team</div>
-                  <div className="flex items-center font-medium text-gray-700 dark:text-gray-200">
-                    <Users className="w-3.5 h-3.5 mr-1" />
-                    <span>{project.team}</span>
                   </div>
                 </div>
-                <div className="bg-gray-50 dark:bg-gray-700/50 p-2 rounded-lg flex flex-col items-center">
-                  <div className="text-gray-500 dark:text-gray-400 mb-1">Budget</div>
-                  <div className="font-medium text-gray-700 dark:text-gray-200">${project.budget}</div>
-                </div>
-                <div className="bg-gray-50 dark:bg-gray-700/50 p-2 rounded-lg flex flex-col items-center">
-                  <div className="text-gray-500 dark:text-gray-400 mb-1">Due</div>
-                  <div className="font-medium text-gray-700 dark:text-gray-200">{project.dueDate}</div>
-                </div>
-              </div>
-              
-              <div className="mt-5 flex justify-between items-center">
-                <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium flex items-center space-x-2 transition-colors shadow-sm">
-                  <span>Collaborate</span>
-                </button>
-                <button className="w-8 h-8 border border-slate-200 dark:border-slate-600 rounded-lg flex items-center justify-center text-gray-600 dark:text-gray-300 hover:bg-slate-50 dark:hover:bg-slate-700/50 transition-colors">
-                  <ChevronRight className="w-4 h-4" />
+                <div className="flex space-x-2 ml-6">
+                  <button
+                    onClick={() => console.log('Collaborate clicked for project', project.id)}
+                    className="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 text-sm font-medium shadow-lg hover:shadow-xl hover:scale-105"
+                  >
+                    Collaborate
                 </button>
               </div>
             </div>
           </div>
         ))}
       </div>
+      )}
     </div>
   );
   
   const renderNearbyLabs = () => (
-    <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 p-6">
-      <div className="flex justify-between items-center mb-8">
+    <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200/50 dark:border-slate-700/50 p-6 shadow-lg shadow-slate-100/50 dark:shadow-slate-900/50 hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-slate-900/60 transition-all duration-300 ease-in-out">
+      <div className="flex items-center justify-between mb-6">
         <div>
-          <h2 className="text-xl font-bold text-gray-900 dark:text-white">Nearby Labs</h2>
-          <p className="text-gray-600 dark:text-gray-300">Discover laboratories in your network</p>
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Nearby Labs</h2>
+          <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Discover laboratories in your network</p>
         </div>
-        <button className="flex items-center space-x-2 px-4 py-2 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors font-medium text-sm">
+        <button className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium text-sm flex items-center space-x-1 transition-all duration-300 ease-in-out hover:scale-105 group">
           <span>Explore All</span>
-          <ChevronRight className="w-4 h-4" />
+          <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
         </button>
       </div>
       
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {nearbyLabs.map(lab => (
-          <div 
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {nearbyLabs.slice((nearbyLabsPage - 1) * 3, nearbyLabsPage * 3).map(lab => (
+          <LabCard 
             key={lab.id} 
-            className="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-100 dark:border-gray-700 shadow-md hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] h-[280px] flex flex-col"
+            {...lab}
+          />
+        ))}
+              </div>
+              
+      {/* Pagination for Nearby Labs */}
+      <div className="flex justify-center mt-6">
+        <div className="flex items-center space-x-2">
+          <button 
+            onClick={() => setNearbyLabsPage(prev => Math.max(prev - 1, 1))}
+            disabled={nearbyLabsPage === 1}
+            className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
-            <div className="h-28 bg-gradient-to-r from-blue-500 to-indigo-600 relative">
-              {/* Lab ID Badge */}
-              <div className="absolute top-3 right-3 w-8 h-8 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white font-bold shadow-md">
-                {lab.id}
+            <ChevronRight className="w-4 h-4 rotate-180" />
+          </button>
+          
+          <div className="flex space-x-1">
+            {Array.from({ length: Math.ceil(nearbyLabs.length / 3) }, (_, i) => i + 1).map(page => (
+              <button
+                key={page}
+                onClick={() => setNearbyLabsPage(page)}
+                className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors ${
+                  nearbyLabsPage === page
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+                }`}
+              >
+                {page}
+              </button>
+            ))}
               </div>
               
-              {/* Location Pin */}
-              <div className="absolute bottom-0 left-4 transform translate-y-1/2 w-12 h-12 bg-white dark:bg-gray-800 rounded-xl shadow-lg flex items-center justify-center">
-                <MapPin className="w-6 h-6 text-blue-600 dark:text-blue-400" />
-              </div>
-            </div>
-            
-            <div className="p-5 pt-8 flex-1 flex flex-col">
-              <h3 className="font-semibold text-lg text-gray-900 dark:text-white mb-1">{lab.name}</h3>
-              <div className="flex items-center text-xs text-gray-500 dark:text-gray-400 mb-4">
-                <span>{lab.location}</span>
-                <div className="w-1 h-1 bg-slate-300 dark:bg-slate-600 rounded-full mx-2"></div>
-                <span className="text-blue-600 dark:text-blue-400 font-medium">{lab.distance}</span>
-              </div>
-              
-              <div className="flex flex-wrap gap-2 mb-4">
-                {lab.specialties.map((specialty, index) => (
-                  <span 
-                    key={index} 
-                    className="px-2.5 py-1 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-full text-xs font-medium"
-                  >
-                    {specialty}
-                  </span>
-                ))}
-                <span className="px-2.5 py-1 bg-gray-100 dark:bg-gray-700 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">
-                  +1
-                </span>
-              </div>
-              
-              <div className="mt-auto grid grid-cols-2 gap-3 text-xs">
-                <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-2 flex items-center justify-center">
-                  <Clock className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 mr-1.5" />
-                  <span className="font-medium text-gray-700 dark:text-gray-200">{lab.responseTime}</span>
-                </div>
-                <div className="bg-gray-50 dark:bg-gray-700/50 rounded-lg p-2 flex items-center justify-center">
-                  <Activity className="w-3.5 h-3.5 text-green-600 dark:text-green-400 mr-1.5" />
-                  <span className="font-medium text-gray-700 dark:text-gray-200">{lab.activity}</span>
-                </div>
-              </div>
-              
-              <button className="mt-4 w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors shadow-sm">
-                Connect
+          <button 
+            onClick={() => setNearbyLabsPage(prev => Math.min(prev + 1, Math.ceil(nearbyLabs.length / 3)))}
+            disabled={nearbyLabsPage === Math.ceil(nearbyLabs.length / 3)}
+            className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          >
+            <ChevronRight className="w-4 h-4" />
               </button>
             </div>
-          </div>
-        ))}
       </div>
     </div>
   );
   
   const renderRecentRequests = () => {
     return (
-      <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg border border-gray-100 dark:border-gray-700 p-6">
-        <div className="flex justify-between items-center mb-8">
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200/50 dark:border-slate-700/50 p-6 shadow-lg shadow-slate-100/50 dark:shadow-slate-900/50 hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-slate-900/60 transition-all duration-300 ease-in-out">
+        <div className="flex items-center justify-between mb-6">
           <div>
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white font-sans tracking-tight">Recent Requests</h2>
-            <p className="text-gray-600 dark:text-gray-300 font-medium">Your latest research submissions</p>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Recent Requests</h2>
+            <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Your latest research submissions</p>
           </div>
-          <button className="flex items-center space-x-2 px-4 py-2 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/30 transition-colors font-medium text-sm">
+          <button className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium text-sm flex items-center space-x-1 transition-all duration-300 ease-in-out hover:scale-105">
             <span>View All</span>
-            <ChevronRight className="w-4 h-4" />
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
           </button>
         </div>
         
-        <div className="flex justify-between items-center mb-6">
-          <span className="text-sm font-medium bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 px-3 py-1 rounded-full">6 of 9 requests</span>
-          <div className="flex bg-gray-100 dark:bg-gray-700 rounded-lg p-1">
-            <button className="w-9 h-9 bg-blue-600 text-white rounded-md flex items-center justify-center shadow-md">
-              <Grid className="w-4 h-4" />
+        <div className="flex justify-between items-center mb-4">
+          <span className="text-sm font-medium bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 px-3 py-1 rounded-full shadow-sm">5 of 9 requests</span>
+          <div className="flex bg-slate-100 dark:bg-slate-700 rounded-lg p-1 shadow-sm">
+            <button className="p-2 rounded-md bg-blue-600 text-white shadow-md shadow-blue-500/25 transition-all duration-300 hover:scale-105">
+              <div className="w-4 h-4 grid grid-cols-2 gap-0.5">
+                <div className="bg-current rounded-sm"></div>
+                <div className="bg-current rounded-sm"></div>
+                <div className="bg-current rounded-sm"></div>
+                <div className="bg-current rounded-sm"></div>
+              </div>
             </button>
-            <button className="w-9 h-9 text-gray-700 dark:text-gray-200 rounded-md flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
-              <List className="w-4 h-4" />
+            <button className="p-2 rounded-md text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-white dark:hover:bg-slate-600 transition-all duration-300 ease-in-out hover:scale-105">
+              <div className="w-4 h-4 flex flex-col space-y-0.5">
+                <div className="bg-current h-0.5 rounded-full"></div>
+                <div className="bg-current h-0.5 rounded-full"></div>
+                <div className="bg-current h-0.5 rounded-full"></div>
+              </div>
             </button>
           </div>
         </div>
         
         {/* Accordion Style Request List */}
         <div className="space-y-3">
-          {recentRequests.map(request => (
+          {recentRequests.slice((recentRequestsPage - 1) * 3, recentRequestsPage * 3).map(request => (
             <div 
               key={request.id} 
-              className="bg-white dark:bg-gray-800 rounded-xl shadow-md border border-gray-100 dark:border-gray-700 overflow-hidden transition-all duration-300"
+              className="bg-white dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700/50 rounded-lg shadow-md shadow-slate-100/50 dark:shadow-slate-900/50 hover:shadow-lg hover:shadow-slate-200/60 dark:hover:shadow-slate-900/60 hover:-translate-y-0.5 transition-all duration-300 ease-in-out overflow-hidden group"
             >
               {/* Request Header - Always visible */}
               <div 
-                className="p-4 flex items-center justify-between cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/30"
+                className="p-4 flex items-center justify-between cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-700/30 transition-all duration-300 ease-in-out group-hover:bg-slate-50/50 dark:group-hover:bg-slate-700/20"
                 onClick={() => setExpandedRequest(expandedRequest === request.id ? null : request.id)}
               >
                 <div className="flex items-center space-x-4">
                   {/* Status Indicator */}
-                  <div className={`w-3 h-3 rounded-full ${
+                  <div className={`w-3 h-3 rounded-full transition-all duration-300 group-hover:scale-110 ${
                     request.status === 'completed' 
-                      ? 'bg-green-500' 
-                      : 'bg-amber-500'
+                      ? 'bg-green-500 shadow-md shadow-green-500/25' 
+                      : 'bg-amber-500 shadow-md shadow-amber-500/25'
                   }`}></div>
                   
                   {/* Request Type & Lab */}
                   <div>
-                    <h3 className="font-semibold text-gray-900 dark:text-white">{request.type}</h3>
-                    <div className="flex items-center text-xs text-gray-500 dark:text-gray-400">
+                    <h3 className="font-semibold text-slate-900 dark:text-white">{request.title}</h3>
+                    <div className="flex items-center text-xs text-slate-500 dark:text-slate-400">
                       <FileText className="w-3 h-3 mr-1" />
-                      <span>{request.lab}</span>
+                      <span>{request.labName}</span>
                     </div>
                   </div>
                 </div>
@@ -450,59 +867,59 @@ function ResearcherDashboard({ darkMode }) {
                   {/* Status Badge */}
                   <div className={`px-2.5 py-1 rounded-full text-xs font-medium ${
                     request.status === 'completed' 
-                      ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400' 
-                      : 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400'
+                      ? 'bg-green-100/80 dark:bg-green-900/30 text-green-700 dark:text-green-400' 
+                      : 'bg-amber-100/80 dark:bg-amber-900/30 text-amber-700 dark:text-amber-400'
                   }`}>
                     {request.status === 'completed' ? 'Completed' : 'Pending'}
                   </div>
                   
                   {/* Date */}
-                  <div className="text-xs text-gray-500 dark:text-gray-400 hidden md:block">
-                    {request.date}
+                  <div className="text-xs text-slate-500 dark:text-slate-400 hidden md:block">
+                    {request.submittedDate}
                   </div>
                   
                   {/* Expand/Collapse Icon */}
-                  <div className={`transform transition-transform ${expandedRequest === request.id ? 'rotate-180' : ''}`}>
-                    <ChevronDown className="w-5 h-5 text-slate-400 dark:text-slate-500" />
+                  <div className={`transform transition-all duration-300 ease-in-out group-hover:scale-110 ${expandedRequest === request.id ? 'rotate-180' : ''}`}>
+                    <ChevronDown className="w-5 h-5 text-slate-400 dark:text-slate-500 group-hover:text-blue-500 dark:group-hover:text-blue-400 transition-colors duration-300" />
                   </div>
                 </div>
               </div>
               
               {/* Expanded Content */}
               {expandedRequest === request.id && (
-                <div className="p-4 pt-0 border-t border-gray-100 dark:border-gray-700/50 bg-slate-50/50 dark:bg-slate-700/20">
+                <div className="p-4 pt-0 border-t border-white/20 dark:border-slate-700/50 bg-white/20 dark:bg-slate-700/20 backdrop-blur-sm">
                   <div className="p-4 rounded-lg">
-                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-4">{request.description}</p>
+                    <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">{request.description}</p>
                     
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-                      <div className="bg-white dark:bg-slate-700/50 rounded-lg p-3 flex flex-col">
-                        <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">Submission Date</div>
-                        <div className="font-medium text-gray-700 dark:text-gray-200">{request.date}</div>
+                      <div className="bg-white/60 dark:bg-slate-700/50 backdrop-blur-sm rounded-lg p-3 flex flex-col border border-white/30 dark:border-slate-600/30">
+                        <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">Submission Date</div>
+                        <div className="font-medium text-slate-700 dark:text-slate-200">{request.submittedDate}</div>
                       </div>
-                      <div className="bg-white dark:bg-slate-700/50 rounded-lg p-3 flex flex-col">
-                        <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">Timeframe</div>
-                        <div className="font-medium text-gray-700 dark:text-gray-200">
-                          {request.timeframe || 'Completed'}
+                      <div className="bg-white/60 dark:bg-slate-700/50 backdrop-blur-sm rounded-lg p-3 flex flex-col border border-white/30 dark:border-slate-600/30">
+                        <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">Timeframe</div>
+                        <div className="font-medium text-slate-700 dark:text-slate-200">
+                          {request.estimatedCompletion}
                         </div>
                       </div>
-                      <div className="bg-white dark:bg-slate-700/50 rounded-lg p-3 flex flex-col">
-                        <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">Request ID</div>
-                        <div className="font-medium text-gray-700 dark:text-gray-200">REQ-{request.id.toString().padStart(4, '0')}</div>
+                      <div className="bg-white/60 dark:bg-slate-700/50 backdrop-blur-sm rounded-lg p-3 flex flex-col border border-white/30 dark:border-slate-600/30">
+                        <div className="text-xs text-slate-500 dark:text-slate-400 mb-1">Request ID</div>
+                        <div className="font-medium text-slate-700 dark:text-slate-200">REQ-{request.id.toString().padStart(4, '0')}</div>
                       </div>
                     </div>
                     
                     <div className="flex justify-between">
                       <div className="flex space-x-3">
-                        <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors shadow-sm flex items-center">
+                        <button className="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:from-blue-700 hover:to-indigo-700 hover:shadow-lg hover:shadow-blue-500/25 hover:scale-105 transition-all duration-300 ease-in-out text-sm font-medium transform">
                           <span>View Details</span>
                         </button>
-                        <button className="px-4 py-2 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-gray-700 dark:text-gray-200 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-600 transition-colors flex items-center">
-                          <Settings className="w-4 h-4 mr-2" />
+                        <button className="px-4 py-2 bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-200 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-600 hover:shadow-md hover:scale-105 transition-all duration-300 ease-in-out flex items-center transform">
+                          <Settings className="w-4 h-4 mr-2 transition-transform duration-300 group-hover:rotate-90" />
                           <span>Edit</span>
                         </button>
                       </div>
                       {request.status === 'pending' && (
-                        <button className="px-4 py-2 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-sm font-medium hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors">
+                        <button className="px-4 py-2 bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 rounded-lg text-sm font-medium hover:bg-red-100 dark:hover:bg-red-900/30 hover:shadow-md hover:shadow-red-500/25 hover:scale-105 transition-all duration-300 ease-in-out transform">
                           Cancel Request
                         </button>
                       )}
@@ -513,153 +930,316 @@ function ResearcherDashboard({ darkMode }) {
             </div>
           ))}
         </div>
+        
+        {/* Pagination for Recent Requests */}
+        <div className="flex justify-center mt-6">
+          <div className="flex items-center space-x-2">
+            <button 
+              onClick={() => setRecentRequestsPage(prev => Math.max(prev - 1, 1))}
+              disabled={recentRequestsPage === 1}
+              className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              <ChevronRight className="w-4 h-4 rotate-180" />
+            </button>
+            
+            <div className="flex space-x-1">
+              {Array.from({ length: Math.ceil(recentRequests.length / 3) }, (_, i) => i + 1).map(page => (
+                <button
+                  key={page}
+                  onClick={() => setRecentRequestsPage(page)}
+                  className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors ${
+                    recentRequestsPage === page
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+                  }`}
+                >
+                  {page}
+                </button>
+              ))}
+            </div>
+            
+            <button 
+              onClick={() => setRecentRequestsPage(prev => Math.min(prev + 1, Math.ceil(recentRequests.length / 3)))}
+              disabled={recentRequestsPage === Math.ceil(recentRequests.length / 3)}
+              className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
       </div>
     );
   };
   
   // Stats Cards component that appears on all tabs
   const renderStatsCards = () => (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-      {/* Total Requests */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
-        <div className="flex items-start justify-between">
-          <div className="w-14 h-14 bg-gradient-to-br from-blue-500/20 to-indigo-500/20 dark:from-blue-500/30 dark:to-indigo-500/30 rounded-xl flex items-center justify-center shadow-inner">
-            <Globe className="w-7 h-7 text-blue-600 dark:text-blue-400 group-hover:scale-110 transition-transform duration-300" />
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {metrics.map((metric, index) => (
+        <MetricCard key={index} {...metric} />
+      ))}
           </div>
-          <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+12%</span>
-        </div>
-        <h3 className="text-4xl font-bold text-gray-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{userData.metrics.totalRequests}</h3>
-        <div className="flex items-center justify-between mt-auto">
-          <p className="text-gray-600 dark:text-gray-300 font-medium">Total Requests</p>
-          <div className="flex items-center">
-            <span className="w-2 h-2 bg-blue-500 rounded-full mr-2"></span>
-            <p className="text-gray-500 dark:text-gray-400 text-xs">This month</p>
-          </div>
-        </div>
-      </div>
-      
-      {/* Active Projects */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
-        <div className="flex items-start justify-between">
-          <div className="w-14 h-14 bg-gradient-to-br from-amber-500/20 to-orange-500/20 dark:from-amber-500/30 dark:to-orange-500/30 rounded-xl flex items-center justify-center shadow-inner">
-            <FileText className="w-7 h-7 text-amber-600 dark:text-amber-400 group-hover:scale-110 transition-transform duration-300" />
-          </div>
-          <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+8%</span>
-        </div>
-        <h3 className="text-4xl font-bold text-gray-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{userData.metrics.activeProjects}</h3>
-        <div className="flex items-center justify-between mt-auto">
-          <p className="text-gray-600 dark:text-gray-300 font-medium">Active Projects</p>
-          <div className="flex items-center">
-            <span className="w-2 h-2 bg-amber-500 rounded-full mr-2"></span>
-            <p className="text-gray-500 dark:text-gray-400 text-xs">In progress</p>
-          </div>
-        </div>
-      </div>
-      
-      {/* Lab Partners */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
-        <div className="flex items-start justify-between">
-          <div className="w-14 h-14 bg-gradient-to-br from-green-500/20 to-teal-500/20 dark:from-green-500/30 dark:to-teal-500/30 rounded-xl flex items-center justify-center shadow-inner">
-            <Users className="w-7 h-7 text-green-600 dark:text-green-400 group-hover:scale-110 transition-transform duration-300" />
-          </div>
-          <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+25%</span>
-        </div>
-        <h3 className="text-4xl font-bold text-gray-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{userData.metrics.labPartners}</h3>
-        <div className="flex items-center justify-between mt-auto">
-          <p className="text-gray-600 dark:text-gray-300 font-medium">Lab Partners</p>
-          <div className="flex items-center">
-            <span className="w-2 h-2 bg-green-500 rounded-full mr-2"></span>
-            <p className="text-gray-500 dark:text-gray-400 text-xs">Global network</p>
-          </div>
-        </div>
-      </div>
-      
-      {/* Success Rate */}
-      <div className="bg-white dark:bg-gray-800 rounded-xl p-6 shadow-lg border border-gray-100 dark:border-gray-700 hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
-        <div className="flex items-start justify-between">
-          <div className="w-14 h-14 bg-gradient-to-br from-purple-500/20 to-fuchsia-500/20 dark:from-purple-500/30 dark:to-fuchsia-500/30 rounded-xl flex items-center justify-center shadow-inner">
-            <CheckCircle className="w-7 h-7 text-purple-600 dark:text-purple-400 group-hover:scale-110 transition-transform duration-300" />
-          </div>
-          <span className="text-green-600 dark:text-green-400 text-sm font-medium bg-green-100/50 dark:bg-green-900/30 px-3 py-1 rounded-full">+2%</span>
-        </div>
-        <h3 className="text-4xl font-bold text-gray-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{userData.metrics.successRate}%</h3>
-        <div className="flex items-center justify-between mt-auto">
-          <p className="text-gray-600 dark:text-gray-300 font-medium">Success Rate</p>
-          <div className="flex items-center">
-            <span className="w-2 h-2 bg-purple-500 rounded-full mr-2"></span>
-            <p className="text-gray-500 dark:text-gray-400 text-xs">Project completion</p>
-          </div>
-        </div>
-      </div>
-    </div>
   );
 
   return (
-    <div className="p-6 max-w-7xl mx-auto">
-      <div className="mb-8 py-1">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white font-sans py-1 tracking-tight">Welcome back, {userData.name}</h1>
-        <p className="text-gray-600 dark:text-gray-300 mt-2 font-medium">Your research ecosystem at a glance</p>
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="space-y-8">
+        {/* Hero Section */}
+        <div>
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight">
+              Welcome back, Dr. Richardson
+            </h1>
+            <p className="text-slate-600 dark:text-slate-400 font-medium">
+              Your research ecosystem at a glance
+            </p>
+        </div>
+
+          {/* Metrics Section */}
+          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200/50 dark:border-slate-700/50 p-6 shadow-lg shadow-slate-100/50 dark:shadow-slate-900/50 hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-slate-900/60 transition-all duration-300 ease-in-out">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Overview</h2>
+                <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Key metrics and performance indicators</p>
+          </div>
+            </div>
+            {renderStatsCards()}
+        </div>
       </div>
       
-      {/* Stats Cards - Always visible on all tabs */}
-      {renderStatsCards()}
+        {/* Active Projects and Recent Activity - Side by Side */}
+        <div className="grid grid-cols-2 gap-6">
+          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200/50 dark:border-slate-700/50 p-6 shadow-lg shadow-slate-100/50 dark:shadow-slate-900/50 hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-slate-900/60 transition-all duration-300 ease-in-out h-fit">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Active Projects</h2>
+              <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Currently running research initiatives</p>
+          </div>
+            <button className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium text-sm flex items-center space-x-1 transition-all duration-300 ease-in-out hover:scale-105 group">
+              <span>View All</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </button>
+        </div>
+          
+          {/* View Mode Toggle */}
+          <div className="flex items-center justify-between mb-4">
+            <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">
+              4 of 6 projects
+            </span>
+            <div className="flex bg-slate-100 dark:bg-slate-700 rounded-lg p-1 shadow-sm">
+              <button
+                onClick={() => setActiveProjectsViewMode('grid')}
+                className={`p-2 rounded-md transition-all duration-300 ease-in-out hover:scale-105 ${
+                  activeProjectsViewMode === 'grid'
+                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-white dark:hover:bg-slate-600'
+                }`}
+              >
+                <div className="w-4 h-4 grid grid-cols-2 gap-0.5">
+                  <div className="bg-current rounded-sm transition-all duration-300"></div>
+                  <div className="bg-current rounded-sm transition-all duration-300"></div>
+                  <div className="bg-current rounded-sm transition-all duration-300"></div>
+                  <div className="bg-current rounded-sm transition-all duration-300"></div>
+          </div>
+              </button>
+              <button
+                onClick={() => setActiveProjectsViewMode('list')}
+                className={`p-2 rounded-md transition-all duration-300 ease-in-out hover:scale-105 ${
+                  activeProjectsViewMode === 'list'
+                    ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-white dark:hover:bg-slate-600'
+                }`}
+              >
+                <div className="w-4 h-4 flex flex-col space-y-0.5">
+                  <div className="bg-current h-0.5 rounded-full transition-all duration-300"></div>
+                  <div className="bg-current h-0.5 rounded-full transition-all duration-300"></div>
+                  <div className="bg-current h-0.5 rounded-full transition-all duration-300"></div>
+                </div>
+              </button>
+        </div>
+      </div>
       
-      {/* Tabs Navigation */}
-      <div className="mb-8 relative">
-        <div className="flex bg-white dark:bg-gray-800 rounded-xl p-1 overflow-x-auto shadow-md border border-gray-100 dark:border-gray-700">
+          {activeProjectsViewMode === 'grid' ? (
+            <>
+              <div className="grid grid-cols-2 gap-6">
+                {activeProjects.slice((activeProjectsPage - 1) * 4, activeProjectsPage * 4).map((project) => (
+                  <ProjectCard 
+                    key={project.id} 
+                    {...project} 
+                    onInviteClick={() => console.log('Invite clicked for project', project.id)}
+                    onCollaborateClick={() => console.log('Collaborate clicked for project', project.id)}
+                  />
+                ))}
+              </div>
+              
+              {/* Pagination for Active Projects */}
+              <div className="flex justify-center mt-6">
+                <div className="flex items-center space-x-2">
+                  <button 
+                    onClick={() => setActiveProjectsPage(prev => Math.max(prev - 1, 1))}
+                    disabled={activeProjectsPage === 1}
+                    className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  >
+                    <ChevronRight className="w-4 h-4 rotate-180" />
+                  </button>
+                  
+                  <div className="flex space-x-1">
+                    {Array.from({ length: Math.ceil(activeProjects.length / 4) }, (_, i) => i + 1).map(page => (
+                      <button
+                        key={page}
+                        onClick={() => setActiveProjectsPage(page)}
+                        className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors ${
+                          activeProjectsPage === page
+                            ? 'bg-blue-600 text-white'
+                            : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+                        }`}
+                      >
+                        {page}
+                      </button>
+                    ))}
+                  </div>
+                  
+                  <button 
+                    onClick={() => setActiveProjectsPage(prev => Math.min(prev + 1, Math.ceil(activeProjects.length / 4)))}
+                    disabled={activeProjectsPage === Math.ceil(activeProjects.length / 4)}
+                    className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="space-y-4">
+                {activeProjects.slice((activeProjectsPage - 1) * 4, activeProjectsPage * 4).map((project) => (
+                <div
+                  key={project.id}
+                  className="bg-white dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700/50 rounded-xl p-6 shadow-xl hover:shadow-2xl hover:translate-y-[-2px] transition-all duration-300 ease-in-out group cursor-pointer"
+                >
+        <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <div className="flex items-center space-x-3 mb-3">
+                        <h3 className="font-bold text-slate-900 dark:text-white text-lg group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+                          {project.title}
+                        </h3>
+                        <div className={`inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-medium ${
+                          project.status === 'active' 
+                            ? 'bg-green-50/80 text-green-600' 
+                            : project.status === 'completed'
+                            ? 'bg-blue-50/80 text-blue-600'
+                            : 'bg-orange-50/80 text-orange-600'
+                        }`}>
+                          <span>{project.status.charAt(0).toUpperCase() + project.status.slice(1)}</span>
+          </div>
+        </div>
+                      <p className="text-slate-600 dark:text-slate-400 text-sm mb-4 line-clamp-2">
+                        {project.description}
+                      </p>
+                      <div className="flex items-center space-x-6 text-sm text-slate-500 dark:text-slate-400">
+                        <div className="flex items-center space-x-1">
+                          <Users className="w-4 h-4" />
+                          <span>{project.collaborators} collaborators</span>
+          </div>
+                        <div className="flex items-center space-x-1">
+                          <span>{project.progress}% complete</span>
+        </div>
+                        <div className="flex items-center space-x-1">
+                          <span>Due {project.deadline}</span>
+      </div>
+          </div>
+        </div>
+                    <div className="flex space-x-2 ml-6">
+                      <button
+                        onClick={() => console.log('Collaborate clicked for project', project.id)}
+                        className="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 text-sm font-medium shadow-lg hover:shadow-xl hover:scale-105"
+                      >
+                        Collaborate
+                      </button>
+          </div>
+        </div>
+      </div>
+                ))}
+    </div>
+              
+              {/* Pagination for List View */}
+              <div className="flex justify-center mt-6">
+                <div className="flex items-center space-x-2">
+                  <button 
+                    onClick={() => setActiveProjectsPage(prev => Math.max(prev - 1, 1))}
+                    disabled={activeProjectsPage === 1}
+                    className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  >
+                    <ChevronRight className="w-4 h-4 rotate-180" />
+                  </button>
+                  
+                  <div className="flex space-x-1">
+                    {Array.from({ length: Math.ceil(activeProjects.length / 4) }, (_, i) => i + 1).map(page => (
           <button
-            className={`py-3 px-6 rounded-lg transition-all duration-200 font-medium flex items-center space-x-2 ${
-              activeTab === 'overview'
-                ? 'bg-blue-600 text-white shadow-lg'
-                : 'text-gray-600 dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-slate-700'
-            }`}
-            onClick={() => setActiveTab('overview')}
-          >
-            <Home className={`w-5 h-5 ${activeTab === 'overview' ? 'text-white' : 'text-gray-500 dark:text-gray-400'}`} />
-            <span>Overview</span>
+                        key={page}
+                        onClick={() => setActiveProjectsPage(page)}
+                        className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors ${
+                          activeProjectsPage === page
+                            ? 'bg-blue-600 text-white'
+                            : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+                        }`}
+                      >
+                        {page}
+          </button>
+                    ))}
+                  </div>
+                  
+          <button
+                    onClick={() => setActiveProjectsPage(prev => Math.min(prev + 1, Math.ceil(activeProjects.length / 4)))}
+                    disabled={activeProjectsPage === Math.ceil(activeProjects.length / 4)}
+                    className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+          </button>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+
+          <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200/50 dark:border-slate-700/50 p-6 shadow-lg shadow-slate-100/50 dark:shadow-slate-900/50 hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-slate-900/60 transition-all duration-300 ease-in-out h-fit">
+            <div className="flex items-center justify-between mb-6">
+              <div>
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Recent Activity</h2>
+                <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Latest updates and notifications</p>
+              </div>
+              <div className="flex bg-slate-100 dark:bg-slate-700 rounded-lg p-1 shadow-sm">
+          <button
+                  onClick={() => setActivityViewMode('feed')}
+                  className={`px-3 py-1.5 rounded-md transition-all duration-300 ease-in-out text-sm font-medium transform hover:scale-105 ${
+                    activityViewMode === 'feed'
+                      ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-white dark:hover:bg-slate-600'
+                  }`}
+                >
+                  Feed
           </button>
           <button
-            className={`py-3 px-6 rounded-lg transition-all duration-200 font-medium flex items-center space-x-2 ${
-              activeTab === 'activeProjects'
-                ? 'bg-blue-600 text-white shadow-lg'
-                : 'text-gray-600 dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-slate-700'
-            }`}
-            onClick={() => setActiveTab('activeProjects')}
-          >
-            <FileText className={`w-5 h-5 ${activeTab === 'activeProjects' ? 'text-white' : 'text-gray-500 dark:text-gray-400'}`} />
-            <span>Active Projects</span>
-          </button>
-          <button
-            className={`py-3 px-6 rounded-lg transition-all duration-200 font-medium flex items-center space-x-2 ${
-              activeTab === 'nearbyLabs'
-                ? 'bg-blue-600 text-white shadow-lg'
-                : 'text-gray-600 dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-slate-700'
-            }`}
-            onClick={() => setActiveTab('nearbyLabs')}
-          >
-            <MapPin className={`w-5 h-5 ${activeTab === 'nearbyLabs' ? 'text-white' : 'text-gray-500 dark:text-gray-400'}`} />
-            <span>Nearby Labs</span>
-          </button>
-          <button
-            className={`py-3 px-6 rounded-lg transition-all duration-200 font-medium flex items-center space-x-2 ${
-              activeTab === 'recentRequests'
-                ? 'bg-blue-600 text-white shadow-lg'
-                : 'text-gray-600 dark:text-gray-300 hover:bg-slate-100 dark:hover:bg-slate-700'
-            }`}
-            onClick={() => setActiveTab('recentRequests')}
-          >
-            <Clock className={`w-5 h-5 ${activeTab === 'recentRequests' ? 'text-white' : 'text-gray-500 dark:text-gray-400'}`} />
-            <span>Recent Requests</span>
+                  onClick={() => setActivityViewMode('compact')}
+                  className={`px-3 py-1.5 rounded-md transition-all duration-300 ease-in-out text-sm font-medium transform hover:scale-105 ${
+                    activityViewMode === 'compact'
+                      ? 'bg-blue-600 text-white shadow-md shadow-blue-500/25'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-white dark:hover:bg-slate-600'
+                  }`}
+                >
+                  Compact
           </button>
         </div>
       </div>
       
-      {/* Tab Content */}
-      <div>
-        {activeTab === 'overview' && renderOverview()}
-        {activeTab === 'activeProjects' && renderActiveProjects()}
-        {activeTab === 'nearbyLabs' && renderNearbyLabs()}
-        {activeTab === 'recentRequests' && renderRecentRequests()}
+            <ActivityFeed viewMode={activityViewMode} />
+          </div>
+        </div>
+
+        {/* Recent Requests and Nearby Labs - Side by Side */}
+        <div className="grid grid-cols-2 gap-6">
+          {renderRecentRequests()}
+          {renderNearbyLabs()}
+        </div>
       </div>
     </div>
   );

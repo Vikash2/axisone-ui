@@ -11,7 +11,8 @@ import {
   LogOut,
   User,
   Shield,
-  CheckCircle
+  CheckCircle,
+  Settings
 } from 'lucide-react';
 
 function ResearcherSidebar({ currentView, setCurrentView }) {
@@ -34,67 +35,62 @@ function ResearcherSidebar({ currentView, setCurrentView }) {
   };
 
   return (
-    <div className="w-64 bg-white dark:bg-gray-800 border-r border-gray-200 dark:border-gray-700 flex flex-col h-screen sticky top-0 overflow-hidden">
+    <div className="w-64 bg-white dark:bg-slate-900 border-r border-slate-200/50 dark:border-slate-800/50 flex flex-col h-screen sticky top-0 overflow-hidden">
       {/* Logo and Brand */}
-      <div className="p-4 border-b border-gray-200 dark:border-gray-700">
+      <div className="p-6 border-b border-slate-200/50 dark:border-slate-800/50">
         <Link to="/" className="flex items-center space-x-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg relative">
-            <div className="absolute inset-0 bg-blue-500 rounded-xl blur-md opacity-40"></div>
-            <div className="text-white font-bold text-xl relative z-10">I</div>
+          <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center shadow-lg">
+            <span className="text-white font-bold text-lg">S</span>
           </div>
           <div>
-            <h1 className="text-xl font-bold text-gray-900 dark:text-white">AxisOne</h1>
-            <p className="text-xs text-gray-500 dark:text-gray-400 -mt-1">Research Platform</p>
+            <h1 className="text-lg font-bold text-slate-900 dark:text-white">AxisOne</h1>
+            <p className="text-xs text-slate-500 dark:text-slate-400 -mt-0.5">Research Platform</p>
           </div>
         </Link>
       </div>
 
-      {/* Navigation Menu - Scrollable */}
-      <div className="flex-1 overflow-y-auto py-6 px-4 custom-scrollbar">
+      {/* Navigation Menu */}
+      <div className="flex-1 overflow-y-auto py-4 px-3">
         <nav className="space-y-1">
           {menuItems.map(item => (
             <button
               key={item.id}
               onClick={() => handleNavigation(item)}
-              className={`w-full flex items-center space-x-4 px-4 py-3 rounded-lg transition-all duration-200 ${currentView === item.id
-                  ? 'bg-gradient-to-r from-blue-50 via-blue-50 to-indigo-50 dark:from-blue-900/30 dark:via-blue-900/30 dark:to-indigo-900/30 text-blue-700 dark:text-blue-300 shadow-lg shadow-blue-500/10 border border-blue-100/50 dark:border-blue-800/50'
-                  : 'text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/30'
-                }`}
+              className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
+                currentView === item.id
+                  ? 'bg-blue-50 dark:bg-blue-600/20 text-blue-600 dark:text-blue-300 border border-blue-200/50 dark:border-blue-500/30'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white'
+              }`}
             >
-              <div>
+              <div className={`${currentView === item.id ? 'text-blue-600 dark:text-blue-300' : ''}`}>
                 {item.icon}
               </div>
-              <span className="font-medium">{item.label}</span>
+              <span>{item.label}</span>
               {currentView === item.id && (
-                <div className="ml-auto">
-                  <Shield className="w-4 h-4" />
-                </div>
+                <div className="ml-auto w-2 h-2 bg-blue-600 dark:bg-blue-300 rounded-full"></div>
               )}
             </button>
           ))}
         </nav>
       </div>
 
-      {/* Trust Icons */}
-      <div className="px-4 py-3 flex justify-center space-x-3 items-center">
-        <div className="bg-white dark:bg-gray-800 px-3 py-2 rounded-full shadow-md border border-gray-100 dark:border-gray-700 flex items-center justify-center transition-transform hover:scale-105">
-          <div className="text-green-500 flex items-center text-xs font-medium">
-            <CheckCircle className="w-4 h-4 mr-1.5" />
-            <span>Verified</span>
+      {/* Trust Icons - As per .cursorrules */}
+      <div className="px-3 py-3 border-t border-slate-200/50 dark:border-slate-800/50">
+        <div className="flex items-center justify-center space-x-2 mb-3">
+          <div className="bg-green-50 dark:bg-green-500/20 px-2 py-1 rounded-lg flex items-center">
+            <CheckCircle className="w-3 h-3 text-green-600 dark:text-green-300 mr-1" />
+            <span className="text-xs font-medium text-green-600 dark:text-green-300">Verified</span>
+          </div>
+          <div className="bg-blue-50 dark:bg-blue-500/20 px-2 py-1 rounded-lg flex items-center">
+            <Shield className="w-3 h-3 text-blue-600 dark:text-blue-300 mr-1" />
+            <span className="text-xs font-medium text-blue-600 dark:text-blue-300">Secure</span>
           </div>
         </div>
-        <div className="bg-white dark:bg-gray-800 px-3 py-2 rounded-full shadow-md border border-gray-100 dark:border-gray-700 flex items-center justify-center transition-transform hover:scale-105">
-          <div className="text-blue-500 flex items-center text-xs font-medium">
-            <Shield className="w-4 h-4 mr-1.5" />
-            <span>Secure</span>
-          </div>
-        </div>
-      </div>
 
-      {/* Back to Home Button */}
-      <div className="p-4 border-t border-gray-200 dark:border-gray-700">
-        <button className="w-full px-3 py-2 flex items-center justify-center space-x-2 text-gray-600 dark:text-gray-300 border border-gray-200 dark:border-gray-700 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/30">
-          <span className="text-sm">← Back to Home</span>
+        {/* Logout Button */}
+        <button className="w-full flex items-center justify-center space-x-2 px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 border border-slate-200 dark:border-slate-700/50 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-all duration-200 text-sm">
+          <LogOut className="w-4 h-4" />
+          <span>Logout</span>
         </button>
       </div>
     </div>
