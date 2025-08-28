@@ -258,12 +258,13 @@ function MyTeam() {
 
   const renderStatsCards = () => (
     <div className="mb-8">
-      <div className="mb-6">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Team Overview</h2>
-        <p className="text-slate-500 dark:text-slate-400 text-sm">Key metrics and team performance</p>
-      </div>
-      
-      <div className="grid grid-cols-4 gap-6">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
+        <div className="mb-6">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Team Overview</h2>
+          <p className="text-slate-500 dark:text-slate-400 text-sm">Key metrics and team performance</p>
+        </div>
+        
+        <div className="grid grid-cols-4 gap-6">
         {/* Team Members Card */}
         <div className="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl transition-all duration-300">
           <div className="flex items-center justify-between mb-4">
@@ -314,6 +315,7 @@ function MyTeam() {
           <div className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{teamOverview.completedTasks}</div>
           <div className="text-slate-600 dark:text-slate-300 font-medium text-sm mb-1">Completed Tasks</div>
           <div className="text-slate-500 dark:text-slate-400 text-xs">This month</div>
+        </div>
         </div>
       </div>
     </div>
