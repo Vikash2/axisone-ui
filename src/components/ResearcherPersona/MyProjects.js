@@ -169,12 +169,13 @@ function MyProjects() {
 
       {/* Project Overview Section */}
       <div className="mb-8">
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">Project Overview</h2>
-          <p className="text-slate-500 dark:text-slate-400 text-sm">Comprehensive analytics across your research portfolio</p>
-        </div>
+        <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">Project Overview</h2>
+            <p className="text-slate-500 dark:text-slate-400 text-sm">Comprehensive analytics across your research portfolio</p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
           {/* Total Projects */}
           <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-lg border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
             <div className="flex items-start justify-between">
@@ -284,14 +285,15 @@ function MyProjects() {
               </div>
             </div>
           </div>
+          </div>
         </div>
       </div>
 
       {/* Projects Section */}
       <div>
               {/* Filter Tabs with Search Field and White Background */}
-      <div className="mb-6 bg-white dark:bg-slate-900 rounded-xl p-4 shadow-sm border border-slate-200/50 dark:border-slate-800/50">
-        <div className="flex items-center justify-between">
+      <div className="mb-6 bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
+        <div className="flex flex-col justify-between gap-4">
           <div className="flex items-center space-x-3">
             {/* Search Field */}
             <div className="relative">

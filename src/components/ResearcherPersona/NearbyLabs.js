@@ -6,6 +6,7 @@ import {
   Users,
   Activity,
   ChevronRight,
+  ChevronLeft,
   Shield,
   BarChart3,
   CheckCircle,
@@ -31,6 +32,8 @@ function NearbyLabs() {
   const [distanceUnit, setDistanceUnit] = useState('Miles');
   const [selectedLab, setSelectedLab] = useState(null);
   const [showModal, setShowModal] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [labsPerPage] = useState(8); // 8 labs per page (2 rows of 4 in grid view)
 
   // Mock data for laboratories - Updated to match axisone-main structure
   const nearbyLabs = [
@@ -77,6 +80,83 @@ function NearbyLabs() {
       activeProjects: 28,
       verified: true,
       image: 'https://images.pexels.com/photos/3825527/pexels-photo-3825527.jpeg?auto=compress&cs=tinysrgb&w=400'
+    },
+    {
+      name: 'Johns Hopkins Genomics Lab',
+      location: 'Baltimore, MD',
+      rating: 4.7,
+      specialties: ['Genomics', 'Next-Gen Sequencing'],
+      distance: '5,200 km',
+      responseTime: '< 6 hours',
+      activeProjects: 45,
+      verified: true,
+      image: 'https://images.pexels.com/photos/2280549/pexels-photo-2280549.jpeg?auto=compress&cs=tinysrgb&w=400'
+    },
+    {
+      name: 'UCSF Precision Medicine Lab',
+      location: 'San Francisco, CA',
+      rating: 4.6,
+      specialties: ['Precision Medicine', 'Biomarkers'],
+      distance: '3,400 km',
+      responseTime: '< 5 hours',
+      activeProjects: 32,
+      verified: false,
+      image: 'https://images.pexels.com/photos/3735747/pexels-photo-3735747.jpeg?auto=compress&cs=tinysrgb&w=400'
+    },
+    {
+      name: 'Cleveland Clinic Research Lab',
+      location: 'Cleveland, OH',
+      rating: 4.9,
+      specialties: ['Cardiology', 'Bioengineering'],
+      distance: '4,100 km',
+      responseTime: '< 3 hours',
+      activeProjects: 67,
+      verified: true,
+      image: 'https://images.pexels.com/photos/3938023/pexels-photo-3938023.jpeg?auto=compress&cs=tinysrgb&w=400'
+    },
+    {
+      name: 'UCLA Molecular Biology Lab',
+      location: 'Los Angeles, CA',
+      rating: 4.5,
+      specialties: ['Molecular Biology', 'Cell Culture'],
+      distance: '3,800 km',
+      responseTime: '< 4 hours',
+      activeProjects: 53,
+      verified: false,
+      image: 'https://images.pexels.com/photos/3825527/pexels-photo-3825527.jpeg?auto=compress&cs=tinysrgb&w=400'
+    },
+    {
+      name: 'NIH Clinical Center',
+      location: 'Bethesda, MD',
+      rating: 4.8,
+      specialties: ['Clinical Research', 'Drug Testing'],
+      distance: '5,150 km',
+      responseTime: '< 2 hours',
+      activeProjects: 89,
+      verified: true,
+      image: 'https://images.pexels.com/photos/2280549/pexels-photo-2280549.jpeg?auto=compress&cs=tinysrgb&w=400'
+    },
+    {
+      name: 'Broad Institute',
+      location: 'Cambridge, MA',
+      rating: 4.9,
+      specialties: ['Genomics', 'Bioinformatics', 'Drug Discovery'],
+      distance: '4,900 km',
+      responseTime: '< 1 hour',
+      activeProjects: 124,
+      verified: true,
+      image: 'https://images.pexels.com/photos/3735747/pexels-photo-3735747.jpeg?auto=compress&cs=tinysrgb&w=400'
+    },
+    {
+      name: 'Cold Spring Harbor Lab',
+      location: 'Cold Spring Harbor, NY',
+      rating: 4.7,
+      specialties: ['Cancer Research', 'Molecular Genetics'],
+      distance: '4,700 km',
+      responseTime: '< 5 hours',
+      activeProjects: 38,
+      verified: true,
+      image: 'https://images.pexels.com/photos/3938023/pexels-photo-3938023.jpeg?auto=compress&cs=tinysrgb&w=400'
     }
   ];
 
@@ -119,6 +199,17 @@ function NearbyLabs() {
     }
   });
 
+  // Pagination logic
+  const totalPages = Math.ceil(filteredLabs.length / labsPerPage);
+  const startIndex = (currentPage - 1) * labsPerPage;
+  const endIndex = startIndex + labsPerPage;
+  const currentLabs = filteredLabs.slice(startIndex, endIndex);
+
+  // Reset to first page when filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [labSearchTerm, locationFilter, specialtyFilter, ratingFilter, verifiedOnly, labSortBy]);
+
   // Convert distance display based on unit selection
   const convertDistance = (distance) => {
     if (distanceUnit === 'KM') {
@@ -151,9 +242,10 @@ function NearbyLabs() {
   const totalLabs = nearbyLabs.length;
   const averageResponseTime = '< 3 hours';
   const activeProjects = nearbyLabs.reduce((sum, l) => sum + l.activeProjects, 0);
+  const verifiedLabs = nearbyLabs.filter(lab => lab.verified).length;
 
   // LabStats Component
-  const LabStats = ({ totalLabs, averageResponseTime, activeProjects }) => {
+  const LabStats = ({ totalLabs, averageResponseTime, activeProjects, verifiedLabs }) => {
     const stats = [
       {
         title: 'Total Labs',
@@ -178,6 +270,14 @@ function NearbyLabs() {
         color: 'green',
         trend: { value: '+22%', isPositive: true },
         subtitle: 'Currently running'
+      },
+      {
+        title: 'Verified Labs',
+        value: verifiedLabs,
+        icon: Shield,
+        color: 'orange',
+        trend: { value: '+8%', isPositive: true },
+        subtitle: 'Certified partners'
       }
     ];
 
@@ -194,6 +294,10 @@ function NearbyLabs() {
         purple: {
           text: 'text-purple-600 dark:text-purple-400',
           bg: 'bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/30 dark:to-purple-800/30'
+        },
+        orange: {
+          text: 'text-orange-600 dark:text-orange-400',
+          bg: 'bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900/30 dark:to-orange-800/30'
         }
       };
       return colors[color];
@@ -206,7 +310,7 @@ function NearbyLabs() {
           <p className="text-gray-500 dark:text-gray-400 font-medium">Key metrics for our global laboratory network</p>
         </div>
         
-        <div className="grid grid-cols-3 gap-8">
+        <div className="grid grid-cols-4 gap-8">
           {stats.map((stat, index) => {
             const Icon = stat.icon;
             const colorClasses = getColorClasses(stat.color);
@@ -260,6 +364,7 @@ function NearbyLabs() {
         totalLabs={totalLabs}
         averageResponseTime={averageResponseTime}
         activeProjects={activeProjects}
+        verifiedLabs={verifiedLabs}
       />
 
       {/* Filters */}
@@ -461,7 +566,10 @@ function NearbyLabs() {
       <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
         <div className="mb-8">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white tracking-tight mb-2">{filteredLabs.length} Laboratories</h2>
-          <p className="text-gray-500 dark:text-gray-400 font-medium">Showing laboratories matching your criteria</p>
+          <p className="text-gray-500 dark:text-gray-400 font-medium">
+            Showing {startIndex + 1}-{Math.min(endIndex, filteredLabs.length)} of {filteredLabs.length} laboratories
+            {totalPages > 1 && ` • Page ${currentPage} of ${totalPages}`}
+          </p>
         </div>
         
         {filteredLabs.length === 0 ? (
@@ -474,7 +582,7 @@ function NearbyLabs() {
           <>
             {labViewMode === 'grid' ? (
               <div className="grid grid-cols-4 gap-6">
-                {filteredLabs.map((lab, index) => {
+                {currentLabs.map((lab, index) => {
                   // Define different color gradients for variety
                   const colorVariants = [
                     'bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30',
@@ -581,7 +689,7 @@ function NearbyLabs() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-gray-200/50 dark:divide-gray-700/50">
-                      {filteredLabs.map((lab, index) => (
+                      {currentLabs.map((lab, index) => (
                         <tr key={index} className="hover:bg-gray-50/50 dark:hover:bg-gray-700/30 transition-colors duration-200">
                           <td className="px-6 py-4">
                             <div className="flex items-center">
@@ -637,6 +745,58 @@ function NearbyLabs() {
               </div>
             )}
           </>
+        )}
+
+        {/* Pagination Controls */}
+        {totalPages > 1 && (
+          <div className="flex justify-center mt-8 pt-8 border-t border-gray-200/50 dark:border-gray-700/50">
+            <div className="flex items-center space-x-2">
+              <button 
+                onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
+                disabled={currentPage === 1}
+                className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-sm hover:shadow-md border border-gray-200/50 dark:border-gray-700/50"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              
+              <div className="flex space-x-1">
+                {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
+                  let pageNum;
+                  if (totalPages <= 7) {
+                    pageNum = i + 1;
+                  } else if (currentPage <= 4) {
+                    pageNum = i + 1;
+                  } else if (currentPage >= totalPages - 3) {
+                    pageNum = totalPages - 6 + i;
+                  } else {
+                    pageNum = currentPage - 3 + i;
+                  }
+                  
+                  return (
+                    <button
+                      key={pageNum}
+                      onClick={() => setCurrentPage(pageNum)}
+                      className={`w-10 h-10 flex items-center justify-center rounded-xl text-sm font-semibold transition-all duration-300 shadow-sm hover:shadow-md border ${
+                        currentPage === pageNum
+                          ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white border-blue-500 shadow-blue-500/25'
+                          : 'bg-white/80 dark:bg-gray-800/80 text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-700 border-gray-200/50 dark:border-gray-700/50'
+                      }`}
+                    >
+                      {pageNum}
+                    </button>
+                  );
+                })}
+              </div>
+              
+              <button 
+                onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
+                disabled={currentPage === totalPages}
+                className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/80 dark:bg-gray-800/80 text-gray-600 dark:text-gray-300 hover:bg-white dark:hover:bg-gray-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-sm hover:shadow-md border border-gray-200/50 dark:border-gray-700/50"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
         )}
       </div>
     </div>

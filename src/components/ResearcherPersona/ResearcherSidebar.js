@@ -12,21 +12,22 @@ import {
   User,
   Shield,
   CheckCircle,
-  Settings
+  Settings,
+  Microscope
 } from 'lucide-react';
 
 function ResearcherSidebar({ currentView, setCurrentView }) {
   const navigate = useNavigate();
 
   const menuItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: <Home className="w-5 h-5" />, path: '/researcher-dashboard' },
-    { id: 'projects', label: 'My Projects', icon: <FileText className="w-5 h-5" />, path: '/researcher-projects' },
-    { id: 'newRequest', label: 'New Request', icon: <PlusCircle className="w-5 h-5" />, path: '/researcher-new-request' },
-    { id: 'nearbyLabs', label: 'Nearby Labs', icon: <MapPin className="w-5 h-5" />, path: '/researcher-nearby-labs' },
-    { id: 'myTeam', label: 'My Team', icon: <Users className="w-5 h-5" />, path: '/researcher-my-team' },
-    { id: 'profile', label: 'Profile', icon: <User className="w-5 h-5" />, path: '/researcher-profile' },
-    { id: 'support', label: 'Support', icon: <LifeBuoy className="w-5 h-5" />, path: '/researcher-support' },
-    { id: 'help', label: 'Help', icon: <HelpCircle className="w-5 h-5" />, path: '/researcher-help' },
+    { id: 'dashboard', label: 'Dashboard', icon: Home, path: '/researcher-dashboard' },
+    { id: 'projects', label: 'My Projects', icon: FileText, path: '/researcher-projects' },
+    { id: 'newRequest', label: 'New Request', icon: PlusCircle, path: '/researcher-new-request' },
+    { id: 'nearbyLabs', label: 'Nearby Labs', icon: MapPin, path: '/researcher-nearby-labs' },
+    { id: 'myTeam', label: 'My Team', icon: Users, path: '/researcher-my-team' },
+    { id: 'profile', label: 'Profile', icon: User, path: '/researcher-profile' },
+    { id: 'support', label: 'Support', icon: LifeBuoy, path: '/researcher-support' },
+    { id: 'help', label: 'Help', icon: HelpCircle, path: '/researcher-help' },
   ];
 
   const handleNavigation = (item) => {
@@ -35,47 +36,56 @@ function ResearcherSidebar({ currentView, setCurrentView }) {
   };
 
   return (
-    <div className="w-64 bg-white dark:bg-slate-900 border-r border-slate-200/50 dark:border-slate-800/50 flex flex-col h-screen sticky top-0 overflow-hidden">
+    <div className="w-80 bg-white/98 dark:bg-gradient-to-br dark:from-gray-900/40 dark:via-slate-900/30 dark:to-gray-800/40 backdrop-blur-2xl border-r border-gray-100/80 dark:border-gray-700/20 flex flex-col h-screen sticky top-0 overflow-hidden shadow-[0_0_50px_0_rgba(0,0,0,0.03)] dark:shadow-[0_0_50px_0_rgba(0,0,0,0.15)]">
       {/* Logo and Brand */}
-      <div className="p-6 border-b border-slate-200/50 dark:border-slate-800/50">
-        <Link to="/" className="flex items-center space-x-3">
-          <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-blue-700 rounded-lg flex items-center justify-center shadow-lg">
-            <span className="text-white font-bold text-lg">S</span>
+      <div className="p-10 border-b border-gray-100/60 dark:border-gray-800/60">
+        <Link to="/" className="flex items-center space-x-4">
+          <div className="w-12 h-12 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 rounded-2xl flex items-center justify-center shadow-xl shadow-blue-500/20">
+            <Microscope className="w-7 h-7 text-white" />
           </div>
           <div>
-            <h1 className="text-lg font-bold text-slate-900 dark:text-white">AxisOne</h1>
-            <p className="text-xs text-slate-500 dark:text-slate-400 -mt-0.5">Research Platform</p>
+            <h1 className="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">AxisOne</h1>
+            <p className="text-sm text-gray-500 dark:text-gray-400 font-medium tracking-wide">Research Platform</p>
           </div>
         </Link>
       </div>
 
       {/* Navigation Menu */}
-      <div className="flex-1 overflow-y-auto py-4 px-3">
+      <div className="flex-1 overflow-y-auto p-8">
         <nav className="space-y-1">
-          {menuItems.map(item => (
-            <button
-              key={item.id}
-              onClick={() => handleNavigation(item)}
-              className={`w-full flex items-center space-x-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ${
-                currentView === item.id
-                  ? 'bg-blue-50 dark:bg-blue-600/20 text-blue-600 dark:text-blue-300 border border-blue-200/50 dark:border-blue-500/30'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              <div className={`${currentView === item.id ? 'text-blue-600 dark:text-blue-300' : ''}`}>
-                {item.icon}
-              </div>
-              <span>{item.label}</span>
-              {currentView === item.id && (
-                <div className="ml-auto w-2 h-2 bg-blue-600 dark:bg-blue-300 rounded-full"></div>
-              )}
-            </button>
-          ))}
+          {menuItems.map(item => {
+            const Icon = item.icon;
+            const isActive = currentView === item.id;
+            
+            return (
+              <button
+                key={item.id}
+                onClick={() => handleNavigation(item)}
+                className={`w-full flex items-center space-x-4 px-5 py-4 rounded-2xl transition-all duration-300 group relative ${
+                  isActive
+                    ? 'bg-gradient-to-r from-blue-50 via-blue-50 to-indigo-50 dark:from-blue-900/30 dark:via-blue-900/30 dark:to-indigo-900/30 text-blue-700 dark:text-blue-300 shadow-lg shadow-blue-500/10 border border-blue-100/50 dark:border-blue-800/50'
+                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-gray-50/70 dark:hover:bg-gray-800/50'
+                }`}
+              >
+                <Icon className={`w-5 h-5 transition-all duration-300 ${
+                  isActive ? 'text-blue-600 dark:text-blue-400 scale-110' : 'text-gray-400 dark:text-gray-500 group-hover:text-gray-600 dark:group-hover:text-gray-300 group-hover:scale-105'
+                }`} />
+                <span className={`font-semibold text-[15px] tracking-tight ${
+                  isActive ? 'text-blue-700 dark:text-blue-300' : 'text-gray-700 dark:text-gray-300'
+                }`}>
+                  {item.label}
+                </span>
+                {isActive && (
+                  <div className="absolute right-4 w-2 h-2 bg-blue-600 dark:bg-blue-400 rounded-full shadow-lg"></div>
+                )}
+              </button>
+            );
+          })}
         </nav>
       </div>
 
       {/* Trust Icons - As per .cursorrules */}
-      <div className="px-3 py-3 border-t border-slate-200/50 dark:border-slate-800/50">
+      <div className="p-8 border-t border-gray-100/60 dark:border-gray-800/60">
         <div className="flex items-center justify-center space-x-2 mb-3">
           <div className="bg-green-50 dark:bg-green-500/20 px-2 py-1 rounded-lg flex items-center">
             <CheckCircle className="w-3 h-3 text-green-600 dark:text-green-300 mr-1" />
@@ -88,9 +98,9 @@ function ResearcherSidebar({ currentView, setCurrentView }) {
         </div>
 
         {/* Logout Button */}
-        <button className="w-full flex items-center justify-center space-x-2 px-3 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 border border-slate-200 dark:border-slate-700/50 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-all duration-200 text-sm">
-          <LogOut className="w-4 h-4" />
-          <span>Logout</span>
+        <button className="w-full flex items-center space-x-4 px-5 py-4 rounded-2xl transition-all duration-300 text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50/70 dark:hover:bg-red-900/20 group">
+          <LogOut className="w-5 h-5 text-gray-400 dark:text-gray-500 group-hover:text-red-500 dark:group-hover:text-red-400 transition-all duration-300 group-hover:scale-105" />
+          <span className="font-semibold text-[15px] tracking-tight text-gray-700 dark:text-gray-300">Logout</span>
         </button>
       </div>
     </div>
