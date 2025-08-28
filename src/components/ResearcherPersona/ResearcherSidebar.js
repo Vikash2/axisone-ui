@@ -36,7 +36,7 @@ function ResearcherSidebar({ currentView, setCurrentView }) {
   };
 
   return (
-    <div className="w-80 bg-white/98 dark:bg-gray-900/98 backdrop-blur-2xl border-r border-gray-100/80 dark:border-gray-800/80 flex flex-col h-screen sticky top-0 overflow-hidden shadow-[0_0_50px_0_rgba(0,0,0,0.03)] dark:shadow-[0_0_50px_0_rgba(0,0,0,0.2)]">
+    <div className="w-80 bg-white/98 dark:bg-gradient-to-br dark:from-gray-900/40 dark:via-slate-900/30 dark:to-gray-800/40 backdrop-blur-2xl border-r border-gray-100/80 dark:border-gray-700/20 flex flex-col h-screen sticky top-0 overflow-hidden shadow-[0_0_50px_0_rgba(0,0,0,0.03)] dark:shadow-[0_0_50px_0_rgba(0,0,0,0.15)]">
       {/* Logo and Brand */}
       <div className="p-10 border-b border-gray-100/60 dark:border-gray-800/60">
         <Link to="/" className="flex items-center space-x-4">
