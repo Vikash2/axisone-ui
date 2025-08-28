@@ -290,7 +290,7 @@ function MyProjects() {
       {/* Projects Section */}
       <div>
               {/* Filter Tabs with Search Field and White Background */}
-      <div className="mb-6 bg-white dark:bg-slate-900 rounded-xl p-4 shadow-sm border border-slate-200/50 dark:border-slate-800/50">
+      <div className="mb-6 bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-3">
             {/* Search Field */}
