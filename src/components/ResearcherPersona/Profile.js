@@ -91,7 +91,7 @@ function Profile() {
   const renderProfileTab = () => (
     <div className="space-y-8">
       {/* Profile Header */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 overflow-hidden">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] overflow-hidden">
         <div className="bg-gradient-to-r from-blue-600 to-indigo-600 h-32 relative"></div>
         <div className="px-6 md:px-8 pb-8">
           <div className="flex flex-col lg:flex-row items-center lg:items-start gap-8 -mt-16 relative">
@@ -158,7 +158,7 @@ function Profile() {
       </div>
 
       {/* About Section */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 p-8 hover:shadow-2xl hover:scale-[1.01] transition-all duration-300 group">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] hover:shadow-2xl hover:scale-[1.01] transition-all duration-300 group">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">About</h2>
         <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
           {profileData.about}
@@ -178,7 +178,7 @@ function Profile() {
       </div>
 
       {/* Contact Information */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 p-8 hover:shadow-2xl hover:scale-[1.01] transition-all duration-300 group">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] hover:shadow-2xl hover:scale-[1.01] transition-all duration-300 group">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">Contact Information</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="flex items-center gap-3">
@@ -239,7 +239,7 @@ function Profile() {
       </div>
 
       {/* Trust Icons */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 p-8 hover:shadow-2xl hover:scale-[1.01] transition-all duration-300 group">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] hover:shadow-2xl hover:scale-[1.01] transition-all duration-300 group">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">Verification & Trust</h2>
         <div className="flex flex-wrap gap-4">
           <div className="bg-white dark:bg-slate-800 px-4 py-3 rounded-full shadow-md border border-slate-100 dark:border-slate-700 flex items-center justify-center transition-transform hover:scale-105">
@@ -268,7 +268,7 @@ function Profile() {
   const renderActivityTab = () => (
     <div className="space-y-6">
       {/* Recent Activity */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 p-8">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
         <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">Recent Activity</h2>
         <div className="space-y-4">
           <div className="flex items-start gap-4 p-4 bg-slate-50 dark:bg-slate-700/30 rounded-lg">
@@ -299,7 +299,7 @@ function Profile() {
   const renderSettingsTab = () => (
     <div className="space-y-8">
       {/* Profile Settings */}
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 overflow-hidden">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] overflow-hidden">
         <div className="p-6 border-b border-slate-200 dark:border-slate-700">
           <div className="flex items-center justify-between">
             <div>

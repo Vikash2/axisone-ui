@@ -300,7 +300,7 @@ function NewRequest() {
         </p>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-100 dark:border-slate-700 p-8">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
         <div className="text-center mb-8">
           <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
             How would you like to submit your research request?
@@ -349,7 +349,7 @@ function NewRequest() {
         <p className="text-slate-600 dark:text-slate-300">Tell us about your research project</p>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xl hover:shadow-2xl border border-slate-100 dark:border-slate-700 p-8 space-y-8 transition-all duration-300 hover:scale-[1.01]">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] space-y-8 transition-all duration-300 hover:scale-[1.01]">
         {/* Project Title */}
         <div>
           <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
@@ -426,7 +426,7 @@ function NewRequest() {
         <p className="text-slate-600 dark:text-slate-300">Define your timeline, budget, and deliverables</p>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xl hover:shadow-2xl border border-slate-100 dark:border-slate-700 p-8 space-y-8 transition-all duration-300 hover:scale-[1.01]">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] space-y-8 transition-all duration-300 hover:scale-[1.01]">
         {/* Priority Level */}
         <div>
           <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-4">
@@ -551,7 +551,7 @@ function NewRequest() {
         <p className="text-slate-600 dark:text-slate-300">Upload any relevant files or protocols</p>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xl hover:shadow-2xl border border-slate-100 dark:border-slate-700 p-8 space-y-8 transition-all duration-300 hover:scale-[1.01]">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] space-y-8 transition-all duration-300 hover:scale-[1.01]">
         {/* File Upload Area */}
         <div>
           <div 
@@ -661,7 +661,7 @@ function NewRequest() {
         <p className="text-slate-600 dark:text-slate-300">Fill in your project title and description</p>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xl hover:shadow-2xl border border-slate-100 dark:border-slate-700 p-8 space-y-8 transition-all duration-300 hover:scale-[1.01]">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] space-y-8 transition-all duration-300 hover:scale-[1.01]">
         <div>
           <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
             Project Title *
@@ -698,7 +698,7 @@ function NewRequest() {
         <p className="text-slate-600 dark:text-slate-300">Select your research area and service type</p>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xl hover:shadow-2xl border border-slate-100 dark:border-slate-700 p-8 space-y-8 transition-all duration-300 hover:scale-[1.01]">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] space-y-8 transition-all duration-300 hover:scale-[1.01]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
@@ -746,7 +746,7 @@ function NewRequest() {
         <p className="text-slate-600 dark:text-slate-300">Define your project timeline and budget range</p>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xl hover:shadow-2xl border border-slate-100 dark:border-slate-700 p-8 space-y-8 transition-all duration-300 hover:scale-[1.01]">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] space-y-8 transition-all duration-300 hover:scale-[1.01]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
             <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
@@ -795,7 +795,7 @@ function NewRequest() {
         <p className="text-slate-600 dark:text-slate-300">Select any specific certifications required for your project</p>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xl hover:shadow-2xl border border-slate-100 dark:border-slate-700 p-8 space-y-8 transition-all duration-300 hover:scale-[1.01]">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] space-y-8 transition-all duration-300 hover:scale-[1.01]">
         <div>
           <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-4">
             Select Certifications (Optional)
@@ -827,7 +827,7 @@ function NewRequest() {
         <p className="text-slate-600 dark:text-slate-300">Upload any relevant files or protocols (Optional)</p>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-xl shadow-xl hover:shadow-2xl border border-slate-100 dark:border-slate-700 p-8 space-y-8 transition-all duration-300 hover:scale-[1.01]">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] space-y-8 transition-all duration-300 hover:scale-[1.01]">
         <div 
           className={`border-2 border-dashed rounded-xl p-12 text-center cursor-pointer transition-all duration-300 ease-in-out ${
             dragActive 
