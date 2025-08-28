@@ -72,7 +72,7 @@ function ResearcherHeader({ darkMode, setDarkMode }) {
   }, []);
 
   return (
-    <header className="fixed top-0 left-64 right-0 z-50 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-700/50 shadow-sm">
+    <header className="fixed top-0 left-80 right-0 z-50 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-700/50 shadow-sm">
       <div className="px-6 h-16 flex items-center justify-between">
         {/* Search Bar */}
         <div className="relative w-96">

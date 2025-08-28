@@ -242,9 +242,10 @@ function NearbyLabs() {
   const totalLabs = nearbyLabs.length;
   const averageResponseTime = '< 3 hours';
   const activeProjects = nearbyLabs.reduce((sum, l) => sum + l.activeProjects, 0);
+  const verifiedLabs = nearbyLabs.filter(lab => lab.verified).length;
 
   // LabStats Component
-  const LabStats = ({ totalLabs, averageResponseTime, activeProjects }) => {
+  const LabStats = ({ totalLabs, averageResponseTime, activeProjects, verifiedLabs }) => {
     const stats = [
       {
         title: 'Total Labs',
@@ -269,6 +270,14 @@ function NearbyLabs() {
         color: 'green',
         trend: { value: '+22%', isPositive: true },
         subtitle: 'Currently running'
+      },
+      {
+        title: 'Verified Labs',
+        value: verifiedLabs,
+        icon: Shield,
+        color: 'orange',
+        trend: { value: '+8%', isPositive: true },
+        subtitle: 'Certified partners'
       }
     ];
 
@@ -285,6 +294,10 @@ function NearbyLabs() {
         purple: {
           text: 'text-purple-600 dark:text-purple-400',
           bg: 'bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/30 dark:to-purple-800/30'
+        },
+        orange: {
+          text: 'text-orange-600 dark:text-orange-400',
+          bg: 'bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900/30 dark:to-orange-800/30'
         }
       };
       return colors[color];
@@ -297,7 +310,7 @@ function NearbyLabs() {
           <p className="text-gray-500 dark:text-gray-400 font-medium">Key metrics for our global laboratory network</p>
         </div>
         
-        <div className="grid grid-cols-3 gap-8">
+        <div className="grid grid-cols-4 gap-8">
           {stats.map((stat, index) => {
             const Icon = stat.icon;
             const colorClasses = getColorClasses(stat.color);
@@ -351,6 +364,7 @@ function NearbyLabs() {
         totalLabs={totalLabs}
         averageResponseTime={averageResponseTime}
         activeProjects={activeProjects}
+        verifiedLabs={verifiedLabs}
       />
 
       {/* Filters */}
