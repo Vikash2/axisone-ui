@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Sun, Moon, Microscope, Settings } from 'lucide-react';
+import { Sun, Moon, Microscope } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import DarkModeToggle from './DarkModeToggle';
 
@@ -42,16 +42,7 @@ function Header({ darkMode, setDarkMode }) {
                 <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
               </a>
             ))}
-            
-            {/* Admin Dashboard Link */}
-            <Link 
-              to="/admin-dashboard" 
-              className="flex items-center space-x-2 text-orange-600 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300 transition-colors font-medium relative group"
-            >
-              <Settings className="w-4 h-4" />
-              <span>Admin</span>
-              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-orange-600 group-hover:w-full transition-all duration-300"></span>
-            </Link>
+
           </nav>
 
           {/* Controls */}
