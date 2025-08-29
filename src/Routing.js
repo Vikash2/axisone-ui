@@ -10,6 +10,8 @@ import {
 const HomeScreen = lazy(() => import("./components/HomeScreen"));
 const SignIn = lazy(() => import("./components/SignIn"));
 const ResearcherContainer = lazy(() => import("./components/ResearcherPersona/ResearcherContainer"));
+const AdminContainer = lazy(() => import("./components/AdminPersona/AdminContainer"));
+const SecurityCompliance = lazy(() => import("./components/AdminPersona/SecurityCompliance"));
 
 // For now, we'll create placeholder components for routes
 // These will be replaced with actual components as they are developed
@@ -53,6 +55,18 @@ const RoutingComponent = () => {
           <Route path="/researcher-help" element={<ResearcherContainer />} />
           <Route path="/researcher-project-detail" element={<ResearcherContainer />} />
           <Route path="/researcher-settings" element={<ResearcherContainer />} />
+
+          {/* Admin Dashboard Routes - Each section has its own route */}
+          <Route path="/admin-dashboard" element={<AdminContainer />} />
+          <Route path="/admin-panel" element={<AdminContainer />} />
+          <Route path="/admin-security" element={<AdminContainer />} />
+          <Route path="/admin-users" element={<AdminContainer />} />
+          <Route path="/admin-labs" element={<AdminContainer />} />
+          <Route path="/admin-analytics" element={<AdminContainer />} />
+          <Route path="/admin-settings" element={<AdminContainer />} />
+
+          {/* Security & Compliance Routes */}
+          <Route path="/security-compliance" element={<SecurityCompliance />} />
 
           {/* Catch-all fallback */}
           <Route path="*" element={<Navigate to="/" replace />} />
