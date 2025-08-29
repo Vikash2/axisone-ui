@@ -238,30 +238,7 @@ function Profile() {
         </div>
       </div>
 
-      {/* Trust Icons */}
-      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] hover:shadow-2xl hover:scale-[1.01] transition-all duration-300 group">
-        <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6">Verification & Trust</h2>
-        <div className="flex flex-wrap gap-4">
-          <div className="bg-white dark:bg-slate-800 px-4 py-3 rounded-full shadow-md border border-slate-100 dark:border-slate-700 flex items-center justify-center transition-transform hover:scale-105">
-            <div className="text-green-500 flex items-center text-sm font-medium">
-              <CheckCircle className="w-5 h-5 mr-2" />
-              <span>Verified Researcher</span>
-            </div>
-          </div>
-          <div className="bg-white dark:bg-slate-800 px-4 py-3 rounded-full shadow-md border border-slate-100 dark:border-slate-700 flex items-center justify-center transition-transform hover:scale-105">
-            <div className="text-blue-500 flex items-center text-sm font-medium">
-              <Shield className="w-5 h-5 mr-2" />
-              <span>Secure Profile</span>
-            </div>
-          </div>
-          <div className="bg-white dark:bg-slate-800 px-4 py-3 rounded-full shadow-md border border-slate-100 dark:border-slate-700 flex items-center justify-center transition-transform hover:scale-105">
-            <div className="text-purple-500 flex items-center text-sm font-medium">
-              <GraduationCap className="w-5 h-5 mr-2" />
-              <span>Academic Verified</span>
-            </div>
-          </div>
-        </div>
-      </div>
+
     </div>
   );
 
