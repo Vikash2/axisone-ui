@@ -418,8 +418,7 @@ function NearbyLabs() {
             {[
               { value: 'all', label: 'All Specialties', count: 127, icon: Filter },
               { value: 'genomics', label: 'Genomics', count: 34, icon: Zap },
-              { value: 'proteomics', label: 'Proteomics', count: 28, icon: Award },
-              { value: 'cell-culture', label: 'Cell Culture', count: 22, icon: Users }
+              { value: 'proteomics', label: 'Proteomics', count: 28, icon: Award }
             ].map((option) => {
               const Icon = option.icon;
               const isActive = specialtyFilter === option.value;
