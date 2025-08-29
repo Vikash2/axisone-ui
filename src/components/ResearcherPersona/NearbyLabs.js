@@ -369,195 +369,155 @@ function NearbyLabs() {
 
       {/* Filters */}
       <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] mb-8">
-        <div className="space-y-6">
+        <div className="flex flex-wrap items-center gap-4">
           {/* Search Bar */}
-          <div className="flex-1">
-            <div className="relative">
-              <Search className="absolute left-5 top-1/2 transform -translate-y-1/2 text-gray-400 dark:text-gray-500 w-5 h-5" />
-              <input
-                type="text"
-                placeholder="Search laboratories by name, location, or specialty..."
-                value={labSearchTerm}
-                onChange={(e) => setLabSearchTerm(e.target.value)}
-                className="w-full pl-14 pr-6 py-4 border border-gray-200/60 dark:border-gray-700/60 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400/50 transition-all duration-300 bg-gray-50/30 dark:bg-gray-800/30 backdrop-blur-sm shadow-inner text-gray-700 dark:text-gray-300 placeholder-gray-400 dark:placeholder-gray-500 font-medium text-[15px] hover:bg-gray-50/50 dark:hover:bg-gray-800/50"
-              />
-            </div>
+          <div className="relative flex-1 min-w-[280px] max-w-md">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-400" />
+            <input
+              type="text"
+              placeholder="Search laboratories by name, location, or specialty..."
+              value={labSearchTerm}
+              onChange={(e) => setLabSearchTerm(e.target.value)}
+              className="pl-10 pr-4 py-2.5 bg-slate-100 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg text-sm text-slate-700 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors w-full"
+            />
           </div>
 
-          {/* Filter Row */}
-          <div className="flex flex-wrap items-center gap-4">
-            {/* Location Filter */}
-            <div className="flex items-center space-x-2 bg-gray-50/60 dark:bg-gray-800/60 backdrop-blur-sm rounded-2xl p-2 border border-gray-200/40 dark:border-gray-700/40">
-              {[
-                { value: 'all', label: 'All Locations', count: 127 },
-                { value: 'local', label: 'Within 50km', count: 12 },
-                { value: 'regional', label: 'Within 500km', count: 45 },
-                { value: 'national', label: 'National', count: 89 },
-                { value: 'international', label: 'International', count: 38 }
-              ].map((option) => {
-                const isActive = locationFilter === option.value;
-                
-                return (
-                  <button
-                    key={option.value}
-                    onClick={() => setLocationFilter(option.value)}
-                    className={`flex items-center space-x-2 px-4 py-2.5 rounded-xl transition-all duration-300 text-sm font-semibold ${
-                      isActive
-                        ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-[0_8px_24px_-4px_rgba(59,130,246,0.4)] scale-105'
-                        : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-white/60 dark:hover:bg-gray-700/60 hover:scale-105'
-                    }`}
-                  >
-                    <MapPin className="w-4 h-4" />
-                    <span>{option.label}</span>
-                    <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${
-                      isActive 
-                        ? 'bg-white/20 text-white' 
-                        : 'bg-gray-200 dark:bg-gray-600 text-gray-600 dark:text-gray-300'
-                    }`}>
-                      {option.count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+          {/* Location Filters */}
+          {[
+            { value: 'all', label: 'All Locations', count: 127 },
+            { value: 'local', label: 'Within 50km', count: 12 },
+            { value: 'regional', label: 'Within 500km', count: 45 },
+            { value: 'national', label: 'National', count: 89 },
+            { value: 'international', label: 'International', count: 38 }
+          ].map((option) => {
+            const isActive = locationFilter === option.value;
+            
+            return (
+              <button
+                key={option.value}
+                onClick={() => setLocationFilter(option.value)}
+                className={`flex items-center px-3 py-2 ${
+                  isActive 
+                    ? 'bg-blue-600 text-white' 
+                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-600'
+                } rounded-lg text-xs font-medium transition-colors whitespace-nowrap`}
+              >
+                <MapPin className="w-3 h-3 mr-1" />
+                <span>{option.label}</span>
+                <span className={`ml-1 ${
+                  isActive 
+                    ? 'bg-white/20' 
+                    : 'bg-slate-200 dark:bg-slate-600'
+                } px-1.5 py-0.5 text-xs rounded-full`}>{option.count}</span>
+              </button>
+            );
+          })}
 
-            {/* Specialty Filter */}
-            <div className="flex items-center space-x-2 bg-gray-50/60 dark:bg-gray-800/60 backdrop-blur-sm rounded-2xl p-2 border border-gray-200/40 dark:border-gray-700/40">
-              {[
-                { value: 'all', label: 'All Specialties', count: 127, icon: Filter },
-                { value: 'genomics', label: 'Genomics', count: 34, icon: Zap },
-                { value: 'proteomics', label: 'Proteomics', count: 28, icon: Award },
-                { value: 'cell-culture', label: 'Cell Culture', count: 22, icon: Users }
-              ].slice(0, 4).map((option) => {
-                const Icon = option.icon;
-                const isActive = specialtyFilter === option.value;
-                
-                return (
-                  <button
-                    key={option.value}
-                    onClick={() => setSpecialtyFilter(option.value)}
-                    className={`flex items-center space-x-2 px-3 py-2 rounded-xl transition-all duration-300 text-sm font-semibold ${
-                      isActive
-                        ? 'bg-gradient-to-r from-green-600 to-green-700 text-white shadow-[0_8px_24px_-4px_rgba(34,197,94,0.4)] scale-105'
-                        : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-white/60 dark:hover:bg-gray-700/60 hover:scale-105'
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" />
-                    <span className="hidden lg:inline">{option.label}</span>
-                    <span className={`px-1.5 py-0.5 rounded-full text-xs font-bold ${
-                      isActive 
-                        ? 'bg-white/20 text-white' 
-                        : 'bg-gray-200 dark:bg-gray-600 text-gray-600 dark:text-gray-300'
-                    }`}>
-                      {option.count}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+          {/* Specialty Filters in container */}
+          <div className="flex flex-wrap items-center gap-1 bg-slate-100 dark:bg-slate-700 rounded-lg p-1">
+            {[
+              { value: 'all', label: 'All Specialties', count: 127, icon: Filter },
+              { value: 'genomics', label: 'Genomics', count: 34, icon: Zap },
+              { value: 'proteomics', label: 'Proteomics', count: 28, icon: Award },
+              { value: 'cell-culture', label: 'Cell Culture', count: 22, icon: Users }
+            ].map((option) => {
+              const Icon = option.icon;
+              const isActive = specialtyFilter === option.value;
+              
+              return (
+                <button
+                  key={option.value}
+                  onClick={() => setSpecialtyFilter(option.value)}
+                  className={`flex items-center px-3 py-2 ${
+                    isActive 
+                      ? 'bg-green-600 text-white' 
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-600'
+                  } rounded-lg text-xs font-medium transition-colors whitespace-nowrap`}
+                >
+                  <Icon className="w-3 h-3 mr-1" />
+                  <span>{option.label}</span>
+                  <span className={`ml-1 ${
+                    isActive 
+                      ? 'bg-white/20' 
+                      : 'bg-slate-200 dark:bg-slate-600'
+                  } px-1.5 py-0.5 text-xs rounded-full`}>{option.count}</span>
+                </button>
+              );
+            })}
+          </div>
 
-            {/* Verified Only Toggle */}
-            <button
-              onClick={() => setVerifiedOnly(!verifiedOnly)}
-              className={`flex items-center space-x-2 px-4 py-3 rounded-2xl transition-all duration-300 text-sm font-semibold border ${
-                verifiedOnly
-                  ? 'bg-gradient-to-r from-purple-600 to-purple-700 text-white shadow-[0_8px_24px_-4px_rgba(147,51,234,0.4)] border-purple-500 scale-105'
-                  : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-white/60 dark:hover:bg-gray-700/60 border-gray-200 dark:border-gray-700 hover:scale-105'
+          {/* Controls that will wrap to new line if needed */}
+          <button
+            onClick={() => setVerifiedOnly(!verifiedOnly)}
+            className={`flex items-center space-x-2 px-3 py-2.5 rounded-lg transition-colors text-xs font-medium border ${
+              verifiedOnly
+                ? 'bg-purple-600 text-white border-purple-600'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-600 border-slate-300 dark:border-slate-600'
+            }`}
+          >
+            <Award className="w-3 h-3" />
+            <span>Verified Only</span>
+          </button>
+
+          {/* KM/Miles Toggle */}
+          <div className="flex rounded-lg overflow-hidden border border-slate-300 dark:border-slate-600">
+            <button 
+              className={`px-3 py-2.5 text-xs font-medium transition-colors ${
+                distanceUnit === 'Miles' 
+                  ? 'bg-blue-600 text-white' 
+                  : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
               }`}
+              onClick={() => setDistanceUnit('Miles')}
             >
-              <Award className="w-4 h-4" />
-              <span>Verified Only</span>
+              Miles
             </button>
-
-            {/* Distance Unit Toggle */}
-            <div className="flex rounded-2xl overflow-hidden shadow-sm border border-gray-200/60 dark:border-gray-700/60">
-              <button 
-                className={`px-4 py-3 text-sm font-semibold transition-colors duration-200 ${
-                  distanceUnit === 'Miles' 
-                    ? 'bg-blue-600 text-white shadow-inner font-semibold' 
-                    : 'bg-white/80 dark:bg-gray-800/80 text-gray-700 dark:text-gray-200 hover:bg-white/90 dark:hover:bg-gray-800/90'
-                }`}
-                onClick={() => setDistanceUnit('Miles')}
-              >
-                Miles
-              </button>
-              <button 
-                className={`px-4 py-3 text-sm font-semibold transition-colors duration-200 ${
-                  distanceUnit === 'KM' 
-                    ? 'bg-blue-600 text-white shadow-inner font-semibold' 
-                    : 'bg-white/80 dark:bg-gray-800/80 text-gray-700 dark:text-gray-200 hover:bg-white/90 dark:hover:bg-gray-800/90'
-                }`}
-                onClick={() => setDistanceUnit('KM')}
-              >
-                KM
-              </button>
-            </div>
-
-            {/* Sort Dropdown */}
-            <select
-              value={labSortBy}
-              onChange={(e) => setLabSortBy(e.target.value)}
-              className="px-4 py-3 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm border border-gray-200/60 dark:border-gray-700/60 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400/50 transition-all duration-300 text-gray-700 dark:text-gray-300 font-semibold text-sm hover:bg-white/90 dark:hover:bg-gray-800/90"
+            <button 
+              className={`px-3 py-2.5 text-xs font-medium transition-colors ${
+                distanceUnit === 'KM' 
+                  ? 'bg-blue-600 text-white' 
+                  : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
+              }`}
+              onClick={() => setDistanceUnit('KM')}
             >
-              <option value="distance">Sort by Distance</option>
-              <option value="rating">Sort by Rating</option>
-              <option value="response-time">Sort by Response Time</option>
-              <option value="active-projects">Sort by Active Projects</option>
-              <option value="recent">Sort by Recently Added</option>
-            </select>
+              KM
+            </button>
+          </div>
 
-            {/* View Mode Toggle */}
-            <div className="flex items-center bg-gray-50/60 dark:bg-gray-800/60 backdrop-blur-sm rounded-2xl p-2 border border-gray-200/40 dark:border-gray-700/40">
-              <button
-                onClick={() => setLabViewMode('grid')}
-                className={`p-2.5 rounded-xl transition-all duration-300 ${
-                  labViewMode === 'grid'
-                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-[0_4px_16px_-4px_rgba(59,130,246,0.4)]'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-white/60 dark:hover:bg-gray-700/60'
-                }`}
-              >
-                <div className="w-4 h-4 grid grid-cols-2 gap-0.5">
-                  <div className="bg-current rounded-sm"></div>
-                  <div className="bg-current rounded-sm"></div>
-                  <div className="bg-current rounded-sm"></div>
-                  <div className="bg-current rounded-sm"></div>
-                </div>
-              </button>
-              <button
-                onClick={() => setLabViewMode('list')}
-                className={`p-2.5 rounded-xl transition-all duration-300 ${
-                  labViewMode === 'list'
-                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-[0_4px_16px_-4px_rgba(59,130,246,0.4)]'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-white/60 dark:hover:bg-gray-700/60'
-                }`}
-              >
-                <div className="w-4 h-4 flex flex-col space-y-0.5">
-                  <div className="bg-current h-0.5 rounded-full"></div>
-                  <div className="bg-current h-0.5 rounded-full"></div>
-                  <div className="bg-current h-0.5 rounded-full"></div>
-                </div>
-              </button>
-              <button
-                onClick={() => setLabViewMode('table')}
-                className={`p-2.5 rounded-xl transition-all duration-300 ${
-                  labViewMode === 'table'
-                    ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-[0_4px_16px_-4px_rgba(59,130,246,0.4)]'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 hover:bg-white/60 dark:hover:bg-gray-700/60'
-                }`}
-              >
-                <div className="w-4 h-4 grid grid-cols-3 gap-0.5">
-                  <div className="bg-current rounded-[1px] h-1"></div>
-                  <div className="bg-current rounded-[1px] h-1"></div>
-                  <div className="bg-current rounded-[1px] h-1"></div>
-                  <div className="bg-current rounded-[1px] h-0.5"></div>
-                  <div className="bg-current rounded-[1px] h-0.5"></div>
-                  <div className="bg-current rounded-[1px] h-0.5"></div>
-                  <div className="bg-current rounded-[1px] h-0.5"></div>
-                  <div className="bg-current rounded-[1px] h-0.5"></div>
-                  <div className="bg-current rounded-[1px] h-0.5"></div>
-                </div>
-              </button>
-            </div>
+          {/* Sort Dropdown */}
+          <select
+            value={labSortBy}
+            onChange={(e) => setLabSortBy(e.target.value)}
+            className="px-3 py-2.5 bg-slate-100 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg text-xs text-slate-700 dark:text-white transition-colors"
+          >
+            <option value="distance">Sort by Distance</option>
+            <option value="rating">Sort by Rating</option>
+            <option value="response-time">Sort by Response Time</option>
+            <option value="active-projects">Sort by Active Projects</option>
+            <option value="recent">Sort by Recently Added</option>
+          </select>
+
+          {/* View Mode Toggle */}
+          <div className="flex space-x-1">
+            <button
+              onClick={() => setLabViewMode('grid')}
+              className={`w-10 h-10 flex items-center justify-center rounded-lg ${
+                labViewMode === 'grid' 
+                  ? 'bg-blue-600 text-white' 
+                  : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-600'
+              } transition-colors`}
+            >
+              <Grid className="w-5 h-5" />
+            </button>
+            <button
+              onClick={() => setLabViewMode('list')}
+              className={`w-10 h-10 flex items-center justify-center rounded-lg ${
+                labViewMode === 'list' 
+                  ? 'bg-blue-600 text-white' 
+                  : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-600'
+              } transition-colors`}
+            >
+              <List className="w-5 h-5" />
+            </button>
           </div>
         </div>
       </div>
@@ -668,10 +628,122 @@ function NearbyLabs() {
                 })}
               </div>
             ) : labViewMode === 'list' ? (
-              <div className="bg-gray-100 dark:bg-gray-800 rounded-2xl p-12 text-center">
-                <List className="w-16 h-16 text-gray-400 mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">List View Coming Soon</h3>
-                <p className="text-gray-600 dark:text-gray-400">List view is under development.</p>
+              <div className="space-y-4">
+                {currentLabs.map((lab, index) => (
+                  <div 
+                    key={index}
+                    className="bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group cursor-pointer overflow-hidden flex"
+                  >
+                    {/* Colored Strip at Left */}
+                    <div className={`w-1.5 ${
+                      lab.verified 
+                        ? 'bg-gradient-to-b from-green-400 to-blue-500' 
+                        : index % 4 === 0
+                          ? 'bg-gradient-to-b from-blue-400 to-indigo-500'
+                          : index % 4 === 1
+                            ? 'bg-gradient-to-b from-purple-400 to-pink-500'
+                            : index % 4 === 2
+                              ? 'bg-gradient-to-b from-orange-400 to-red-500'
+                              : 'bg-gradient-to-b from-teal-400 to-cyan-500'
+                    }`}></div>
+                    
+                    <div className="p-6 flex-1">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center space-x-4 flex-1">
+                          {/* Lab Image/Avatar */}
+                          <div className="w-16 h-16 rounded-xl overflow-hidden border-2 border-slate-100 dark:border-slate-600 flex-shrink-0">
+                            {lab.image ? (
+                              <img 
+                                src={lab.image} 
+                                alt={lab.name}
+                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                onError={(e) => {
+                                  e.target.style.display = 'none';
+                                  const fallback = e.target.parentNode.querySelector('.fallback');
+                                  if (fallback) fallback.style.display = 'flex';
+                                }}
+                              />
+                            ) : null}
+                            <div className={`fallback w-full h-full bg-gradient-to-br ${
+                              index % 4 === 0 ? 'from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30' :
+                              index % 4 === 1 ? 'from-green-50 to-green-100 dark:from-green-900/30 dark:to-green-800/30' :
+                              index % 4 === 2 ? 'from-purple-50 to-purple-100 dark:from-purple-900/30 dark:to-purple-800/30' :
+                              'from-orange-50 to-orange-100 dark:from-orange-900/30 dark:to-orange-800/30'
+                            } flex items-center justify-center`} style={{ display: lab.image ? 'none' : 'flex' }}>
+                              <Award className="w-8 h-8 text-blue-600 dark:text-blue-400" />
+                            </div>
+                          </div>
+
+                          {/* Lab Info */}
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-start justify-between mb-2">
+                              <h3 className="font-semibold text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-1">
+                                {lab.name}
+                              </h3>
+                              {lab.verified && (
+                                <span className="inline-flex items-center px-2 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full text-xs font-medium">
+                                  <Shield className="w-3 h-3 mr-1" />
+                                  Verified
+                                </span>
+                              )}
+                            </div>
+                            
+                            <div className="flex items-center text-slate-500 dark:text-slate-400 text-sm mb-3">
+                              <MapPin className="w-4 h-4 mr-2" />
+                              <span>{lab.location} • {convertDistance(lab.distance)}</span>
+                            </div>
+
+                            {/* Specialties */}
+                            <div className="flex flex-wrap gap-2 mb-4">
+                              {lab.specialties.slice(0, 3).map((specialty, idx) => (
+                                <span
+                                  key={idx}
+                                  className="px-3 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg text-xs font-medium"
+                                >
+                                  {specialty}
+                                </span>
+                              ))}
+                              {lab.specialties.length > 3 && (
+                                <span className="px-3 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-lg text-xs font-medium">
+                                  +{lab.specialties.length - 3} more
+                                </span>
+                              )}
+                            </div>
+
+                            {/* Lab Stats */}
+                            <div className="flex items-center space-x-6 text-sm">
+                              <div className="flex items-center text-slate-600 dark:text-slate-400">
+                                <Clock className="w-4 h-4 mr-2" />
+                                <span className="font-medium">Response: {lab.responseTime}</span>
+                              </div>
+                              <div className="flex items-center text-slate-600 dark:text-slate-400">
+                                <Activity className="w-4 h-4 mr-2" />
+                                <span className="font-medium">{lab.activeProjects} active projects</span>
+                              </div>
+                              <div className="flex items-center text-slate-600 dark:text-slate-400">
+                                <Star className="w-4 h-4 mr-2" />
+                                <span className="font-medium">{lab.rating}/5.0 rating</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Action Button */}
+                        <div className="ml-4">
+                          <button 
+                            onClick={() => {
+                              setSelectedLab(lab);
+                              setShowModal(true);
+                            }}
+                            className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/25"
+                          >
+                            Connect
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : (
               <div className="bg-white/80 dark:bg-gray-800/80 backdrop-blur-lg border border-white/30 dark:border-gray-700/30 rounded-2xl overflow-hidden">
