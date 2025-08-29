@@ -74,6 +74,12 @@ function ResearcherHeader({ darkMode, setDarkMode, setCurrentView }) {
     setShowUserDropdown(false);
   };
 
+  const handleViewAllNotifications = () => {
+    navigate('/researcher-notifications');
+    if (setCurrentView) setCurrentView('notifications');
+    setShowNotifications(false);
+  };
+
   // Close dropdowns when clicking outside
   useEffect(() => {
     function handleClickOutside(event) {
@@ -153,7 +159,12 @@ function ResearcherHeader({ darkMode, setDarkMode, setCurrentView }) {
                   ))}
                 </div>
                 <div className="p-3 border-t border-slate-200 dark:border-slate-700 text-center">
-                  <button className="text-sm text-blue-600 dark:text-blue-400 font-medium hover:text-blue-700 dark:hover:text-blue-300">View all notifications</button>
+                  <button 
+                    onClick={handleViewAllNotifications}
+                    className="text-sm text-blue-600 dark:text-blue-400 font-medium hover:text-blue-700 dark:hover:text-blue-300"
+                  >
+                    View all notifications
+                  </button>
                 </div>
               </div>
             )}
