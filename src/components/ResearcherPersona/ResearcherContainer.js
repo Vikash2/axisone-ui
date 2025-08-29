@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import ResearcherDashboard from './ResearcherDashboard';
 import MyProjects from './MyProjects';
@@ -17,6 +17,7 @@ function ResearcherContainer() {
   const location = useLocation();
   const [currentView, setCurrentView] = useState(getViewFromPath(location.pathname));
   const [darkMode, setDarkMode] = useState(false);
+  const contentAreaRef = useRef(null);
 
   // Initialize dark mode based on user preference or system preference
   useEffect(() => {
@@ -59,6 +60,42 @@ function ResearcherContainer() {
   useEffect(() => {
     setCurrentView(getViewFromPath(location.pathname));
   }, [location.pathname]);
+
+  // Scroll to top when view changes
+  useEffect(() => {
+    const scrollToTop = () => {
+      try {
+        // Try smooth scroll on content area first
+        if (contentAreaRef && contentAreaRef.current) {
+          contentAreaRef.current.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+          // Also try immediate scroll as backup
+          contentAreaRef.current.scrollTop = 0;
+        }
+        
+        // Fallback to window scroll
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+        // Also try immediate scroll as backup
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      } catch (error) {
+        // If all else fails, try direct assignment
+        if (contentAreaRef && contentAreaRef.current) {
+          contentAreaRef.current.scrollTop = 0;
+        }
+        window.scrollY = 0;
+      }
+    };
+
+    // Small delay to ensure content is rendered
+    const timeoutId = setTimeout(scrollToTop, 100);
+    return () => clearTimeout(timeoutId);
+  }, [currentView]);
 
   // Apply dark mode class to document
   useEffect(() => {
@@ -128,7 +165,7 @@ function ResearcherContainer() {
     return (
     <div className="flex min-h-screen bg-gradient-to-br from-gray-50/50 via-white to-blue-50/30 dark:from-gray-900/50 dark:via-gray-900 dark:to-gray-800/30">
       {/* Sidebar */}
-      <ResearcherSidebar currentView={currentView} setCurrentView={setCurrentView} />
+      <ResearcherSidebar currentView={currentView} setCurrentView={setCurrentView} contentAreaRef={contentAreaRef} />
       
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-h-screen">
@@ -136,7 +173,7 @@ function ResearcherContainer() {
         <ResearcherHeader darkMode={darkMode} setDarkMode={setDarkMode} setCurrentView={setCurrentView} />
         
         {/* Content Area - Added padding-top for fixed header */}
-        <div className="flex-1 overflow-auto bg-gradient-to-br from-gray-50/30 to-blue-50/20 dark:from-gray-900/30 dark:to-gray-800/20 pt-16">
+        <div ref={contentAreaRef} className="flex-1 overflow-auto bg-gradient-to-br from-gray-50/30 to-blue-50/20 dark:from-gray-900/30 dark:to-gray-800/20 pt-16">
           {renderContent()}
         </div>
         
