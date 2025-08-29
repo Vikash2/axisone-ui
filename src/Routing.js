@@ -52,6 +52,7 @@ const RoutingComponent = () => {
           <Route path="/researcher-support" element={<ResearcherContainer />} />
           <Route path="/researcher-help" element={<ResearcherContainer />} />
           <Route path="/researcher-project-detail" element={<ResearcherContainer />} />
+          <Route path="/researcher-settings" element={<ResearcherContainer />} />
 
           {/* Catch-all fallback */}
           <Route path="*" element={<Navigate to="/" replace />} />
