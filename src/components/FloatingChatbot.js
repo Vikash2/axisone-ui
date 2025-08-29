@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageCircle, X, Send, Sparkles, Bot } from 'lucide-react';
+import { MessageCircle, X, Send, Sparkles, Bot, Headphones } from 'lucide-react';
 
 function FloatingChatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -8,6 +8,11 @@ function FloatingChatbot() {
   ]);
   const [inputValue, setInputValue] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+
+  // Check if current page is a researcher persona page
+  const isResearcherPage = () => {
+    return window.location.pathname.includes('researcher');
+  };
 
   const toggleChat = () => {
     setIsOpen(!isOpen);
@@ -150,7 +155,11 @@ function FloatingChatbot() {
           {!isOpen && (
             <div className="absolute -top-2 -right-2 w-5 h-5 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></div>
           )}
-          <Bot className="w-6 h-6 text-white" />
+          {isResearcherPage() ? (
+            <Headphones className="w-6 h-6 text-white" />
+          ) : (
+            <Bot className="w-6 h-6 text-white" />
+          )}
         </button>
       </div>
     </div>

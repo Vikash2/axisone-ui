@@ -55,6 +55,7 @@ const RoutingComponent = () => {
           <Route path="/researcher-help" element={<ResearcherContainer />} />
           <Route path="/researcher-project-detail" element={<ResearcherContainer />} />
           <Route path="/researcher-settings" element={<ResearcherContainer />} />
+          <Route path="/researcher-notifications" element={<ResearcherContainer />} />
 
           {/* Admin Dashboard Routes - Each section has its own route */}
           <Route path="/admin-dashboard" element={<AdminContainer />} />

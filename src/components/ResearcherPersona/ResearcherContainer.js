@@ -10,6 +10,8 @@ import MyTeam from './MyTeam';
 import Profile from './Profile';
 import NewRequest from './NewRequest';
 import Settings from './Settings';
+import Support from './Support';
+import ResearcherNotification from './ResearcherNotification';
 
 function ResearcherContainer() {
   const location = useLocation();
@@ -91,6 +93,7 @@ function ResearcherContainer() {
     if (path.includes('researcher-profile')) return 'profile';
     if (path.includes('researcher-settings')) return 'settings';
     if (path.includes('researcher-support')) return 'support';
+    if (path.includes('researcher-notifications')) return 'notifications';
     if (path.includes('researcher-project-detail')) return 'projectDetail';
     return 'dashboard'; // Default view
   }
@@ -112,6 +115,10 @@ function ResearcherContainer() {
         return <Settings />;
       case 'newRequest':
         return <NewRequest />;
+      case 'support':
+        return <Support />;
+      case 'notifications':
+        return <ResearcherNotification />;
       // Add other cases as components are developed
       default:
         return <ResearcherDashboard darkMode={darkMode} />;

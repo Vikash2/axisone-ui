@@ -293,72 +293,71 @@ function MyProjects() {
       <div>
               {/* Filter Tabs with Search Field and White Background */}
       <div className="mb-6 bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
-        <div className="flex flex-col justify-between gap-4">
-          <div className="flex items-center space-x-3">
-            {/* Search Field */}
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-500" />
-              <input
-                type="text"
-                placeholder="Search projects..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 pr-4 py-2.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-lg text-sm text-slate-700 dark:text-slate-300 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors min-w-[200px]"
-              />
-            </div>
-
-            {/* Tab Buttons Container with Light Grey Background */}
-            <div className="flex items-center space-x-2 bg-slate-100 dark:bg-slate-700 rounded-lg p-1">
-              {/* All Projects Button */}
-              <button 
-                onClick={() => setFilterStatus('All Projects')}
-                className={`flex items-center px-4 py-2.5 ${filterStatus === 'All Projects' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800'} rounded-lg text-sm font-medium transition-colors`}
-              >
-                <Filter className="w-4 h-4 mr-2" />
-                <span>All Projects</span>
-                <span className={`ml-2 ${filterStatus === 'All Projects' ? 'bg-white/20' : 'bg-slate-200 dark:bg-slate-600'} px-2 py-0.5 text-xs rounded-full`}>24</span>
-              </button>
-              
-              {/* Active Button */}
-              <button 
-                onClick={() => setFilterStatus('Active')}
-                className={`flex items-center px-4 py-2.5 ${filterStatus === 'Active' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800'} rounded-lg text-sm font-medium transition-colors`}
-              >
-                <span>Active</span>
-                <span className={`ml-2 ${filterStatus === 'Active' ? 'bg-white/20' : 'bg-slate-200 dark:bg-slate-600'} px-2 py-0.5 text-xs rounded-full`}>12</span>
-              </button>
-              
-              {/* Pending Button */}
-              <button 
-                onClick={() => setFilterStatus('Pending')}
-                className={`flex items-center px-4 py-2.5 ${filterStatus === 'Pending' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800'} rounded-lg text-sm font-medium transition-colors`}
-              >
-                <Clock className="w-4 h-4 mr-2" />
-                <span>Pending</span>
-                <span className={`ml-2 ${filterStatus === 'Pending' ? 'bg-white/20' : 'bg-slate-200 dark:bg-slate-600'} px-2 py-0.5 text-xs rounded-full`}>8</span>
-              </button>
-              
-              {/* Completed Button */}
-              <button 
-                onClick={() => setFilterStatus('Completed')}
-                className={`flex items-center px-4 py-2.5 ${filterStatus === 'Completed' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-800'} rounded-lg text-sm font-medium transition-colors`}
-              >
-                <CheckCircle className="w-4 h-4 mr-2" />
-                <span>Completed</span>
-                <span className={`ml-2 ${filterStatus === 'Completed' ? 'bg-white/20' : 'bg-slate-200 dark:bg-slate-600'} px-2 py-0.5 text-xs rounded-full`}>4</span>
-              </button>
-            </div>
+        <div className="flex items-center space-x-4">
+          {/* Left: Search Field */}
+          <div className="relative flex-1 max-w-md">
+            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-slate-400 dark:text-slate-400" />
+            <input
+              type="text"
+              placeholder="Search projects by name, description, or collaborator..."
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              className="pl-10 pr-4 py-2.5 bg-slate-100 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg text-sm text-slate-700 dark:text-white placeholder-slate-400 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors w-full"
+            />
           </div>
-          
+
+          {/* Center: Tab Buttons Container with Background */}
+          <div className="flex items-center space-x-1 bg-slate-100 dark:bg-slate-700 rounded-lg p-1">
+            {/* All Projects Button */}
+            <button 
+              onClick={() => setFilterStatus('All Projects')}
+              className={`flex items-center px-4 py-2 ${filterStatus === 'All Projects' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-600'} rounded-lg text-xs font-medium transition-colors whitespace-nowrap`}
+            >
+              <Filter className="w-4 h-4 mr-2" />
+              <span>All Projects</span>
+              <span className={`ml-2 ${filterStatus === 'All Projects' ? 'bg-white/20' : 'bg-slate-200 dark:bg-slate-600'} px-2 py-0.5 text-xs rounded-full`}>24</span>
+            </button>
+            
+            {/* Active Button */}
+            <button 
+              onClick={() => setFilterStatus('Active')}
+              className={`flex items-center px-4 py-2 ${filterStatus === 'Active' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-600'} rounded-lg text-xs font-medium transition-colors whitespace-nowrap`}
+            >
+              <Activity className="w-4 h-4 mr-2" />
+              <span>Active</span>
+              <span className={`ml-2 ${filterStatus === 'Active' ? 'bg-white/20' : 'bg-slate-200 dark:bg-slate-600'} px-2 py-0.5 text-xs rounded-full`}>12</span>
+            </button>
+            
+            {/* Pending Button */}
+            <button 
+              onClick={() => setFilterStatus('Pending')}
+              className={`flex items-center px-4 py-2 ${filterStatus === 'Pending' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-600'} rounded-lg text-xs font-medium transition-colors whitespace-nowrap`}
+            >
+              <Clock className="w-4 h-4 mr-2" />
+              <span>Pending</span>
+              <span className={`ml-2 ${filterStatus === 'Pending' ? 'bg-white/20' : 'bg-slate-200 dark:bg-slate-600'} px-2 py-0.5 text-xs rounded-full`}>8</span>
+            </button>
+            
+            {/* Completed Button */}
+            <button 
+              onClick={() => setFilterStatus('Completed')}
+              className={`flex items-center px-4 py-2 ${filterStatus === 'Completed' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-600'} rounded-lg text-xs font-medium transition-colors whitespace-nowrap`}
+            >
+              <CheckCircle className="w-4 h-4 mr-2" />
+              <span>Completed</span>
+              <span className={`ml-2 ${filterStatus === 'Completed' ? 'bg-white/20' : 'bg-slate-200 dark:bg-slate-600'} px-2 py-0.5 text-xs rounded-full`}>4</span>
+            </button>
+          </div>
+
+          {/* Right: Sort Dropdown and View Mode Toggle */}
           <div className="flex items-center space-x-3">
             {/* Sort Dropdown */}
             <div ref={dropdownRef} className="relative flex items-center">
-              <span className="text-sm text-slate-500 dark:text-slate-400 mr-2">Sort by</span>
               <button 
                 onClick={() => setSortDropdownOpen(!sortDropdownOpen)}
-                className="flex items-center space-x-1 px-3 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-600 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
+                className="flex items-center space-x-1 px-3 py-2 bg-slate-100 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg text-xs text-slate-700 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors whitespace-nowrap"
               >
-                <span>{sortBy}</span>
+                <span>Sort by {sortBy}</span>
                 <ChevronDown className={`w-4 h-4 ml-2 transition-transform ${sortDropdownOpen ? 'rotate-180' : ''}`} />
               </button>
               
@@ -388,15 +387,15 @@ function MyProjects() {
             </div>
             
             {/* View Mode Toggle */}
-            <div className="flex">
+            <div className="flex space-x-1">
               <button 
-                className={`w-10 h-10 flex items-center justify-center rounded-lg ${viewMode === 'grid' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-600'} transition-colors`}
+                className={`w-10 h-10 flex items-center justify-center rounded-lg ${viewMode === 'grid' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-600'} transition-colors`}
                 onClick={() => setViewMode('grid')}
               >
                 <Grid className="w-5 h-5" />
               </button>
               <button 
-                className={`w-10 h-10 flex items-center justify-center rounded-lg ml-2 ${viewMode === 'list' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-600'} transition-colors`}
+                className={`w-10 h-10 flex items-center justify-center rounded-lg ${viewMode === 'list' ? 'bg-blue-600 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 border border-slate-300 dark:border-slate-600'} transition-colors`}
                 onClick={() => setViewMode('list')}
               >
                 <List className="w-5 h-5" />
