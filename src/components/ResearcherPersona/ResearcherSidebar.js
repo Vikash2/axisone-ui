@@ -11,7 +11,7 @@ import {
   Microscope
 } from 'lucide-react';
 
-function ResearcherSidebar({ currentView, setCurrentView }) {
+function ResearcherSidebar({ currentView, setCurrentView, contentAreaRef }) {
   const navigate = useNavigate();
 
   const menuItems = [
@@ -24,8 +24,43 @@ function ResearcherSidebar({ currentView, setCurrentView }) {
   ];
 
   const handleNavigation = (item) => {
+    // Set the new view first
     setCurrentView(item.id);
     navigate(item.path);
+    
+    // Scroll to top with multiple fallbacks
+    const scrollToTop = () => {
+      try {
+        // Try scrolling the content area ref first
+        if (contentAreaRef && contentAreaRef.current) {
+          contentAreaRef.current.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+          });
+          // Immediate backup
+          contentAreaRef.current.scrollTop = 0;
+        }
+        
+        // Fallback: scroll the window
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+        // Immediate backup
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      } catch (error) {
+        // Final fallback
+        if (contentAreaRef && contentAreaRef.current) {
+          contentAreaRef.current.scrollTop = 0;
+        }
+      }
+    };
+    
+    // Use requestAnimationFrame for better timing
+    requestAnimationFrame(() => {
+      setTimeout(scrollToTop, 50);
+    });
   };
 
   return (
