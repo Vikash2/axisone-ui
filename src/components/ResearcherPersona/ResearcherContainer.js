@@ -10,6 +10,7 @@ import MyTeam from './MyTeam';
 import Profile from './Profile';
 import NewRequest from './NewRequest';
 import Settings from './Settings';
+import Support from './Support';
 
 function ResearcherContainer() {
   const location = useLocation();
@@ -112,6 +113,8 @@ function ResearcherContainer() {
         return <Settings />;
       case 'newRequest':
         return <NewRequest />;
+      case 'support':
+        return <Support />;
       // Add other cases as components are developed
       default:
         return <ResearcherDashboard darkMode={darkMode} />;
