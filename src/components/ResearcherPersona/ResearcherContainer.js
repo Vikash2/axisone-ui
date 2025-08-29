@@ -9,6 +9,7 @@ import Footer from "../Footer";
 import MyTeam from './MyTeam';
 import Profile from './Profile';
 import NewRequest from './NewRequest';
+import Settings from './Settings';
 
 function ResearcherContainer() {
   const location = useLocation();
@@ -52,6 +53,11 @@ function ResearcherContainer() {
     };
   }, []);
 
+  // Update currentView when location changes
+  useEffect(() => {
+    setCurrentView(getViewFromPath(location.pathname));
+  }, [location.pathname]);
+
   // Apply dark mode class to document
   useEffect(() => {
     if (darkMode) {
@@ -83,8 +89,8 @@ function ResearcherContainer() {
     if (path.includes('researcher-nearby-labs')) return 'nearbyLabs';
     if (path.includes('researcher-my-team')) return 'myTeam';
     if (path.includes('researcher-profile')) return 'profile';
+    if (path.includes('researcher-settings')) return 'settings';
     if (path.includes('researcher-support')) return 'support';
-    if (path.includes('researcher-help')) return 'help';
     if (path.includes('researcher-project-detail')) return 'projectDetail';
     return 'dashboard'; // Default view
   }
@@ -102,6 +108,8 @@ function ResearcherContainer() {
         return <MyTeam />;
       case 'profile':
         return <Profile />;
+      case 'settings':
+        return <Settings />;
       case 'newRequest':
         return <NewRequest />;
       // Add other cases as components are developed
@@ -118,7 +126,7 @@ function ResearcherContainer() {
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-h-screen">
         {/* Header - Only on the right side */}
-        <ResearcherHeader darkMode={darkMode} setDarkMode={setDarkMode} />
+        <ResearcherHeader darkMode={darkMode} setDarkMode={setDarkMode} setCurrentView={setCurrentView} />
         
         {/* Content Area - Added padding-top for fixed header */}
         <div className="flex-1 overflow-auto bg-gradient-to-br from-gray-50/30 to-blue-50/20 dark:from-gray-900/30 dark:to-gray-800/20 pt-16">

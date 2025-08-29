@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   Search, 
   Bell, 
@@ -13,7 +14,8 @@ import {
 } from 'lucide-react';
 import DarkModeToggle from '../DarkModeToggle';
 
-function ResearcherHeader({ darkMode, setDarkMode }) {
+function ResearcherHeader({ darkMode, setDarkMode, setCurrentView }) {
+  const navigate = useNavigate();
   const [localDarkMode, setLocalDarkMode] = useState(darkMode);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
@@ -53,6 +55,24 @@ function ResearcherHeader({ darkMode, setDarkMode }) {
       read: true
     }
   ];
+
+  // Navigation handlers
+  const handleViewProfile = () => {
+    navigate('/researcher-profile');
+    if (setCurrentView) setCurrentView('profile');
+    setShowUserDropdown(false);
+  };
+
+  const handleSettings = () => {
+    navigate('/researcher-settings');
+    if (setCurrentView) setCurrentView('settings');
+    setShowUserDropdown(false);
+  };
+
+  const handleLogout = () => {
+    navigate('/');
+    setShowUserDropdown(false);
+  };
 
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -157,40 +177,20 @@ function ResearcherHeader({ darkMode, setDarkMode }) {
             
             {/* User Dropdown */}
             {showUserDropdown && (
-              <div className="absolute right-0 mt-2 w-64 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
-                <div className="p-4 border-b border-slate-200 dark:border-slate-700">
-                  <div className="flex items-center space-x-3">
-                    <div className="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center text-white font-semibold shadow-sm">
-                      {userData.avatar}
-                    </div>
-                    <div>
-                      <p className="font-semibold text-slate-900 dark:text-white">{userData.name}</p>
-                      <p className="text-sm text-slate-500 dark:text-slate-400">{userData.email}</p>
-                    </div>
-                  </div>
-                </div>
-                <div className="p-2">
-                  <button className="w-full flex items-center space-x-3 px-3 py-2 text-left rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors">
-                    <User className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                    <span className="text-sm text-slate-700 dark:text-slate-200">My Profile</span>
+              <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-gray-900 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+                <div className="py-1">
+                  <button onClick={handleViewProfile} className="w-full flex items-center space-x-3 px-4 py-2.5 text-left hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                    <User className="w-4 h-4 text-gray-500 dark:text-gray-400" />
+                    <span className="text-sm text-gray-700 dark:text-gray-200">View Profile</span>
                   </button>
-                  <button className="w-full flex items-center space-x-3 px-3 py-2 text-left rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors">
-                    <Settings className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                    <span className="text-sm text-slate-700 dark:text-slate-200">Account Settings</span>
+                  <button onClick={handleSettings} className="w-full flex items-center space-x-3 px-4 py-2.5 text-left hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                    <Settings className="w-4 h-4 text-gray-500 dark:text-gray-400" />
+                    <span className="text-sm text-gray-700 dark:text-gray-200">Settings</span>
                   </button>
-                  <button className="w-full flex items-center space-x-3 px-3 py-2 text-left rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors">
-                    <MessageSquare className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                    <span className="text-sm text-slate-700 dark:text-slate-200">Messages</span>
-                  </button>
-                  <button className="w-full flex items-center space-x-3 px-3 py-2 text-left rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors">
-                    <HelpCircle className="w-4 h-4 text-slate-500 dark:text-slate-400" />
-                    <span className="text-sm text-slate-700 dark:text-slate-200">Help & Support</span>
-                  </button>
-                </div>
-                <div className="p-2 border-t border-slate-200 dark:border-slate-700">
-                  <button className="w-full flex items-center space-x-3 px-3 py-2 text-left rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700/50 transition-colors text-red-600 dark:text-red-400">
-                    <LogOut className="w-4 h-4" />
-                    <span className="text-sm font-medium">Logout</span>
+                  <hr className="border-gray-200 dark:border-gray-700 my-1" />
+                  <button onClick={handleLogout} className="w-full flex items-center space-x-3 px-4 py-2.5 text-left hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                    <LogOut className="w-4 h-4 text-red-500" />
+                    <span className="text-sm text-red-600 dark:text-red-400">Logout</span>
                   </button>
                 </div>
               </div>

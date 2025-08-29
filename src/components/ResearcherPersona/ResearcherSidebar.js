@@ -6,13 +6,8 @@ import {
   PlusCircle,
   MapPin,
   Users,
-  HelpCircle,
   LifeBuoy,
   LogOut,
-  User,
-  Shield,
-  CheckCircle,
-  Settings,
   Microscope
 } from 'lucide-react';
 
@@ -25,9 +20,7 @@ function ResearcherSidebar({ currentView, setCurrentView }) {
     { id: 'newRequest', label: 'New Request', icon: PlusCircle, path: '/researcher-new-request' },
     { id: 'nearbyLabs', label: 'Nearby Labs', icon: MapPin, path: '/researcher-nearby-labs' },
     { id: 'myTeam', label: 'My Team', icon: Users, path: '/researcher-my-team' },
-    { id: 'profile', label: 'Profile', icon: User, path: '/researcher-profile' },
     { id: 'support', label: 'Support', icon: LifeBuoy, path: '/researcher-support' },
-    { id: 'help', label: 'Help', icon: HelpCircle, path: '/researcher-help' },
   ];
 
   const handleNavigation = (item) => {
@@ -84,19 +77,8 @@ function ResearcherSidebar({ currentView, setCurrentView }) {
         </nav>
       </div>
 
-      {/* Trust Icons - As per .cursorrules */}
+      {/* Logout Section */}
       <div className="p-8 border-t border-gray-100/60 dark:border-gray-800/60">
-        <div className="flex items-center justify-center space-x-2 mb-3">
-          <div className="bg-green-50 dark:bg-green-500/20 px-2 py-1 rounded-lg flex items-center">
-            <CheckCircle className="w-3 h-3 text-green-600 dark:text-green-300 mr-1" />
-            <span className="text-xs font-medium text-green-600 dark:text-green-300">Verified</span>
-          </div>
-          <div className="bg-blue-50 dark:bg-blue-500/20 px-2 py-1 rounded-lg flex items-center">
-            <Shield className="w-3 h-3 text-blue-600 dark:text-blue-300 mr-1" />
-            <span className="text-xs font-medium text-blue-600 dark:text-blue-300">Secure</span>
-          </div>
-        </div>
-
         {/* Logout Button */}
         <button className="w-full flex items-center space-x-4 px-5 py-4 rounded-2xl transition-all duration-300 text-gray-600 dark:text-gray-400 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50/70 dark:hover:bg-red-900/20 group">
           <LogOut className="w-5 h-5 text-gray-400 dark:text-gray-500 group-hover:text-red-500 dark:group-hover:text-red-400 transition-all duration-300 group-hover:scale-105" />
