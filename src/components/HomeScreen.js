@@ -53,7 +53,7 @@ function HomeScreen() {
   const testimonials = [
     {
       id: 1,
-      text: "AxisOne transformed how we collaborate. What used to take weeks now happens in days.",
+      text: "AxisOne transformed our collaboration. Weeks reduced to days.",
       author: "Dr. Sarah Chen",
       position: "Principal Researcher, Stanford",
       initials: "SC",
@@ -61,7 +61,7 @@ function HomeScreen() {
     },
     {
       id: 2,
-      text: "The platform's AI matching saved us months of searching for the right expertise.",
+      text: "AI matching found perfect expertise instantly.",
       author: "Dr. Michael Rodriguez",
       position: "Lab Director, MIT",
       initials: "MR",
@@ -69,7 +69,7 @@ function HomeScreen() {
     },
     {
       id: 3,
-      text: "Seamless integration with our existing workflows. Highly recommended!",
+      text: "Seamless workflow integration. Highly recommended!",
       author: "Dr. Emily Watson",
       position: "Research Scientist, Harvard",
       initials: "EW",
@@ -77,7 +77,7 @@ function HomeScreen() {
     },
     {
       id: 4,
-      text: "Outstanding platform that connects researchers worldwide. The AI recommendations are incredibly accurate.",
+      text: "Outstanding platform with accurate AI recommendations.",
       author: "Dr. James Anderson",
       position: "Senior Scientist, Oxford",
       initials: "JA",
@@ -85,7 +85,7 @@ function HomeScreen() {
     },
     {
       id: 5,
-      text: "AxisOne has revolutionized our research workflow. We've increased our collaboration efficiency by 300%.",
+      text: "Revolutionary workflow. 300% efficiency increase.",
       author: "Dr. Lisa Zhang",
       position: "Research Director, Caltech",
       initials: "LZ",
@@ -93,7 +93,7 @@ function HomeScreen() {
     },
     {
       id: 6,
-      text: "The quality of lab matches is exceptional. We found our perfect research partners within days.",
+      text: "Found perfect research partners within days.",
       author: "Dr. Robert Kim",
       position: "Principal Investigator, Yale",
       initials: "RK",
@@ -229,7 +229,7 @@ function HomeScreen() {
       <Header darkMode={darkMode} setDarkMode={setDarkMode} />
 
       {/* Hero Section with Apple-inspired Glassmorphism */}
-      <section className="relative py-16 lg:py-24 overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900/50 dark:via-gray-900 dark:to-gray-800/30">
+      <section className="relative py-8 lg:py-12 overflow-hidden bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-900/50 dark:via-gray-900 dark:to-gray-800/30">
         {/* Video Background */}
         <div className="absolute inset-0 z-0">
           <video
@@ -238,13 +238,13 @@ function HomeScreen() {
             loop
             muted
             playsInline
-            className="absolute inset-0 w-full h-full object-cover opacity-60 dark:opacity-40"
+            className="absolute inset-0 w-full h-full object-cover opacity-60 dark:opacity-50"
           >
             <source src={'/network.webm'} type="video/webm" />
             Your browser does not support the video tag.
           </video>
           {/* Video overlay gradient - lighter for better video visibility */}
-          <div className="absolute inset-0 bg-gradient-to-br from-white/70 via-blue-50/60 to-indigo-50/70 dark:from-gray-900/70 dark:via-gray-800/60 dark:to-gray-700/70"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-white/70 via-blue-50/60 to-indigo-50/70 dark:from-black/60 dark:via-gray-900/50 dark:to-black/60"></div>
         </div>
         
         {/* Animated background elements */}
@@ -284,12 +284,12 @@ function HomeScreen() {
               <div className="absolute -top-10 -left-10 w-64 h-64 bg-blue-400/10 dark:bg-blue-500/20 rounded-full filter blur-3xl"></div>
               
               <div className="relative">
-                <h1 className="text-4xl lg:text-5xl xl:text-6xl font-bold text-slate-900 dark:text-white leading-tight tracking-tight drop-shadow-sm dark:drop-shadow-lg">
-                Connect Research with
-                  <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 drop-shadow-none"> World-Class Labs</span>
-              </h1>
+                <h1 className="text-3xl lg:text-4xl xl:text-5xl font-bold text-slate-900 dark:text-white leading-tight tracking-tight drop-shadow-sm dark:drop-shadow-lg">
+                  <span className="block">Connect Research with</span>
+                  <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 drop-shadow-none">World-Class Labs</span>
+                </h1>
               
-                <p className="text-lg text-slate-700 dark:text-slate-200 leading-relaxed max-w-2xl mt-6 drop-shadow-sm backdrop-blur-sm bg-white/20 dark:bg-gray-900/20 p-4 rounded-lg border border-white/30 dark:border-gray-700/30">
+                <p className="text-lg text-slate-700 dark:text-slate-200 leading-relaxed max-w-2xl mt-6 drop-shadow-sm">
                 Discover laboratories, collaborate with experts, and accelerate breakthroughs.
               </p>
               </div>
@@ -299,7 +299,7 @@ function HomeScreen() {
                 <Link to="/researcher-dashboard" className="px-6 py-3 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-medium transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 backdrop-blur-sm inline-flex items-center">
                   <span>Get Started</span>
                 </Link>
-                <button className="px-6 py-3 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm text-slate-900 dark:text-white rounded-xl font-medium border border-white/20 dark:border-slate-700/50 hover:bg-white dark:hover:bg-slate-700 transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105">
+                <button className="px-6 py-3 bg-transparent text-blue-600 dark:text-blue-400 rounded-xl font-medium border-2 border-blue-600 dark:border-blue-400 hover:bg-white hover:text-blue-600 dark:hover:bg-white dark:hover:text-blue-600 transition-all duration-300 shadow-md hover:shadow-lg hover:scale-105">
                   <span>Join Network</span>
                 </button>
               </div>
@@ -311,7 +311,7 @@ function HomeScreen() {
               <div className="absolute -top-10 -right-10 w-64 h-64 bg-indigo-400/20 dark:bg-indigo-500/30 rounded-full filter blur-3xl"></div>
               
               {/* Apple-inspired glassmorphic card */}
-              <div className="relative backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 overflow-hidden transition-all duration-300 hover:shadow-glass-strong dark:hover:shadow-glass-strong-dark">
+              <div className="relative backdrop-blur-xl bg-white/70 dark:bg-gray-800/20 rounded-2xl shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/20 overflow-hidden transition-all duration-300 hover:shadow-glass-strong dark:hover:shadow-glass-strong-dark">
                 <div className="bg-gradient-to-br from-blue-50/90 to-indigo-50/90 dark:from-gray-800/95 dark:to-gray-900/95 backdrop-blur-sm px-5 py-4 border-b border-white/20 dark:border-gray-700/30">
                   <div className="flex items-center space-x-3">
                     <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 dark:from-blue-400 dark:to-indigo-500 rounded-lg flex items-center justify-center shadow-md">
@@ -346,7 +346,7 @@ function HomeScreen() {
                   </div>
                   
                   {/* Chat interface with modern minimal design */}
-                  <div className="mt-5 bg-white/90 dark:bg-gray-800/90 backdrop-blur-md p-5 rounded-xl border border-white/30 dark:border-gray-700/30 shadow-glass dark:shadow-glass-dark">
+                  <div className="mt-5 bg-white/90 dark:bg-gray-800/30 backdrop-blur-md p-5 rounded-xl border border-white/30 dark:border-gray-700/20 shadow-glass dark:shadow-glass-dark">
                     {/* Progress dots */}
                     <div className="flex items-center justify-center mb-5">
                       <div className="flex space-x-2">
@@ -400,7 +400,7 @@ function HomeScreen() {
                     
                     {/* Show typing indicator or response - simplified without bubble transition */}
                     {(isAssistantTyping || assistantResponse) && (
-                      <div className="mt-5 p-4 bg-blue-50/90 dark:bg-blue-900/30 backdrop-blur-md rounded-xl border border-blue-100/50 dark:border-blue-800/30 shadow-sm">
+                      <div className="mt-5 p-4 bg-blue-50/90 dark:bg-blue-900/20 backdrop-blur-md rounded-xl border border-blue-100/50 dark:border-blue-800/20 shadow-sm">
                         <div className="flex items-start space-x-3">
                           <div className="w-8 h-8 bg-gradient-to-br from-blue-600 to-indigo-600 dark:from-blue-500 dark:to-indigo-500 rounded-full flex items-center justify-center mt-0.5 shadow-md">
                             <Sparkles className="w-4 h-4 text-white" />
@@ -423,37 +423,33 @@ function HomeScreen() {
             </div>
           </div>
           
-          {/* Standalone Verified Badge */}
-          <div className="mt-12 mb-8 flex justify-center">
-            <div className="animate-shine-border text-white px-8 py-3.5 rounded-full text-base font-bold shadow-2xl flex items-center space-x-3 transform hover:scale-110 transition-all duration-300 shadow-emerald-500/25">
-              <div className="relative">
-                <Shield className="w-7 h-7 text-white drop-shadow-lg" />
-                <Check className="w-4 h-4 text-white absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 stroke-2" />
-              </div>
-              <span className="tracking-wide">VERIFIED</span>
-            </div>
+
+          
+          {/* Horizontal Separator */}
+          <div className="mt-12 mb-8">
+            <div className="w-full h-px bg-gray-200/30 dark:bg-gray-600/20"></div>
           </div>
           
           {/* Stats Cards moved into hero section */}
-          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Stats Cards with consistent glassmorphic design */}
             {[
               {
-                icon: <Globe className="w-6 h-6 text-blue-600 dark:text-blue-400" />,
+                icon: <Globe className="w-4 h-4 text-blue-600 dark:text-blue-400" />,
                 bgColor: "bg-blue-100 dark:bg-blue-900/30",
                 title: "500+",
                 subtitle: "Global Labs",
                 description: "Certified worldwide"
               },
               {
-                icon: <Zap className="w-6 h-6 text-indigo-600 dark:text-indigo-400" />,
+                icon: <Zap className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />,
                 bgColor: "bg-indigo-100 dark:bg-indigo-900/30",
                 title: "AI",
                 subtitle: "Smart Matching",
                 description: "Instant connections"
               },
               {
-                icon: <BadgeCheck className="w-6 h-6 text-green-600 dark:text-green-400" />,
+                icon: <BadgeCheck className="w-4 h-4 text-green-600 dark:text-green-400" />,
                 bgColor: "bg-green-100 dark:bg-green-900/30",
                 title: "100%",
                 subtitle: "Secure",
@@ -462,26 +458,34 @@ function HomeScreen() {
             ].map((stat, index) => (
               <div 
                 key={index}
-                className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 flex flex-col items-center text-center transform hover:scale-105 hover:shadow-glass-strong dark:hover:shadow-glass-strong-dark transition-all duration-300"
+                className="backdrop-blur-lg bg-white dark:bg-gray-800/80 rounded-2xl p-5 shadow-glass dark:shadow-glass-dark flex flex-col items-center text-center transform hover:-translate-y-2 hover:shadow-glass-strong dark:hover:shadow-glass-strong-dark transition-all duration-300"
               >
-                <div className={`w-14 h-14 ${stat.bgColor} rounded-full flex items-center justify-center mb-5 shadow-md`}>
+                <div className={`w-8 h-8 ${stat.bgColor} rounded-lg flex items-center justify-center mb-3 shadow-md`}>
                   {stat.icon}
                 </div>
-                <h3 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{stat.title}</h3>
-                <p className="text-base font-medium text-slate-700 dark:text-slate-300">{stat.subtitle}</p>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{stat.description}</p>
+                <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-1">{stat.title}</h3>
+                <p className="text-sm font-medium text-slate-700 dark:text-slate-300">{stat.subtitle}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{stat.description}</p>
               </div>
             ))}
+          </div>
+          
+          {/* Verified Badge moved below cards */}
+          <div className="mt-8 mb-4 flex justify-center">
+            <div className="animate-shine-border text-white px-8 py-3.5 rounded-full text-base font-bold shadow-2xl flex items-center space-x-3 transform hover:scale-110 transition-all duration-300 shadow-emerald-500/25">
+              <div className="relative">
+                <Shield className="w-7 h-7 text-white drop-shadow-lg" />
+                <Check className="w-4 h-4 text-white absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 stroke-2" />
+              </div>
+              <span className="tracking-wide">VERIFIED</span>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Choose Your Path Section with glassmorphic cards */}
-      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-slate-50 to-blue-50/30 dark:from-gray-900 dark:to-gray-800/50">
-        {/* Static background overlay */}
-        <div className="absolute inset-0 bg-white/40 dark:bg-gray-900/60"></div>
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <section className="py-24 relative overflow-hidden bg-white/50 dark:bg-gray-900/50 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-4">
               Choose Your Path
@@ -550,11 +554,8 @@ function HomeScreen() {
       </section>
 
       {/* Why Choose Section with consistent glassmorphic design */}
-      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-slate-50 to-indigo-50 dark:from-gray-900/50 dark:via-gray-900 dark:to-gray-800/30">
-        {/* Static background overlay */}
-        <div className="absolute inset-0 bg-white/40 dark:bg-gray-900/60"></div>
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+      <section className="pt-12 pb-24 relative overflow-hidden bg-white/50 dark:bg-gray-900/50 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-4">
               Why Choose AxisOne?
@@ -606,14 +607,9 @@ function HomeScreen() {
       </section>
 
       {/* Testimonials Section with consistent glassmorphic design */}
-      <section className="py-24 relative overflow-hidden bg-gradient-to-br from-gray-50/50 to-indigo-50/30 dark:from-gray-900 dark:to-gray-800/50"
-        style={{ paddingTop: '6rem', paddingBottom: '6rem' }}
-      >
-        {/* Static background overlay */}
-        <div className="absolute inset-0 bg-white/40 dark:bg-gray-900/60"></div>
-        
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-16">
+      <section className="py-12 relative overflow-hidden bg-gradient-to-r from-blue-50/50 to-indigo-50/50 dark:from-blue-900/20 dark:to-indigo-900/20">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="text-center mb-10">
             <h2 className="text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-4">
               Trusted by Leading Researchers
             </h2>
@@ -631,7 +627,7 @@ function HomeScreen() {
               >
                 {Array.from({ length: totalSlides }, (_, slideIndex) => (
                   <div key={slideIndex} className="w-full flex-shrink-0">
-                    <div className="grid md:grid-cols-3 gap-8 px-8 py-12">
+                    <div className="grid md:grid-cols-3 gap-8 px-8 py-6">
                       {testimonials
                         .slice(slideIndex * 3, slideIndex * 3 + 3)
                         .map((testimonial, index) => (
@@ -639,25 +635,25 @@ function HomeScreen() {
                             key={testimonial.id} 
                             className="backdrop-blur-xl bg-white/70 dark:bg-gray-800/70 rounded-2xl p-8 shadow-glass dark:shadow-glass-dark border border-white/20 dark:border-gray-700/50 transition-all duration-300 hover:shadow-glass-strong dark:hover:shadow-glass-strong-dark hover:-translate-y-1 flex flex-col h-full"
                           >
-                            <div className="flex items-start mb-5">
-                              <div className={`w-12 h-12 ${testimonial.bgColor} rounded-full flex items-center justify-center text-white font-medium text-sm mr-4 shadow-md flex-shrink-0`}>
-                                {testimonial.initials}
-                              </div>
-                              <div>
-                                <h4 className="font-medium text-slate-900 dark:text-white text-lg">{testimonial.author}</h4>
-                                <p className="text-sm text-slate-500 dark:text-slate-400">{testimonial.position}</p>
-                              </div>
-                            </div>
-                            
                             <div className="flex mb-4">
                               {[...Array(5)].map((_, i) => (
                                 <Star key={i} className="w-5 h-5 text-yellow-400 fill-yellow-400" />
                               ))}
                             </div>
                             
-                            <p className="text-slate-600 dark:text-slate-300 italic leading-relaxed flex-grow">
+                            <p className="text-sm text-slate-600 dark:text-slate-300 italic leading-relaxed flex-grow mb-6">
                               "{testimonial.text}"
                             </p>
+
+                            <div className="flex items-center mt-auto">
+                              <div className="w-10 h-8 bg-blue-500 rounded-lg flex items-center justify-center text-white font-medium text-sm mr-4 shadow-md flex-shrink-0">
+                                {testimonial.initials}
+                              </div>
+                              <div>
+                                <h4 className="font-medium text-slate-900 dark:text-white text-base">{testimonial.author}</h4>
+                                <p className="text-xs text-slate-500 dark:text-slate-400">{testimonial.position}</p>
+                              </div>
+                            </div>
                           </div>
                         ))
                       }
@@ -681,8 +677,13 @@ function HomeScreen() {
               ))}
             </div>
           </div>
-          
-          <div className="flex justify-center mt-16">
+        </div>
+      </section>
+
+      {/* Start Research Journey Section */}
+      <section className="py-16 bg-white/50 dark:bg-gray-900/50 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="flex justify-center">
             <button className="px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white rounded-xl font-medium transition-all duration-300 shadow-lg hover:shadow-xl flex items-center space-x-3 group hover:scale-105">
               <span>Start Your Research Journey</span>
               <ArrowRight className="w-5 h-5 transform group-hover:translate-x-1 transition-transform duration-300" />

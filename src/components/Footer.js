@@ -3,9 +3,10 @@ import { Microscope } from 'lucide-react';
 
 function Footer() {
   return (
-    <footer className="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-white py-8 border-t border-slate-200 dark:border-slate-700 mt-auto flex-shrink-0">
+    <footer className="bg-slate-900 dark:bg-black text-white py-8 border-t border-slate-800 dark:border-slate-900 mt-auto flex-shrink-0">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        <div className="flex flex-col lg:flex-row justify-between items-center space-y-8 lg:space-y-0">
+        {/* Top section with brand and links */}
+        <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center space-y-6 lg:space-y-0 mb-8">
           {/* Brand */}
           <div className="flex items-center space-x-4">
             <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg relative group hover:scale-105 transition-transform duration-300">
@@ -13,27 +14,32 @@ function Footer() {
               <Microscope className="w-6 h-6 text-white relative z-10" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-900 dark:text-white">AxisOne</h1>
-              <p className="text-sm text-slate-600 dark:text-slate-400">Research Platform</p>
+              <h1 className="text-xl font-bold text-white">AxisOne</h1>
+              <p className="text-sm text-slate-400">Research Platform</p>
             </div>
           </div>
 
-          {/* Footer Links with hover effect */}
+          {/* Footer Links moved to right */}
           <div className="flex space-x-8">
             {["Privacy", "Terms", "Support"].map((item) => (
               <a 
                 key={item} 
                 href="#" 
-                className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors relative group"
+                className="text-slate-400 hover:text-slate-200 transition-colors relative group"
               >
                 {item}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-500 group-hover:w-full transition-all duration-300"></span>
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-400 group-hover:w-full transition-all duration-300"></span>
               </a>
             ))}
           </div>
+        </div>
 
-          {/* Copyright */}
-          <div className="text-slate-600 dark:text-slate-400 text-sm">
+        {/* Horizontal Separator */}
+        <div className="w-full h-px bg-slate-700 dark:bg-slate-800 mb-6"></div>
+
+        {/* Copyright centered at bottom */}
+        <div className="text-center">
+          <div className="text-slate-500 text-sm">
             © 2025 AxisOne Research Platform. All rights reserved.
           </div>
         </div>
