@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { 
   Home, 
   FileText, 
-  MapPin, 
   Users, 
   Clock, 
   ChevronRight, 
@@ -21,11 +20,10 @@ import {
   MessageSquare,
   CheckCircle2,
   Star,
-  ArrowRight,
-  Award
+  ArrowRight
 } from 'lucide-react';
 
-function ResearcherDashboard({ darkMode }) {
+function LabDashboard({ darkMode }) {
   const [activeTab, setActiveTab] = useState('overview');
   const [expandedRequest, setExpandedRequest] = useState(null);
   const [activeProjectsViewMode, setActiveProjectsViewMode] = useState('grid');
@@ -33,7 +31,6 @@ function ResearcherDashboard({ darkMode }) {
   
   // Pagination states
   const [activeProjectsPage, setActiveProjectsPage] = useState(1);
-  const [nearbyLabsPage, setNearbyLabsPage] = useState(1);
   const [recentRequestsPage, setRecentRequestsPage] = useState(1);
   const [activityPage, setActivityPage] = useState(1);
   
@@ -142,56 +139,7 @@ function ResearcherDashboard({ darkMode }) {
     }
   ];
   
-  const nearbyLabs = [
-    {
-      id: 1,
-      name: 'Mayo Clinic Pathology',
-      location: 'Rochester, MN • 2.3 km',
-      rating: 4.9,
-      specialties: ['Genomics', 'Pathology'],
-      distance: '2.3 km',
-      responseTime: '< 2 hours',
-      activeProjects: 156,
-      verified: true,
-      image: 'https://images.pexels.com/photos/2280549/pexels-photo-2280549.jpeg?auto=compress&cs=tinysrgb&w=400'
-    },
-    {
-      id: 2,
-      name: 'Stanford Genomics Institute',
-      location: 'Stanford, CA • 3,200 km',
-      rating: 4.8,
-      specialties: ['Genomics', 'Bioinformatics'],
-      distance: '3,200 km',
-      responseTime: '< 1 hour',
-      activeProjects: 89,
-      verified: true,
-      image: 'https://images.pexels.com/photos/3735747/pexels-photo-3735747.jpeg?auto=compress&cs=tinysrgb&w=400'
-    },
-    {
-      id: 3,
-      name: 'MIT Proteomics Core',
-      location: 'Cambridge, MA • 4,850 km',
-      rating: 4.9,
-      specialties: ['Mass Spectrometry', 'Proteomics'],
-      distance: '4,850 km',
-      responseTime: '< 3 hours',
-      activeProjects: 42,
-      verified: true,
-      image: 'https://images.pexels.com/photos/3938023/pexels-photo-3938023.jpeg?auto=compress&cs=tinysrgb&w=400'
-    },
-    {
-      id: 4,
-      name: 'Harvard Imaging Core',
-      location: 'Boston, MA • 4,860 km',
-      rating: 4.8,
-      specialties: ['Microscopy', 'Imaging'],
-      distance: '4,860 km',
-      responseTime: '< 4 hours',
-      activeProjects: 28,
-      verified: true,
-      image: 'https://images.pexels.com/photos/3825527/pexels-photo-3825527.jpeg?auto=compress&cs=tinysrgb&w=400'
-    }
-  ];
+
   
   const recentActivity = [
     {
@@ -373,13 +321,13 @@ function ResearcherDashboard({ darkMode }) {
     const StatusIcon = config.icon;
 
     return (
-      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group cursor-pointer overflow-hidden h-[320px] flex flex-col">
+      <div className="bg-white dark:bg-gray-800 rounded-xl border border-gray-100 dark:border-gray-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group cursor-pointer overflow-hidden h-[280px] sm:h-[320px] flex flex-col">
         {/* Colored Strip at Top */}
         <div className={`h-3 w-full ${status === 'active' ? 'bg-gradient-to-r from-green-400 to-blue-500' : status === 'completed' ? 'bg-gradient-to-r from-blue-400 to-indigo-500' : 'bg-gradient-to-r from-amber-400 to-orange-500'}`}></div>
         
-        <div className="p-6 flex flex-col flex-1">
+        <div className="p-4 sm:p-6 flex flex-col flex-1">
           {/* Header with title and status */}
-          <div className="flex items-start justify-between mb-3">
+          <div className="flex items-start justify-between mb-2 sm:mb-3">
             <h3 className="font-semibold text-gray-900 dark:text-white text-sm leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-200 line-clamp-2 flex-1">
               {title}
             </h3>
@@ -524,104 +472,7 @@ function ResearcherDashboard({ darkMode }) {
     );
   };
 
-  const LabCard = ({ name, location, rating, specialties, distance, responseTime, activeProjects, verified, image, index = 0 }) => {
-    // Define different color gradients for variety
-    const colorVariants = [
-      'bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30',
-      'bg-gradient-to-br from-green-50 to-green-100 dark:from-green-900/30 dark:to-green-800/30',
-      'bg-gradient-to-br from-purple-50 to-purple-100 dark:from-purple-900/30 dark:to-purple-800/30',
-      'bg-gradient-to-br from-orange-50 to-orange-100 dark:from-orange-900/30 dark:to-orange-800/30'
-    ];
-    const colorClass = colorVariants[index % colorVariants.length];
-    
-    return (
-      <div className="bg-white dark:bg-gray-800 rounded-xl overflow-hidden border border-gray-100 dark:border-gray-700 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group cursor-pointer h-[320px] flex flex-col">
-        {/* Colored Strip at Top */}
-        <div className={`h-3 w-full ${
-          verified 
-            ? 'bg-gradient-to-r from-green-400 to-blue-500' 
-            : index % 4 === 0
-              ? 'bg-gradient-to-r from-blue-400 to-indigo-500'
-              : index % 4 === 1
-                ? 'bg-gradient-to-r from-purple-400 to-pink-500'
-                : index % 4 === 2
-                  ? 'bg-gradient-to-r from-orange-400 to-red-500'
-                  : 'bg-gradient-to-r from-teal-400 to-cyan-500'
-        }`}></div>
-        
-        {/* Lab Image - Color Strip */}
-        <div className="relative h-32 overflow-hidden">
-          <img 
-            src={image} 
-            alt={name}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-            onError={(e) => {
-              e.target.style.display = 'none';
-              const fallback = e.target.parentNode.querySelector('.fallback');
-              if (fallback) fallback.style.display = 'flex';
-            }}
-          />
-          <div className={`fallback absolute inset-0 w-full h-full ${colorClass} flex items-center justify-center`} style={{ display: 'none' }}>
-            <div className="w-12 h-12 bg-white/80 rounded-xl flex items-center justify-center shadow-lg">
-              <Award className="w-8 h-8 text-blue-600" />
-            </div>
-          </div>
-          {verified && (
-            <div className="absolute top-2 right-2 w-6 h-6 bg-green-500 rounded-full flex items-center justify-center shadow-lg border-2 border-white">
-              <CheckCircle className="w-4 h-4 text-white" />
-            </div>
-          )}
-        </div>
 
-        <div className="p-6 flex flex-col flex-1">
-          <div className="mb-4">
-            <h3 className="font-semibold text-gray-900 dark:text-white text-sm leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300 line-clamp-1">
-              {name}
-            </h3>
-            <div className="flex items-center text-gray-500 dark:text-gray-400 text-sm mt-1">
-              <MapPin className="w-3 h-3 mr-1" />
-              <span className="truncate text-xs">{location} • {distance}</span>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap gap-1 mb-4">
-            {specialties.slice(0, 2).map((specialty, idx) => (
-              <span
-                key={idx}
-                className="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded text-xs font-medium"
-              >
-                {specialty}
-              </span>
-            ))}
-            {specialties.length > 2 && (
-              <span className="px-2 py-1 bg-slate-200 dark:bg-slate-600 text-slate-700 dark:text-slate-300 rounded text-xs font-medium">
-                +{specialties.length - 2}
-              </span>
-            )}
-          </div>
-
-          {/* Time and Activity Info */}
-          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-4">
-            <div className="flex items-center">
-              <Clock className="w-3 h-3 mr-1" />
-              <span>{responseTime}</span>
-            </div>
-            <div className="flex items-center">
-              <Activity className="w-3 h-3 mr-1 text-green-600 dark:text-green-400" />
-              <span>{activeProjects} active</span>
-            </div>
-          </div>
-          
-          {/* Connect Button */}
-          <div className="mt-auto">
-            <button className="w-full py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium hover:shadow-md hover:shadow-blue-500/25 hover:scale-105 transition-all duration-300 ease-in-out">
-              Connect
-            </button>
-          </div>
-        </div>
-      </div>
-    );
-  };
 
   // Tab content rendering functions
   const renderOverview = () => (
@@ -771,67 +622,7 @@ function ResearcherDashboard({ darkMode }) {
     </div>
   );
   
-  const renderNearbyLabs = () => (
-    <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Nearby Labs</h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Discover laboratories in your network</p>
-        </div>
-        <button className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium text-sm flex items-center space-x-1 transition-all duration-300 ease-in-out hover:scale-105 group">
-          <span>Explore All</span>
-          <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
-        </button>
-      </div>
-      
-      <div className="grid grid-cols-2 gap-6">
-        {nearbyLabs.slice((nearbyLabsPage - 1) * 2, nearbyLabsPage * 2).map((lab, index) => (
-          <LabCard 
-            key={lab.id} 
-            index={index}
-            {...lab}
-          />
-        ))}
-              </div>
-              
-      {/* Pagination for Nearby Labs */}
-      <div className="flex justify-center mt-6">
-        <div className="flex items-center space-x-2">
-          <button 
-            onClick={() => setNearbyLabsPage(prev => Math.max(prev - 1, 1))}
-            disabled={nearbyLabsPage === 1}
-            className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
-            <ChevronRight className="w-4 h-4 rotate-180" />
-          </button>
-          
-          <div className="flex space-x-1">
-            {Array.from({ length: Math.ceil(nearbyLabs.length / 2) }, (_, i) => i + 1).map(page => (
-              <button
-                key={page}
-                onClick={() => setNearbyLabsPage(page)}
-                className={`w-8 h-8 flex items-center justify-center rounded-lg text-sm font-medium transition-colors ${
-                  nearbyLabsPage === page
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600'
-                }`}
-              >
-                {page}
-              </button>
-            ))}
-              </div>
-              
-          <button 
-            onClick={() => setNearbyLabsPage(prev => Math.min(prev + 1, Math.ceil(nearbyLabs.length / 2)))}
-            disabled={nearbyLabsPage === Math.ceil(nearbyLabs.length / 2)}
-            className="w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
-          >
-            <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-      </div>
-    </div>
-  );
+
   
   const renderRecentRequests = () => {
     return (
@@ -1016,38 +807,38 @@ function ResearcherDashboard({ darkMode }) {
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="space-y-8">
+    <div className="max-w-7xl mx-auto py-4 sm:py-6 lg:py-8">
+      <div className="space-y-6 sm:space-y-8">
         {/* Hero Section */}
         <div>
-          <div className="mb-8">
-            <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight">
-              <span>Welcome back,</span><span style={{ paddingLeft: '16px' }}>Dr. Richardson</span>
+          <div className="mb-6 sm:mb-8">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight">
+              <span>Welcome back,</span><span className="block sm:inline sm:ml-4">Dr. Richardson</span>
             </h1>
-            <p className="text-slate-600 dark:text-slate-400 font-medium">
-              Your research ecosystem at a glance
+            <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 font-medium">
+              Your lab ecosystem at a glance
             </p>
         </div>
 
           {/* Metrics Section */}
-          <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
-            <div className="flex items-center justify-between mb-6">
+          <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
+            <div className="flex items-center justify-between mb-4 sm:mb-6">
               <div>
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Overview</h2>
-                <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Key metrics and performance indicators</p>
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Overview</h2>
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Key metrics and performance indicators</p>
           </div>
             </div>
             {renderStatsCards()}
         </div>
       </div>
       
-        {/* Active Projects and Recent Activity - Side by Side */}
-        <div className="grid grid-cols-2 gap-6">
-          <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] h-fit">
-          <div className="flex items-center justify-between mb-6">
+        {/* Active Projects and Recent Activity - Responsive Layout */}
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 lg:gap-8">
+          <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] h-fit">
+          <div className="flex items-center justify-between mb-4 sm:mb-6">
             <div>
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Active Projects</h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Currently running research initiatives</p>
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Active Projects</h2>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Currently running research initiatives</p>
           </div>
             <button className="text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium text-sm flex items-center space-x-1 transition-all duration-300 ease-in-out hover:scale-105 group">
               <span>View All</span>
@@ -1095,7 +886,7 @@ function ResearcherDashboard({ darkMode }) {
       
           {activeProjectsViewMode === 'grid' ? (
             <>
-              <div className="grid grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                 {activeProjects.slice((activeProjectsPage - 1) * 4, activeProjectsPage * 4).map((project) => (
                   <ProjectCard 
                     key={project.id} 
@@ -1236,11 +1027,11 @@ function ResearcherDashboard({ darkMode }) {
           )}
         </div>
 
-          <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] h-fit">
-            <div className="flex items-center justify-between mb-6">
+          <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] h-fit">
+            <div className="flex items-center justify-between mb-4 sm:mb-6">
               <div>
-                <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Recent Activity</h2>
-                <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Latest updates and notifications</p>
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Recent Activity</h2>
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Latest updates and notifications</p>
               </div>
               <div className="flex bg-slate-100 dark:bg-slate-700 rounded-lg p-1 shadow-sm">
           <button
@@ -1270,14 +1061,13 @@ function ResearcherDashboard({ darkMode }) {
           </div>
         </div>
 
-        {/* Recent Requests and Nearby Labs - Side by Side */}
-        <div className="grid grid-cols-2 gap-6">
+        {/* Recent Requests - Full Width */}
+        <div className="w-full">
           {renderRecentRequests()}
-          {renderNearbyLabs()}
         </div>
       </div>
     </div>
   );
 }
 
-export default ResearcherDashboard;
+export default LabDashboard;

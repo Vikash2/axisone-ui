@@ -257,136 +257,137 @@ function MyTeam() {
   };
 
   const renderStatsCards = () => (
-    <div className="mb-8">
-      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
-        <div className="mb-6">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Team Overview</h2>
-          <p className="text-slate-500 dark:text-slate-400 text-sm">Key metrics and team performance</p>
+    <div className="mb-6 sm:mb-8">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
+        <div className="mb-4 sm:mb-6">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2">Team Overview</h2>
+          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm">Key metrics and team performance</p>
         </div>
         
-        <div className="grid grid-cols-4 gap-6">
-        {/* Team Members Card */}
-        <div className="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl transition-all duration-300">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-blue-50 dark:bg-blue-900/30 rounded-xl flex items-center justify-center">
-              <Users className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          {/* Team Members Card */}
+          <div className="bg-white dark:bg-slate-800 rounded-xl p-4 sm:p-6 border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl transition-all duration-300">
+            <div className="flex items-center justify-between mb-3 sm:mb-4">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-50 dark:bg-blue-900/30 rounded-xl flex items-center justify-center">
+                <Users className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600 dark:text-blue-400" />
+              </div>
+              <span className="text-green-600 dark:text-green-400 text-xs sm:text-sm font-medium">+2</span>
             </div>
-            <span className="text-green-600 dark:text-green-400 text-sm font-medium">+2</span>
+            <div className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-1 sm:mb-2">{teamOverview.teamMembers}</div>
+            <div className="text-slate-600 dark:text-slate-300 font-medium text-xs sm:text-sm mb-1">Team Members</div>
+            <div className="text-slate-500 dark:text-slate-400 text-xs">Total researchers</div>
           </div>
-          <div className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{teamOverview.teamMembers}</div>
-          <div className="text-slate-600 dark:text-slate-300 font-medium text-sm mb-1">Team Members</div>
-          <div className="text-slate-500 dark:text-slate-400 text-xs">Total researchers</div>
-        </div>
 
-        {/* Online Now Card */}
-        <div className="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl transition-all duration-300">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-green-50 dark:bg-green-900/30 rounded-xl flex items-center justify-center">
-              <TrendingUp className="w-6 h-6 text-green-600 dark:text-green-400" />
+          {/* Online Now Card */}
+          <div className="bg-white dark:bg-slate-800 rounded-xl p-4 sm:p-6 border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl transition-all duration-300">
+            <div className="flex items-center justify-between mb-3 sm:mb-4">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-green-50 dark:bg-green-900/30 rounded-xl flex items-center justify-center">
+                <TrendingUp className="w-5 h-5 sm:w-6 sm:h-6 text-green-600 dark:text-green-400" />
+              </div>
+              <span className="text-green-600 dark:text-green-400 text-xs sm:text-sm font-medium">50%</span>
             </div>
-            <span className="text-green-600 dark:text-green-400 text-sm font-medium">50%</span>
+            <div className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-1 sm:mb-2">{teamOverview.onlineNow}</div>
+            <div className="text-slate-600 dark:text-slate-300 font-medium text-xs sm:text-sm mb-1">Online Now</div>
+            <div className="text-slate-500 dark:text-slate-400 text-xs">Currently active</div>
           </div>
-          <div className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{teamOverview.onlineNow}</div>
-          <div className="text-slate-600 dark:text-slate-300 font-medium text-sm mb-1">Online Now</div>
-          <div className="text-slate-500 dark:text-slate-400 text-xs">Currently active</div>
-        </div>
 
-        {/* Active Projects Card */}
-        <div className="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl transition-all duration-300">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-orange-50 dark:bg-orange-900/30 rounded-xl flex items-center justify-center">
-              <Clock className="w-6 h-6 text-orange-600 dark:text-orange-400" />
+          {/* Active Projects Card */}
+          <div className="bg-white dark:bg-slate-800 rounded-xl p-4 sm:p-6 border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl transition-all duration-300">
+            <div className="flex items-center justify-between mb-3 sm:mb-4">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-orange-50 dark:bg-orange-900/30 rounded-xl flex items-center justify-center">
+                <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-orange-600 dark:text-orange-400" />
+              </div>
+              <span className="text-green-600 dark:text-green-400 text-xs sm:text-sm font-medium">+5</span>
             </div>
-            <span className="text-green-600 dark:text-green-400 text-sm font-medium">+5</span>
+            <div className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-1 sm:mb-2">{teamOverview.activeProjects}</div>
+            <div className="text-slate-600 dark:text-slate-300 font-medium text-xs sm:text-sm mb-1">Active Projects</div>
+            <div className="text-slate-500 dark:text-slate-400 text-xs">Across all members</div>
           </div>
-          <div className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{teamOverview.activeProjects}</div>
-          <div className="text-slate-600 dark:text-slate-300 font-medium text-sm mb-1">Active Projects</div>
-          <div className="text-slate-500 dark:text-slate-400 text-xs">Across all members</div>
-        </div>
 
-        {/* Completed Tasks Card */}
-        <div className="bg-white dark:bg-slate-800 rounded-xl p-6 border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl transition-all duration-300">
-          <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-purple-50 dark:bg-purple-900/30 rounded-xl flex items-center justify-center">
-              <CheckCircle className="w-6 h-6 text-purple-600 dark:text-purple-400" />
+          {/* Completed Tasks Card */}
+          <div className="bg-white dark:bg-slate-800 rounded-xl p-4 sm:p-6 border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl transition-all duration-300">
+            <div className="flex items-center justify-between mb-3 sm:mb-4">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-purple-50 dark:bg-purple-900/30 rounded-xl flex items-center justify-center">
+                <CheckCircle className="w-5 h-5 sm:w-6 sm:h-6 text-purple-600 dark:text-purple-400" />
+              </div>
+              <span className="text-green-600 dark:text-green-400 text-xs sm:text-sm font-medium">+12</span>
             </div>
-            <span className="text-green-600 dark:text-green-400 text-sm font-medium">+12</span>
+            <div className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-1 sm:mb-2">{teamOverview.completedTasks}</div>
+            <div className="text-slate-600 dark:text-slate-300 font-medium text-xs sm:text-sm mb-1">Completed Tasks</div>
+            <div className="text-slate-500 dark:text-slate-400 text-xs">This month</div>
           </div>
-          <div className="text-3xl font-bold text-slate-900 dark:text-white mb-2">{teamOverview.completedTasks}</div>
-          <div className="text-slate-600 dark:text-slate-300 font-medium text-sm mb-1">Completed Tasks</div>
-          <div className="text-slate-500 dark:text-slate-400 text-xs">This month</div>
-        </div>
         </div>
       </div>
     </div>
   );
 
   return (
-    <div className="p-6 max-w-7xl mx-auto">
-      {/* Page Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-900 dark:text-white font-sans tracking-tight">My Team</h1>
-        <p className="text-slate-600 dark:text-slate-300 font-medium mt-2">
-          Manage your research team and collaborate effectively
-        </p>
-      </div>
+    <div className="max-w-7xl mx-auto py-4 sm:py-6 lg:py-8">
+      <div className="px-4 sm:px-6 lg:px-8">
+        {/* Page Header */}
+        <div className="mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white font-sans tracking-tight">My Team</h1>
+          <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium mt-2">
+            Manage your research team and collaborate effectively
+          </p>
+        </div>
 
       {/* Stats Cards */}
       {renderStatsCards()}
 
-      {/* Team Members Section */}
-      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] hover:shadow-[0_32px_80px_-12px_rgba(0,0,0,0.12),0_12px_35px_-8px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_32px_80px_-12px_rgba(0,0,0,0.4),0_12px_35px_-8px_rgba(0,0,0,0.25)] transition-all duration-700">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Team Members</h2>
-            <p className="text-slate-500 dark:text-slate-400 text-sm">
-              Showing {startIndex + 1}-{Math.min(endIndex, filteredMembers.length)} of {filteredMembers.length} researchers
-              {filteredMembers.length !== teamOverview.teamMembers && (
-                <span className="text-slate-400"> (filtered from {teamOverview.teamMembers})</span>
-              )}
-            </p>
-          </div>
-          
-          {/* Search and Controls */}
-          <div className="flex items-center space-x-4">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
-              <input
-                type="text"
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                placeholder="Search team members..."
-                className="pl-10 pr-4 py-2 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
-              />
+        {/* Team Members Section */}
+        <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)] hover:shadow-[0_32px_80px_-12px_rgba(0,0,0,0.12),0_12px_35px_-8px_rgba(0,0,0,0.06)] dark:hover:shadow-[0_32px_80px_-12px_rgba(0,0,0,0.4),0_12px_35px_-8px_rgba(0,0,0,0.25)] transition-all duration-700">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-4 sm:mb-6 gap-4">
+            <div>
+              <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2">Team Members</h2>
+              <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm">
+                Showing {startIndex + 1}-{Math.min(endIndex, filteredMembers.length)} of {filteredMembers.length} researchers
+                {filteredMembers.length !== teamOverview.teamMembers && (
+                  <span className="text-slate-400"> (filtered from {teamOverview.teamMembers})</span>
+                )}
+              </p>
             </div>
             
-            <select
-              value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
-            >
-              <option value="all">All Members</option>
-              <option value="accepted">Accepted</option>
-              <option value="pending">Pending</option>
-            </select>
-            
-            <button
-              onClick={() => setShowInviteModal(true)}
-              className="flex items-center space-x-2 px-4 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors font-medium"
-            >
-              <UserPlus className="w-4 h-4" />
-              <span>Invite Member</span>
-            </button>
+            {/* Search and Controls */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
+              <div className="relative">
+                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
+                <input
+                  type="text"
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  placeholder="Search team members..."
+                  className="pl-10 pr-4 py-2 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
+                />
+              </div>
+              
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="px-3 py-2 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 bg-white dark:bg-slate-800 text-slate-900 dark:text-white text-sm"
+              >
+                <option value="all">All Members</option>
+                <option value="accepted">Accepted</option>
+                <option value="pending">Pending</option>
+              </select>
+              
+              <button
+                onClick={() => setShowInviteModal(true)}
+                className="flex items-center justify-center space-x-2 px-3 sm:px-4 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors font-medium text-sm"
+              >
+                <UserPlus className="w-4 h-4" />
+                <span>Invite Member</span>
+              </button>
+            </div>
           </div>
-        </div>
 
-        {/* Team Members Grid */}
-        <div className="grid grid-cols-3 gap-6">
-          {currentMembers.length > 0 ? currentMembers.map((member, index) => (
-            <div
-              key={member.id}
-              className="bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group overflow-hidden h-[380px] flex flex-col"
-            >
+          {/* Team Members Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
+            {currentMembers.length > 0 ? currentMembers.map((member, index) => (
+              <div
+                key={member.id}
+                className="bg-white dark:bg-slate-800 rounded-xl border border-slate-100 dark:border-slate-700 shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group overflow-hidden h-[320px] sm:h-[380px] flex flex-col"
+              >
               {/* Colored Strip at Top */}
               <div className={`h-3 w-full ${
                 member.status === 'accepted' 
@@ -400,99 +401,99 @@ function MyTeam() {
                         : 'bg-gradient-to-r from-teal-400 to-cyan-500'
               }`}></div>
               
-              <div className="p-6 flex-1 flex flex-col">
-                {/* Member Header */}
-                <div className="flex items-start justify-between mb-4">
-                  <div className="flex items-center space-x-3">
-                    <div className="relative">
-                      <div className={`w-12 h-12 ${member.avatarColor} rounded-xl flex items-center justify-center text-white font-bold`}>
-                        {member.avatar}
+                <div className="p-4 sm:p-6 flex-1 flex flex-col">
+                  {/* Member Header */}
+                  <div className="flex items-start justify-between mb-3 sm:mb-4">
+                    <div className="flex items-center space-x-2 sm:space-x-3">
+                      <div className="relative">
+                        <div className={`w-10 h-10 sm:w-12 sm:h-12 ${member.avatarColor} rounded-xl flex items-center justify-center text-white font-bold text-sm sm:text-base`}>
+                          {member.avatar}
+                        </div>
+                        <div className={`absolute -bottom-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 ${
+                          member.status === 'accepted' ? 'bg-green-500' : 'bg-gray-400'
+                        } rounded-full border-2 border-white dark:border-slate-800`}></div>
                       </div>
-                      <div className={`absolute -bottom-1 -right-1 w-4 h-4 ${
-                        member.status === 'accepted' ? 'bg-green-500' : 'bg-gray-400'
-                      } rounded-full border-2 border-white dark:border-slate-800`}></div>
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
-                        {member.name}
-                      </h3>
-                      <p className="text-sm text-slate-500 dark:text-slate-400">{member.role}</p>
+                      <div>
+                        <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300 text-sm sm:text-base">
+                          {member.name}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">{member.role}</p>
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                {/* Member Details */}
-                <div className="space-y-3 mb-4">
-                  <div className="flex items-center text-sm text-slate-600 dark:text-slate-400">
-                    <Building2 className="w-4 h-4 mr-2" />
-                    <span>{member.specialty}</span>
+                  {/* Member Details */}
+                  <div className="space-y-2 sm:space-y-3 mb-3 sm:mb-4">
+                    <div className="flex items-center text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                      <Building2 className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                      <span>{member.specialty}</span>
+                    </div>
+                    
+                    <div className="flex items-center text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                      <MapPin className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                      <span>{member.location}</span>
+                    </div>
+                    
+                    <div className="flex items-center text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                      <Clock className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
+                      <span>Last active: {member.lastActive}</span>
+                    </div>
                   </div>
-                  
-                  <div className="flex items-center text-sm text-slate-600 dark:text-slate-400">
-                    <MapPin className="w-4 h-4 mr-2" />
-                    <span>{member.location}</span>
-                  </div>
-                  
-                  <div className="flex items-center text-sm text-slate-600 dark:text-slate-400">
-                    <Clock className="w-4 h-4 mr-2" />
-                    <span>Last active: {member.lastActive}</span>
-                  </div>
-                </div>
 
-                {/* Expertise Tags */}
-                <div className="mb-4">
-                  <div className="flex flex-wrap gap-1">
-                    {member.skills.slice(0, 2).map((skill, skillIndex) => (
-                      <span
-                        key={skillIndex}
-                        className="px-2 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg text-xs font-medium"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                    {member.skills.length > 2 && (
-                      <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-lg text-xs font-medium">
-                        +{member.skills.length - 2}
-                      </span>
-                    )}
+                  {/* Expertise Tags */}
+                  <div className="mb-3 sm:mb-4">
+                    <div className="flex flex-wrap gap-1">
+                      {member.skills.slice(0, 2).map((skill, skillIndex) => (
+                        <span
+                          key={skillIndex}
+                          className="px-2 py-1 bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-lg text-xs font-medium"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                      {member.skills.length > 2 && (
+                        <span className="px-2 py-1 bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-lg text-xs font-medium">
+                          +{member.skills.length - 2}
+                        </span>
+                      )}
+                    </div>
                   </div>
-                </div>
 
-                {/* Member Stats */}
-                <div className="grid grid-cols-2 gap-3 mb-6 pt-4 border-t border-slate-100 dark:border-slate-700">
-                  <div className="text-center">
-                    <div className="text-lg font-bold text-slate-900 dark:text-white">{member.projects}</div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400">Projects</div>
+                  {/* Member Stats */}
+                  <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-4 sm:mb-6 pt-3 sm:pt-4 border-t border-slate-100 dark:border-slate-700">
+                    <div className="text-center">
+                      <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">{member.projects}</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">Projects</div>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">{member.tasks}</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">Tasks</div>
+                    </div>
                   </div>
-                  <div className="text-center">
-                    <div className="text-lg font-bold text-slate-900 dark:text-white">{member.tasks}</div>
-                    <div className="text-xs text-slate-500 dark:text-slate-400">Tasks</div>
-                  </div>
-                </div>
 
-                {/* Action Button */}
-                <div className="mt-auto">
-                  <button 
-                    className="w-full flex items-center justify-center space-x-2 px-3 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors text-sm font-medium"
-                    onClick={() => {
-                      setSelectedMember(member);
-                      setShowDetailModal(true);
-                    }}
-                  >
-                    <Eye className="w-4 h-4" />
-                    <span>View Details</span>
-                  </button>
+                  {/* Action Button */}
+                  <div className="mt-auto">
+                    <button 
+                      className="w-full flex items-center justify-center space-x-2 px-3 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors text-xs sm:text-sm font-medium"
+                      onClick={() => {
+                        setSelectedMember(member);
+                        setShowDetailModal(true);
+                      }}
+                    >
+                      <Eye className="w-3 h-3 sm:w-4 sm:h-4" />
+                      <span>View Details</span>
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          )) : (
-            <div className="col-span-3 text-center py-12">
-              <Users className="w-16 h-16 text-slate-400 mx-auto mb-4" />
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">No Team Members Found</h3>
-              <p className="text-slate-600 dark:text-slate-400">No team members match your current search criteria.</p>
-            </div>
-          )}
-        </div>
+            )) : (
+              <div className="col-span-full text-center py-8 sm:py-12">
+                <Users className="w-12 h-12 sm:w-16 sm:h-16 text-slate-400 mx-auto mb-3 sm:mb-4" />
+                <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white mb-2">No Team Members Found</h3>
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">No team members match your current search criteria.</p>
+              </div>
+            )}
+          </div>
 
         {/* Pagination */}
         {totalPages > 1 && (
@@ -728,8 +729,6 @@ function MyTeam() {
                 </div>
               </div>
 
-
-
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-3 mt-8">
                 <button className="flex-1 bg-blue-600 hover:bg-blue-700 text-white py-3 px-4 rounded-lg font-medium transition-colors flex items-center justify-center gap-2">
@@ -745,6 +744,7 @@ function MyTeam() {
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

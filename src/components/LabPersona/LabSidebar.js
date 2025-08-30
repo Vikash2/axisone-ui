@@ -1,32 +1,41 @@
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { setCurrentView } from '../../redux/slices/labPersonaSlice';
 import {
   Home,
   FileText,
-  PlusCircle,
-  MapPin,
+  ClipboardList,
+  FolderOpen,
+  BarChart3,
   Users,
   LifeBuoy,
   LogOut,
   Microscope
 } from 'lucide-react';
 
-function ResearcherSidebar({ currentView, setCurrentView, contentAreaRef }) {
+function LabSidebar({ dispatch, contentAreaRef, isMobileMenuOpen, setIsMobileMenuOpen }) {
   const navigate = useNavigate();
+  const currentView = useSelector(state => state.labPersona.currentView);
 
   const menuItems = [
-    { id: 'dashboard', label: 'Dashboard', icon: Home, path: '/researcher-dashboard' },
-    { id: 'projects', label: 'My Projects', icon: FileText, path: '/researcher-projects' },
-    { id: 'newRequest', label: 'New Request', icon: PlusCircle, path: '/researcher-new-request' },
-    { id: 'nearbyLabs', label: 'Nearby Labs', icon: MapPin, path: '/researcher-nearby-labs' },
-    { id: 'myTeam', label: 'My Team', icon: Users, path: '/researcher-my-team' },
-    { id: 'support', label: 'Support', icon: LifeBuoy, path: '/researcher-support' },
+    { id: 'dashboard', label: 'Dashboard', icon: Home, path: '/lab-dashboard' },
+    { id: 'projects', label: 'My Projects', icon: FileText, path: '/lab-projects' },
+    { id: 'projectRequests', label: 'Project Requests', icon: ClipboardList, path: '/lab-project-requests' },
+    { id: 'documents', label: 'Documents', icon: FolderOpen, path: '/lab-documents' },
+    { id: 'analytics', label: 'Analytics', icon: BarChart3, path: '/lab-analytics' },
+    { id: 'myTeam', label: 'My Team', icon: Users, path: '/lab-my-team' },
+    { id: 'support', label: 'Support', icon: LifeBuoy, path: '/lab-support' },
   ];
 
   const handleNavigation = (item) => {
-    // Set the new view first
-    setCurrentView(item.id);
+    // Set the new view first using Redux
+    dispatch(setCurrentView(item.id));
     navigate(item.path);
+    // Close mobile menu after navigation
+    if (setIsMobileMenuOpen) {
+      setIsMobileMenuOpen(false);
+    }
     
     // Scroll to top with multiple fallbacks
     const scrollToTop = () => {
@@ -64,7 +73,16 @@ function ResearcherSidebar({ currentView, setCurrentView, contentAreaRef }) {
   };
 
   return (
-    <div className="w-80 bg-white/98 dark:bg-gradient-to-br dark:from-gray-900/40 dark:via-slate-900/30 dark:to-gray-800/40 backdrop-blur-2xl border-r border-gray-100/80 dark:border-gray-700/20 flex flex-col h-screen sticky top-0 overflow-hidden shadow-[0_0_50px_0_rgba(0,0,0,0.03)] dark:shadow-[0_0_50px_0_rgba(0,0,0,0.15)]">
+    <div className={`
+      fixed lg:static inset-y-0 left-0 z-50 
+      w-80 lg:w-80 
+      bg-white/98 dark:bg-gradient-to-br dark:from-gray-900/40 dark:via-slate-900/30 dark:to-gray-800/40 
+      backdrop-blur-2xl border-r border-gray-100/80 dark:border-gray-700/20 
+      flex flex-col h-screen overflow-hidden 
+      shadow-[0_0_50px_0_rgba(0,0,0,0.03)] dark:shadow-[0_0_50px_0_rgba(0,0,0,0.15)]
+      transform transition-transform duration-300 ease-in-out lg:transform-none
+      ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
+    `}>
       {/* Logo and Brand */}
       <div className="p-10 border-b border-gray-100/60 dark:border-gray-800/60">
         <Link to="/" className="flex items-center space-x-4">
@@ -73,7 +91,7 @@ function ResearcherSidebar({ currentView, setCurrentView, contentAreaRef }) {
           </div>
           <div>
             <h1 className="text-2xl font-bold text-gray-900 dark:text-white tracking-tight">AxisOne</h1>
-            <p className="text-sm text-gray-500 dark:text-gray-400 font-medium tracking-wide">Research Platform</p>
+            <p className="text-sm text-gray-500 dark:text-gray-400 font-medium tracking-wide">Lab Platform</p>
           </div>
         </Link>
       </div>
@@ -124,4 +142,4 @@ function ResearcherSidebar({ currentView, setCurrentView, contentAreaRef }) {
   );
 }
 
-export default ResearcherSidebar;
+export default LabSidebar;

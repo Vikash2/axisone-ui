@@ -35,7 +35,7 @@ function Profile() {
     fullName: 'Dr. Richardson',
     email: 'richardson@stanford.edu',
     phone: '+1 (650) 555-0123',
-    jobTitle: 'Principal Researcher',
+    jobTitle: 'Lab Manager',
     organization: 'Stanford Research Institute',
     organizationSize: '201-500 employees',
     organizationAddress: 'SVKQ+55C, Ayodhya Kunj - B, Ratakhami',
@@ -46,8 +46,8 @@ function Profile() {
     preferredLanguage: 'English',
     
     // About & Bio
-    about: 'Leading researcher in molecular biology and protein structure analysis with over 15 years of experience. Passionate about advancing scientific discovery through collaborative research and innovative methodologies.',
-    expertise: ['Molecular Biology', 'Protein Analysis', 'Bioinformatics', 'Research Management'],
+    about: 'Leading lab manager in molecular biology and protein structure analysis with over 15 years of experience. Passionate about advancing scientific discovery through collaborative research and innovative methodologies.',
+    expertise: ['Lab Management', 'Protein Analysis', 'Bioinformatics', 'Quality Control'],
     
     // Security Settings
     newPassword: '',
@@ -254,7 +254,7 @@ function Profile() {
             </div>
             <div className="flex-1">
               <div className="font-medium text-slate-900 dark:text-white">Profile Updated</div>
-              <div className="text-sm text-slate-500 dark:text-slate-400">Updated research interests and contact information</div>
+              <div className="text-sm text-slate-500 dark:text-slate-400">Updated lab management interests and contact information</div>
               <div className="text-xs text-slate-400 dark:text-slate-500 mt-1">2 hours ago</div>
             </div>
           </div>
@@ -264,7 +264,7 @@ function Profile() {
             </div>
             <div className="flex-1">
               <div className="font-medium text-slate-900 dark:text-white">Account Verified</div>
-              <div className="text-sm text-slate-500 dark:text-slate-400">Your academic credentials have been verified</div>
+              <div className="text-sm text-slate-500 dark:text-slate-400">Your lab credentials have been verified</div>
               <div className="text-xs text-slate-400 dark:text-slate-500 mt-1">1 day ago</div>
             </div>
           </div>
@@ -499,7 +499,7 @@ function Profile() {
                   <Bell className="w-5 h-5 text-slate-600 dark:text-slate-300" />
                   <div>
                     <div className="font-medium text-slate-900 dark:text-white">Email Notifications</div>
-                    <div className="text-sm text-slate-500 dark:text-slate-400">Receive updates about your research requests</div>
+                    <div className="text-sm text-slate-500 dark:text-slate-400">Receive updates about your lab requests</div>
                   </div>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">

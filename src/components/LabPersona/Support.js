@@ -217,15 +217,15 @@ function Support() {
     };
 
     return (
-      <div className="bg-white dark:bg-slate-800 rounded-xl p-6 shadow-xl border border-slate-100 dark:border-slate-700 hover:shadow-2xl transition-all duration-300 hover:translate-y-[-2px] group h-[180px] flex flex-col">
+      <div className="bg-white dark:bg-slate-800 rounded-xl p-4 sm:p-6 shadow-xl border border-slate-100 dark:border-slate-700 hover:shadow-2xl transition-all duration-300 hover:translate-y-[-2px] group h-[160px] sm:h-[180px] flex flex-col">
         <div className="flex items-center justify-between">
-          <div className={`w-12 h-12 ${iconBgClasses[color]} rounded-xl flex items-center justify-center shadow-inner`}>
-            <Icon className={`w-6 h-6 ${colorClasses[color]} group-hover:scale-110 transition-transform duration-300`} />
+          <div className={`w-10 h-10 sm:w-12 sm:h-12 ${iconBgClasses[color]} rounded-xl flex items-center justify-center shadow-inner`}>
+            <Icon className={`w-5 h-5 sm:w-6 sm:h-6 ${colorClasses[color]} group-hover:scale-110 transition-transform duration-300`} />
           </div>
         </div>
-        <h3 className="text-3xl font-bold text-slate-900 dark:text-white mt-4 mb-1 font-sans tracking-tight">{value}</h3>
+        <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-3 sm:mt-4 mb-1 font-sans tracking-tight">{value}</h3>
         <div className="flex items-center justify-between mt-auto">
-          <p className="text-slate-600 dark:text-slate-300 font-medium text-sm">{title}</p>
+          <p className="text-slate-600 dark:text-slate-300 font-medium text-xs sm:text-sm">{title}</p>
           <p className="text-slate-500 dark:text-slate-400 text-xs">{subtitle}</p>
         </div>
       </div>
@@ -282,104 +282,104 @@ function Support() {
 
   const renderMyTickets = () => (
     <div className="space-y-6">
-      {/* Support Overview Metrics */}
-      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
-        <div className="mb-6">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Support Overview</h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Your support ticket metrics and status</p>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {metrics.map((metric, index) => (
-            <MetricCard key={index} {...metric} />
-          ))}
-        </div>
-      </div>
-
-      {/* Ticket List */}
-      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center space-x-4">
-            <input
-              type="text"
-              placeholder="Search tickets..."
-              className="px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
-            />
-            <select className="px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white">
-              <option value="">All Status</option>
-              <option value="open">Open</option>
-              <option value="in-progress">In Progress</option>
-              <option value="resolved">Resolved</option>
-            </select>
-            <select className="px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white">
-              <option value="">All Priorities</option>
-              <option value="urgent">Urgent</option>
-              <option value="high">High</option>
-              <option value="medium">Medium</option>
-              <option value="low">Low</option>
-            </select>
-            <select className="px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-sm text-gray-900 dark:text-white">
-              <option value="">All Categories</option>
-              <option value="technical">Technical</option>
-              <option value="billing">Billing</option>
-              <option value="project">Project</option>
-            </select>
+        {/* Support Overview Metrics */}
+        <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
+          <div className="mb-4 sm:mb-6">
+            <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Support Overview</h2>
+            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Your support ticket metrics and status</p>
           </div>
-          <button
-            onClick={() => setActiveTab('newTicket')}
-            className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center space-x-2 transition-all duration-300 hover:scale-105"
-          >
-            <Plus className="w-4 h-4" />
-            <span>New Ticket</span>
-          </button>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {metrics.map((metric, index) => (
+              <MetricCard key={index} {...metric} />
+            ))}
+          </div>
         </div>
+
+        {/* Ticket List */}
+        <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between mb-4 sm:mb-6 gap-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-4">
+              <input
+                type="text"
+                placeholder="Search tickets..."
+                className="px-3 sm:px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-xs sm:text-sm text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400"
+              />
+              <select className="px-3 sm:px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-xs sm:text-sm text-gray-900 dark:text-white">
+                <option value="">All Status</option>
+                <option value="open">Open</option>
+                <option value="in-progress">In Progress</option>
+                <option value="resolved">Resolved</option>
+              </select>
+              <select className="px-3 sm:px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-xs sm:text-sm text-gray-900 dark:text-white">
+                <option value="">All Priorities</option>
+                <option value="urgent">Urgent</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+              <select className="px-3 sm:px-4 py-2 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg text-xs sm:text-sm text-gray-900 dark:text-white">
+                <option value="">All Categories</option>
+                <option value="technical">Technical</option>
+                <option value="billing">Billing</option>
+                <option value="project">Project</option>
+              </select>
+            </div>
+            <button
+              onClick={() => setActiveTab('newTicket')}
+              className="bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center space-x-2 transition-all duration-300 hover:scale-105"
+            >
+              <Plus className="w-4 h-4" />
+              <span>New Ticket</span>
+            </button>
+          </div>
 
         <div className="space-y-4">
           {tickets.slice((ticketsPage - 1) * 3, ticketsPage * 3).map((ticket) => (
             <div
               key={ticket.id}
               onClick={() => setShowTicketDetail(ticket)}
-              className="bg-white dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700/50 rounded-xl p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer group"
-            >
-              <div className="flex items-start justify-between">
-                <div className="flex-1">
-                  <div className="flex items-center space-x-3 mb-2">
-                    <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                      {ticket.title}
-                    </h3>
-                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${getPriorityColor(ticket.priority)}`}>
-                      {ticket.priority}
-                    </span>
-                  </div>
-                  <div className="flex items-center space-x-4 text-sm text-slate-500 dark:text-slate-400 mb-3">
-                    <span>{ticket.id}</span>
-                    <span>•</span>
-                    <span>Created: {ticket.created}</span>
-                    <span>•</span>
-                    <span>Updated: {ticket.updated}</span>
-                    {ticket.assignedTo && (
-                      <>
-                        <span>•</span>
-                        <span>Assigned to: {ticket.assignedTo}</span>
-                      </>
+                className="bg-white dark:bg-slate-800 border border-slate-200/50 dark:border-slate-700/50 rounded-xl p-4 sm:p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer group"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 sm:gap-0">
+                  <div className="flex-1">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3 mb-2">
+                      <h3 className="font-semibold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-sm sm:text-base">
+                        {ticket.title}
+                      </h3>
+                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${getPriorityColor(ticket.priority)} self-start sm:self-auto`}>
+                        {ticket.priority}
+                      </span>
+                    </div>
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-3">
+                      <span>{ticket.id}</span>
+                      <span className="hidden sm:inline">•</span>
+                      <span>Created: {ticket.created}</span>
+                      <span className="hidden sm:inline">•</span>
+                      <span>Updated: {ticket.updated}</span>
+                      {ticket.assignedTo && (
+                        <>
+                          <span className="hidden sm:inline">•</span>
+                          <span>Assigned to: {ticket.assignedTo}</span>
+                        </>
+                      )}
+                    </div>
+                    {ticket.relatedProject && (
+                      <div className="text-xs sm:text-sm text-blue-600 dark:text-blue-400 mb-2">
+                        Project: {ticket.relatedProject}
+                      </div>
                     )}
                   </div>
-                  {ticket.relatedProject && (
-                    <div className="text-sm text-blue-600 dark:text-blue-400 mb-2">
-                      Project: {ticket.relatedProject}
+                  <div className="flex sm:flex-col items-start sm:items-end gap-2 sm:gap-2">
+                    <span className={`px-2 sm:px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(ticket.status)}`}>
+                      {ticket.status}
+                    </span>
+                    <div className="flex items-center text-xs text-slate-500 dark:text-slate-400">
+                      <MessageSquare className="w-3 h-3 mr-1" />
+                      <span>{ticket.responses} responses</span>
                     </div>
-                  )}
-                </div>
-                <div className="flex flex-col items-end space-y-2">
-                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${getStatusColor(ticket.status)}`}>
-                    {ticket.status}
-                  </span>
-                  <div className="flex items-center text-xs text-slate-500 dark:text-slate-400">
-                    <MessageSquare className="w-3 h-3 mr-1" />
-                    <span>{ticket.responses} responses</span>
                   </div>
                 </div>
               </div>
-            </div>
           ))}
         </div>
 
@@ -566,14 +566,14 @@ function Support() {
   );
 
   const renderKnowledgeBase = () => (
-    <div className="space-y-6">
-      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-3xl p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
-        <div className="mb-6">
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Knowledge Base</h2>
-          <p className="text-sm text-slate-500 dark:text-slate-400 font-medium">Find answers to common questions</p>
+    <div className="space-y-4 sm:space-y-6">
+      <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-2xl sm:rounded-3xl p-4 sm:p-6 lg:p-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
+        <div className="mb-4 sm:mb-6">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight mb-1">Knowledge Base</h2>
+          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Find answers to common questions</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
           {knowledgeBaseCategories.map((category) => {
             const Icon = category.icon;
             const colorClasses = {
@@ -586,41 +586,42 @@ function Support() {
             };
 
             return (
-              <div
-                key={category.id}
-                className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer group"
-              >
-                <div className={`w-12 h-12 ${colorClasses[category.color]} rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                  <Icon className="w-6 h-6" />
+                <div
+                  key={category.id}
+                  className="bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-xl p-4 sm:p-6 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 cursor-pointer group"
+                >
+                  <div className={`w-10 h-10 sm:w-12 sm:h-12 ${colorClasses[category.color]} rounded-xl flex items-center justify-center mb-3 sm:mb-4 group-hover:scale-110 transition-transform duration-300`}>
+                    <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                  </div>
+                  <h3 className="font-semibold text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors text-sm sm:text-base">
+                    {category.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                    {category.articles} articles
+                  </p>
                 </div>
-                <h3 className="font-semibold text-slate-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                  {category.title}
-                </h3>
-                <p className="text-sm text-slate-500 dark:text-slate-400">
-                  {category.articles} articles
-                </p>
-              </div>
             );
           })}
         </div>
 
         {/* Personal Assistance Section */}
-        <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-6">
+        <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-4 sm:p-6">
           <div className="flex items-center space-x-2 mb-3">
-            <MessageCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-            <h3 className="font-semibold text-blue-800 dark:text-blue-200">Need Personal Assistance?</h3>
+            <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 dark:text-blue-400" />
+            <h3 className="font-semibold text-blue-800 dark:text-blue-200 text-sm sm:text-base">Need Personal Assistance?</h3>
           </div>
-          <p className="text-blue-700 dark:text-blue-300 mb-4 text-sm">
+          <p className="text-blue-700 dark:text-blue-300 mb-4 text-xs sm:text-sm">
             Can't find what you're looking for? Our support team is available 24/7 to help.
           </p>
-          <div className="flex space-x-3">
-            <button className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center space-x-2 transition-all duration-300 hover:scale-105">
+          <div className="flex flex-col sm:flex-row gap-2 sm:gap-3">
+            <button className="bg-blue-600 hover:bg-blue-700 text-white px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center space-x-2 transition-all duration-300 hover:scale-105">
               <MessageCircle className="w-4 h-4" />
               <span>Start Live Chat</span>
             </button>
-            <button className="bg-white dark:bg-slate-700 border border-blue-300 dark:border-blue-600 text-blue-600 dark:text-blue-400 px-4 py-2 rounded-lg text-sm font-medium flex items-center space-x-2 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-all duration-300 hover:scale-105">
+            <button className="bg-white dark:bg-slate-700 border border-blue-300 dark:border-blue-600 text-blue-600 dark:text-blue-400 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium flex items-center justify-center space-x-2 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-all duration-300 hover:scale-105">
               <PhoneIcon className="w-4 h-4" />
-              <span>+1 (555) 123-4567</span>
+              <span className="hidden sm:inline">+1 (555) 123-4567</span>
+              <span className="sm:hidden">Call Support</span>
             </button>
           </div>
         </div>
@@ -767,31 +768,32 @@ function Support() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div className="space-y-8">
+    <div className="max-w-7xl mx-auto py-4 sm:py-6 lg:py-8">
+      <div className="px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">Support Center</h1>
-          <p className="text-gray-500 dark:text-gray-400">Get help with your research platform experience</p>
+        <div className="mb-6 sm:mb-8">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-2">Support Center</h1>
+          <p className="text-sm sm:text-base text-gray-500 dark:text-gray-400">Get help with your research platform experience</p>
         </div>
 
         {/* Tab Navigation */}
-        <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-xl p-1 mb-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
-          <nav className="flex space-x-1">
+        <div className="bg-white/90 dark:bg-gray-900/90 backdrop-blur-xl border border-white/20 dark:border-gray-700/20 rounded-xl p-1 mb-6 sm:mb-8 shadow-[0_20px_60px_-12px_rgba(0,0,0,0.08),0_8px_25px_-8px_rgba(0,0,0,0.04)] dark:shadow-[0_20px_60px_-12px_rgba(0,0,0,0.3),0_8px_25px_-8px_rgba(0,0,0,0.2)]">
+          <nav className="flex flex-col sm:flex-row space-y-1 sm:space-y-0 sm:space-x-1">
             {tabs.map((tab) => {
               const Icon = tab.icon;
               return (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center space-x-2 px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                  className={`flex items-center justify-center sm:justify-start space-x-2 px-3 sm:px-4 py-2 sm:py-3 rounded-lg text-xs sm:text-sm font-medium transition-colors ${
                     activeTab === tab.id
                       ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300'
                       : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/30'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
-                  <span>{tab.label}</span>
+                  <span className="hidden sm:inline">{tab.label}</span>
+                  <span className="sm:hidden">{tab.label.split(' ')[0]}</span>
                 </button>
               );
             })}

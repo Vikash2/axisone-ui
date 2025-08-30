@@ -18,7 +18,7 @@ import {
   MailOpen
 } from 'lucide-react';
 
-function ResearcherNotification() {
+function LabNotification() {
   const [notifications, setNotifications] = useState([
     {
       id: 1,
@@ -449,4 +449,4 @@ function ResearcherNotification() {
   );
 }
 
-export default ResearcherNotification;
+export default LabNotification;

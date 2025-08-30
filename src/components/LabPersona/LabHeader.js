@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { 
+import { useSelector } from 'react-redux';
+import { setCurrentView } from '../../redux/slices/labPersonaSlice';
+import {
   Search, 
   Bell, 
   ChevronDown, 
@@ -10,11 +12,13 @@ import {
   Moon, 
   Sun,
   MessageSquare,
-  HelpCircle
+  HelpCircle,
+  Menu,
+  X
 } from 'lucide-react';
 import DarkModeToggle from '../DarkModeToggle';
 
-function ResearcherHeader({ darkMode, setDarkMode, setCurrentView }) {
+function LabHeader({ darkMode, toggleDarkMode, dispatch, isMobileMenuOpen, setIsMobileMenuOpen }) {
   const navigate = useNavigate();
   const [localDarkMode, setLocalDarkMode] = useState(darkMode);
   const [showUserDropdown, setShowUserDropdown] = useState(false);
@@ -26,31 +30,31 @@ function ResearcherHeader({ darkMode, setDarkMode, setCurrentView }) {
   // User data
   const userData = {
     name: 'Dr. Richardson',
-    role: 'Principal Researcher',
+    role: 'Lab Manager',
     avatar: 'DR',
-    email: 'richardson@AxisOne.research'
+    email: 'richardson@AxisOne.lab'
   };
   
   // Mock notifications
   const notifications = [
     {
       id: 1,
-      title: 'New comment on your project',
-      message: 'Dr. Sarah Chen commented on Neural Network Analysis',
+      title: 'New sample request received',
+      message: 'Dr. Sarah Chen submitted a new analysis request',
       time: '2 hours ago',
       read: false
     },
     {
       id: 2,
       title: 'Analysis completed',
-      message: 'Genomic sequencing results are ready for download',
+      message: 'Genomic sequencing results are ready for review',
       time: '4 hours ago',
       read: false
     },
     {
       id: 3,
-      title: 'Team member added',
-      message: 'Dr. Emily Watson joined your research team',
+      title: 'Equipment maintenance scheduled',
+      message: 'Mass spectrometer maintenance scheduled for tomorrow',
       time: '1 day ago',
       read: true
     }
@@ -58,14 +62,14 @@ function ResearcherHeader({ darkMode, setDarkMode, setCurrentView }) {
 
   // Navigation handlers
   const handleViewProfile = () => {
-    navigate('/researcher-profile');
-    if (setCurrentView) setCurrentView('profile');
+    navigate('/lab-profile');
+    dispatch(setCurrentView('profile'));
     setShowUserDropdown(false);
   };
 
   const handleSettings = () => {
-    navigate('/researcher-settings');
-    if (setCurrentView) setCurrentView('settings');
+    navigate('/lab-settings');
+    dispatch(setCurrentView('settings'));
     setShowUserDropdown(false);
   };
 
@@ -75,8 +79,8 @@ function ResearcherHeader({ darkMode, setDarkMode, setCurrentView }) {
   };
 
   const handleViewAllNotifications = () => {
-    navigate('/researcher-notifications');
-    if (setCurrentView) setCurrentView('notifications');
+    navigate('/lab-notifications');
+    dispatch(setCurrentView('notifications'));
     setShowNotifications(false);
   };
 
@@ -98,27 +102,45 @@ function ResearcherHeader({ darkMode, setDarkMode, setCurrentView }) {
   }, []);
 
   return (
-    <header className="fixed top-0 left-80 right-0 z-50 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-700/50 shadow-sm">
-      <div className="px-6 h-16 flex items-center justify-between">
-        {/* Search Bar */}
-        <div className="relative w-96">
+    <header className="fixed top-0 left-0 right-0 lg:left-80 z-40 bg-white/95 dark:bg-slate-800/95 backdrop-blur-xl border-b border-slate-200/50 dark:border-slate-700/50 shadow-sm">
+      <div className="px-4 sm:px-6 h-16 flex items-center justify-between">
+        {/* Mobile Menu Button */}
+        <button
+          onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(!isMobileMenuOpen)}
+          className="lg:hidden w-10 h-10 flex items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
+        >
+          {isMobileMenuOpen ? (
+            <X className="w-5 h-5" />
+          ) : (
+            <Menu className="w-5 h-5" />
+          )}
+        </button>
+        {/* Search Bar - Hidden on mobile, shown on tablet+ */}
+        <div className="hidden sm:block relative flex-1 max-w-md mx-4">
           <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
             <Search className="w-4 h-4 text-slate-400 dark:text-slate-500" />
           </div>
           <input
             type="search"
-            placeholder="Search across your research ecosystem..."
+            placeholder="Search across your lab ecosystem..."
             className="w-full py-2.5 pl-10 pr-4 bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600 rounded-lg text-sm text-slate-900 dark:text-white placeholder-slate-500 dark:placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition-all duration-200"
           />
         </div>
         
         {/* Right Side Controls */}
-        <div className="flex items-center space-x-3">
-          {/* Theme Toggle */}
-          <DarkModeToggle onThemeChange={(isDark) => {
-            setLocalDarkMode(isDark);
-            if (setDarkMode) setDarkMode(isDark);
-          }} />
+        <div className="flex items-center space-x-2 sm:space-x-3">
+          {/* Search Button - Mobile only */}
+          <button className="sm:hidden w-9 h-9 bg-slate-100 dark:bg-slate-700 rounded-lg flex items-center justify-center hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors">
+            <Search className="w-4 h-4 text-slate-600 dark:text-slate-300" />
+          </button>
+          
+          {/* Theme Toggle - Now visible on all screen sizes */}
+          <div>
+            <DarkModeToggle onThemeChange={(isDark) => {
+              setLocalDarkMode(isDark);
+              if (toggleDarkMode) toggleDarkMode();
+            }} />
+          </div>
           
           {/* Notifications */}
           <div className="relative" ref={notificationRef}>
@@ -139,7 +161,7 @@ function ResearcherHeader({ darkMode, setDarkMode, setCurrentView }) {
             
             {/* Notifications Dropdown */}
             {showNotifications && (
-              <div className="absolute right-0 mt-2 w-80 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+              <div className="absolute right-0 mt-2 w-72 sm:w-80 bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 overflow-hidden z-50">
                 <div className="p-4 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
                   <h3 className="font-semibold text-slate-900 dark:text-white">Notifications</h3>
                   <button className="text-xs text-blue-600 dark:text-blue-400 font-medium hover:text-blue-700 dark:hover:text-blue-300">Mark all as read</button>
@@ -174,21 +196,21 @@ function ResearcherHeader({ darkMode, setDarkMode, setCurrentView }) {
           <div className="relative" ref={userDropdownRef}>
             <button
               onClick={() => setShowUserDropdown(!showUserDropdown)}
-              className="flex items-center space-x-3 bg-slate-100 dark:bg-slate-700 rounded-lg pl-2 pr-3 py-2 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
+              className="flex items-center space-x-2 sm:space-x-3 bg-slate-100 dark:bg-slate-700 rounded-lg pl-2 pr-2 sm:pr-3 py-2 hover:bg-slate-200 dark:hover:bg-slate-600 transition-colors"
             >
               <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-semibold text-sm shadow-sm">
                 {userData.avatar}
               </div>
-              <div className="hidden sm:block text-left">
+              <div className="hidden md:block text-left">
                 <p className="text-sm font-semibold text-slate-900 dark:text-white leading-tight">{userData.name}</p>
                 <p className="text-xs text-slate-500 dark:text-slate-400 leading-tight">{userData.role}</p>
               </div>
-              <ChevronDown className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+              <ChevronDown className="hidden sm:block w-4 h-4 text-slate-500 dark:text-slate-400" />
             </button>
             
             {/* User Dropdown */}
             {showUserDropdown && (
-              <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-gray-900 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+              <div className="absolute right-0 mt-2 w-48 sm:w-56 bg-white dark:bg-gray-900 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden z-50">
                 <div className="py-1">
                   <button onClick={handleViewProfile} className="w-full flex items-center space-x-3 px-4 py-2.5 text-left hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
                     <User className="w-4 h-4 text-gray-500 dark:text-gray-400" />
@@ -213,4 +235,4 @@ function ResearcherHeader({ darkMode, setDarkMode, setCurrentView }) {
   );
 }
 
-export default ResearcherHeader;
+export default LabHeader;

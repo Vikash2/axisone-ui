@@ -7,11 +7,7 @@ import {
 } from "react-router-dom";
 
 // Lazy load components for better performance
-const HomeScreen = lazy(() => import("./components/HomeScreen"));
-const SignIn = lazy(() => import("./components/SignIn"));
-const ResearcherContainer = lazy(() => import("./components/ResearcherPersona/ResearcherContainer"));
-const AdminContainer = lazy(() => import("./components/AdminPersona/AdminContainer"));
-const SecurityCompliance = lazy(() => import("./components/AdminPersona/SecurityCompliance"));
+const LabContainer = lazy(() => import("./components/LabPersona/LabContainer"));
 
 // For now, we'll create placeholder components for routes
 // These will be replaced with actual components as they are developed
@@ -33,7 +29,7 @@ const RoutingComponent = () => {
       <Router>
         <Routes>
           {/* Authentication Routes */}
-          <Route path="/login" element={<SignIn />} />
+          <Route path="/login" element={<PlaceholderComponent />} />
           <Route path="/forget-password" element={<ForgotPassword />} />
 
           {/* Static/Legal Pages */}
@@ -41,36 +37,25 @@ const RoutingComponent = () => {
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
 
           {/* Public Routes */}
-          <Route path="/" element={<HomeScreen />} />
+          <Route path="/" element={<LabContainer />} />
           <Route path="/labs" element={<LabsList />} />
           
-          {/* Researcher Dashboard Routes - Each tab has its own route */}
-          <Route path="/researcher-dashboard" element={<ResearcherContainer />} />
-          <Route path="/researcher-projects" element={<ResearcherContainer />} />
-          <Route path="/researcher-new-request" element={<ResearcherContainer />} />
-          <Route path="/researcher-nearby-labs" element={<ResearcherContainer />} />
-          <Route path="/researcher-my-team" element={<ResearcherContainer />} />
-          <Route path="/researcher-profile" element={<ResearcherContainer />} />
-          <Route path="/researcher-support" element={<ResearcherContainer />} />
-          <Route path="/researcher-help" element={<ResearcherContainer />} />
-          <Route path="/researcher-project-detail" element={<ResearcherContainer />} />
-          <Route path="/researcher-settings" element={<ResearcherContainer />} />
-          <Route path="/researcher-notifications" element={<ResearcherContainer />} />
-
-          {/* Admin Dashboard Routes - Each section has its own route */}
-          <Route path="/admin-dashboard" element={<AdminContainer />} />
-          <Route path="/admin-panel" element={<AdminContainer />} />
-          <Route path="/admin-security" element={<AdminContainer />} />
-          <Route path="/admin-users" element={<AdminContainer />} />
-          <Route path="/admin-labs" element={<AdminContainer />} />
-          <Route path="/admin-analytics" element={<AdminContainer />} />
-          <Route path="/admin-settings" element={<AdminContainer />} />
-
-          {/* Security & Compliance Routes */}
-          <Route path="/security-compliance" element={<SecurityCompliance />} />
+          {/* Lab Dashboard Routes - Each tab has its own route */}
+          <Route path="/lab-dashboard" element={<LabContainer />} />
+          <Route path="/lab-projects" element={<LabContainer />} />
+          <Route path="/lab-project-requests" element={<LabContainer />} />
+          <Route path="/lab-documents" element={<LabContainer />} />
+          <Route path="/lab-analytics" element={<LabContainer />} />
+          <Route path="/lab-my-team" element={<LabContainer />} />
+          <Route path="/lab-profile" element={<LabContainer />} />
+          <Route path="/lab-support" element={<LabContainer />} />
+          <Route path="/lab-help" element={<LabContainer />} />
+          <Route path="/lab-project-detail" element={<LabContainer />} />
+          <Route path="/lab-settings" element={<LabContainer />} />
+          <Route path="/lab-notifications" element={<LabContainer />} />
 
           {/* Catch-all fallback */}
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<Navigate to="/lab-dashboard" replace />} />
         </Routes>
       </Router>
     </Suspense>
